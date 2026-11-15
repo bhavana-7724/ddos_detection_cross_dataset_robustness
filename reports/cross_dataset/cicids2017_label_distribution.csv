@@ -1,0 +1,15 @@
+Label,Count
+DDoS,128027
+BENIGN,2059656
+PortScan,158930
+Bot,1966
+Infiltration,36
+Web Attack � Brute Force,1507
+Web Attack � XSS,652
+Web Attack � Sql Injection,21
+FTP-Patator,7938
+SSH-Patator,5897
+DoS Hulk,231073
+DoS slowloris,5796
+DoS Slowhttptest,5499
+DoS GoldenEye,1124

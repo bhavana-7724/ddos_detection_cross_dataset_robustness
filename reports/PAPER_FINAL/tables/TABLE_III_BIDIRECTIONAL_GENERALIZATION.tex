@@ -1,0 +1,12 @@
+\begin{tabular}{lllrrrrrrr}
+\toprule
+Paradigm & Train\_Domain & Eval\_Domain & Accuracy & Attack\_Recall & Attack\_Precision & Attack\_F1 & FPR & ROC\_AUC & PR\_AUC \\
+\midrule
+G1: BCCC-Only (Zero-Shot Forward Transfer) & BCCC-cPacket (Layer-4) & CICIDS2017 Friday DDoS (Layer-7 LOIC) & 0.370917 & 0.000000 & 0.000000 & 0.000000 & 0.143130 & 0.099961 & 0.380673 \\
+G1: BCCC-Only (Zero-Shot Untouched DoS) & BCCC-cPacket (Layer-4) & CICIDS2017 Wednesday DoS (Layer-7 Slowloris/Hulk) & 0.518800 & 0.005812 & 0.017567 & 0.008734 & 0.186638 & 0.422387 & 0.299011 \\
+G2: CICIDS-Only (Zero-Shot Reverse Transfer) & CICIDS2017 Friday DDoS (Layer-7) & BCCC-cPacket Test (Layer-4 Transport Floods) & 0.588944 & 0.000023 & 0.013514 & 0.000046 & 0.001178 & 0.168097 & 0.261621 \\
+G3: Mixed-Domain Final Selected Model & Balanced Multi-Domain (BCCC + CICIDS) & Held-Out BCCC Test (Layer-4) & 0.924056 & 0.843846 & 0.966877 & 0.901182 & 0.020119 & 0.959612 & 0.958523 \\
+G3: Mixed-Domain Final Selected Model & Balanced Multi-Domain (BCCC + CICIDS) & Held-Out CICIDS Friday DDoS Test (Layer-7) & 0.998789 & 0.998542 & 0.999323 & 0.998932 & 0.000887 & 0.999900 & 0.999933 \\
+G3: Mixed-Domain Final Selected Model & Balanced Multi-Domain (BCCC + CICIDS) & Untouched CICIDS Wednesday DoS Test (Layer-7) & 0.634920 & 0.000987 & 0.346154 & 0.001968 & 0.001070 & 0.885261 & 0.743025 \\
+\bottomrule
+\end{tabular}

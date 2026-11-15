@@ -1,0 +1,40 @@
+fwd_total_payload_bytes,Total Length of Fwd Packets
+fwd_payload_bytes_max,Fwd Packet Length Max
+fwd_payload_bytes_min,Fwd Packet Length Min
+fwd_payload_bytes_mean,Fwd Packet Length Mean
+fwd_payload_bytes_std,Fwd Packet Length Std
+bwd_payload_bytes_max,Bwd Packet Length Max
+bwd_payload_bytes_min,Bwd Packet Length Min
+bwd_payload_bytes_mean,Bwd Packet Length Mean
+bwd_payload_bytes_std,Bwd Packet Length Std
+bytes_rate,Flow Bytes/s
+packets_rate,Flow Packets/s
+fwd_total_header_bytes,Fwd Header Length
+bwd_total_header_bytes,Bwd Header Length
+fwd_packets_rate,Fwd Packets/s
+bwd_packets_rate,Bwd Packets/s
+fin_flag_counts,FIN Flag Count
+syn_flag_counts,SYN Flag Count
+rst_flag_counts,RST Flag Count
+psh_flag_counts,PSH Flag Count
+ack_flag_counts,ACK Flag Count
+urg_flag_counts,URG Flag Count
+cwr_flag_counts,CWE Flag Count
+ece_flag_counts,ECE Flag Count
+avg_segment_size,Average Packet Size
+fwd_avg_segment_size,Avg Fwd Segment Size
+bwd_avg_segment_size,Avg Bwd Segment Size
+subflow_fwd_packets,Subflow Fwd Packets
+subflow_fwd_bytes,Subflow Fwd Bytes
+subflow_bwd_packets,Subflow Bwd Packets
+subflow_bwd_bytes,Subflow Bwd Bytes
+fwd_init_win_bytes,Init_Win_bytes_forward
+bwd_init_win_bytes,Init_Win_bytes_backward
+active_mean,Active Mean
+active_std,Active Std
+active_max,Active Max
+active_min,Active Min
+idle_mean,Idle Mean
+idle_std,Idle Std
+idle_max,Idle Max
+idle_min,Idle Min

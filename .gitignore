@@ -1,0 +1,51 @@
+# ==============================================================================
+# Git Ignore Configuration
+# Project: Robust and Generalizable DDoS Attack Detection in Cloud Computing
+# ==============================================================================
+
+# Datasets and Large Data Archives (>100MB limit for GitHub)
+merged_CSVs.csv
+data/**
+!data/README.md
+*.zip
+*.tar.gz
+*.tgz
+*.rar
+*.7z
+
+# Model Weights and Large Checkpoint Folders
+checkpoints/
+models/
+saved_models/
+*.joblib
+*.pkl
+!reports/PAPER_FINAL/models/*.pkl
+
+# Python Environments & Bytecode Caches
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+ENV/
+
+# CatBoost & ML Training Logs
+catboost_info/
+**/catboost_info/
+*.log
+*.tfevents*
+
+# Jupyter & Editor Configuration
+.ipynb_checkpoints/
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Operating System Files
+.DS_Store
+Thumbs.db
+desktop.ini

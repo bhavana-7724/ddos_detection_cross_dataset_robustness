@@ -1,0 +1,10 @@
+Ablation_ID,Description,Features,Model,BCCC_Acc,Target_Recall,Target_F1,Target_FPR,Status
+A0,Baseline Naive Alignment,40 Raw Feats,Random Forest,0.9103,0.0027,0.0043,0.001,COMPLETED
+A1,Unit Harmonized Baseline,24 Feats (H0),Random Forest,0.9292,0.0974,0.1218,0.0125,COMPLETED
+A2,Corrected Log-Rates (H1),24 Feats (H1),CatBoost,0.9284,0.0883,0.1427,0.1953,COMPLETED
+A3,Behavioral Invariants (H2),28 Feats (H2),CatBoost,0.9283,0.0216,0.0339,0.3284,COMPLETED
+A4,Individual Tree Models,28 Feats (H2),RF vs XGB vs Cat,0.9286,0.0004,0.0007,0.0943,COMPLETED
+A5,Weighted Soft Voting,28 Feats (H2),Soft Voting (Gen-Aware),0.9259,0.0001,0.0001,0.1013,COMPLETED
+A6,Stacking Meta-Classifier,28 Feats (H2),Logistic Meta-Learner,0.9282,0.0,0.0,0.2829,COMPLETED
+A7,Domain-Balanced Mixed Training,28 Feats (H2),M3_CatBoost,0.901182150151637,0.9985419704228286,0.9989320969968484,0.0008868877063719471,COMPLETED
+A8,Robustness-Aware Feature Masking,28 Feats (H2),CatBoost (R1),0.9263,0.0,0.0,0.2771,COMPLETED

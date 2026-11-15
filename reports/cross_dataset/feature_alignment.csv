@@ -1,0 +1,355 @@
+BCCC_Feature,CICIDS_Feature,Compatibility,Reason,Selected
+,Destination Port,incompatible,No direct mapping found for Destination Port -> dst_port,No
+,Flow Duration,incompatible,No direct mapping found for Flow Duration -> flow_duration,No
+,Total Fwd Packets,incompatible,No direct mapping found for Total Fwd Packets -> fwd_packets,No
+,Total Backward Packets,incompatible,No direct mapping found for Total Backward Packets -> bwd_packets,No
+fwd_total_payload_bytes,Total Length of Fwd Packets,semantically compatible,Mapped known flow features,Yes
+,Total Length of Bwd Packets,incompatible,No direct mapping found for Total Length of Bwd Packets -> total_length_of_bwd_packets,No
+fwd_payload_bytes_max,Fwd Packet Length Max,semantically compatible,Mapped known flow features,Yes
+fwd_payload_bytes_min,Fwd Packet Length Min,semantically compatible,Mapped known flow features,Yes
+fwd_payload_bytes_mean,Fwd Packet Length Mean,semantically compatible,Mapped known flow features,Yes
+fwd_payload_bytes_std,Fwd Packet Length Std,semantically compatible,Mapped known flow features,Yes
+bwd_payload_bytes_max,Bwd Packet Length Max,semantically compatible,Mapped known flow features,Yes
+bwd_payload_bytes_min,Bwd Packet Length Min,semantically compatible,Mapped known flow features,Yes
+bwd_payload_bytes_mean,Bwd Packet Length Mean,semantically compatible,Mapped known flow features,Yes
+bwd_payload_bytes_std,Bwd Packet Length Std,semantically compatible,Mapped known flow features,Yes
+bytes_rate,Flow Bytes/s,semantically compatible,Mapped known flow features,Yes
+packets_rate,Flow Packets/s,semantically compatible,Mapped known flow features,Yes
+,Flow IAT Mean,incompatible,No direct mapping found for Flow IAT Mean -> packets_iat_mean,No
+,Flow IAT Std,incompatible,No direct mapping found for Flow IAT Std -> packet_iat_std,No
+,Flow IAT Max,incompatible,No direct mapping found for Flow IAT Max -> packet_iat_max,No
+,Flow IAT Min,incompatible,No direct mapping found for Flow IAT Min -> packet_iat_min,No
+,Fwd IAT Total,incompatible,No direct mapping found for Fwd IAT Total -> fwd_packets_iat_total,No
+,Fwd IAT Mean,incompatible,No direct mapping found for Fwd IAT Mean -> fwd_packets_iat_mean,No
+,Fwd IAT Std,incompatible,No direct mapping found for Fwd IAT Std -> fwd_packets_iat_std,No
+,Fwd IAT Max,incompatible,No direct mapping found for Fwd IAT Max -> fwd_packets_iat_max,No
+,Fwd IAT Min,incompatible,No direct mapping found for Fwd IAT Min -> fwd_packets_iat_min,No
+,Bwd IAT Total,incompatible,No direct mapping found for Bwd IAT Total -> bwd_packets_iat_total,No
+,Bwd IAT Mean,incompatible,No direct mapping found for Bwd IAT Mean -> bwd_packets_iat_mean,No
+,Bwd IAT Std,incompatible,No direct mapping found for Bwd IAT Std -> bwd_packets_iat_std,No
+,Bwd IAT Max,incompatible,No direct mapping found for Bwd IAT Max -> bwd_packets_iat_max,No
+,Bwd IAT Min,incompatible,No direct mapping found for Bwd IAT Min -> bwd_packets_iat_min,No
+,Fwd PSH Flags,incompatible,No direct mapping found for Fwd PSH Flags -> fwd_psh_flags,No
+,Bwd PSH Flags,incompatible,No direct mapping found for Bwd PSH Flags -> bwd_psh_flags,No
+,Fwd URG Flags,incompatible,No direct mapping found for Fwd URG Flags -> fwd_urg_flags,No
+,Bwd URG Flags,incompatible,No direct mapping found for Bwd URG Flags -> bwd_urg_flags,No
+fwd_total_header_bytes,Fwd Header Length,semantically compatible,Mapped known flow features,Yes
+bwd_total_header_bytes,Bwd Header Length,semantically compatible,Mapped known flow features,Yes
+fwd_packets_rate,Fwd Packets/s,semantically compatible,Mapped known flow features,Yes
+bwd_packets_rate,Bwd Packets/s,semantically compatible,Mapped known flow features,Yes
+,Min Packet Length,incompatible,No direct mapping found for Min Packet Length -> min_payload_bytes,No
+,Max Packet Length,incompatible,No direct mapping found for Max Packet Length -> max_payload_bytes,No
+,Packet Length Mean,incompatible,No direct mapping found for Packet Length Mean -> mean_payload_bytes,No
+,Packet Length Std,incompatible,No direct mapping found for Packet Length Std -> std_payload_bytes,No
+,Packet Length Variance,incompatible,No direct mapping found for Packet Length Variance -> variance_payload_bytes,No
+fin_flag_counts,FIN Flag Count,semantically compatible,Mapped known flow features,Yes
+syn_flag_counts,SYN Flag Count,semantically compatible,Mapped known flow features,Yes
+rst_flag_counts,RST Flag Count,semantically compatible,Mapped known flow features,Yes
+psh_flag_counts,PSH Flag Count,semantically compatible,Mapped known flow features,Yes
+ack_flag_counts,ACK Flag Count,semantically compatible,Mapped known flow features,Yes
+urg_flag_counts,URG Flag Count,semantically compatible,Mapped known flow features,Yes
+cwr_flag_counts,CWE Flag Count,semantically compatible,Mapped known flow features,Yes
+ece_flag_counts,ECE Flag Count,semantically compatible,Mapped known flow features,Yes
+,Down/Up Ratio,incompatible,No direct mapping found for Down/Up Ratio -> down_per_up_ratio,No
+avg_segment_size,Average Packet Size,semantically compatible,Mapped known flow features,Yes
+fwd_avg_segment_size,Avg Fwd Segment Size,semantically compatible,Mapped known flow features,Yes
+bwd_avg_segment_size,Avg Bwd Segment Size,semantically compatible,Mapped known flow features,Yes
+,Fwd Header Length.1,incompatible,No direct mapping found for Fwd Header Length.1 -> fwd_header_length_1,No
+,Fwd Avg Bytes/Bulk,incompatible,No direct mapping found for Fwd Avg Bytes/Bulk -> fwd_avg_bytes_per_bulk,No
+,Fwd Avg Packets/Bulk,incompatible,No direct mapping found for Fwd Avg Packets/Bulk -> fwd_avg_packets_per_bulk,No
+,Fwd Avg Bulk Rate,incompatible,No direct mapping found for Fwd Avg Bulk Rate -> fwd_avg_bulk_rate,No
+,Bwd Avg Bytes/Bulk,incompatible,No direct mapping found for Bwd Avg Bytes/Bulk -> bwd_avg_bytes_per_bulk,No
+,Bwd Avg Packets/Bulk,incompatible,No direct mapping found for Bwd Avg Packets/Bulk -> bwd_avg_packets_per_bulk,No
+,Bwd Avg Bulk Rate,incompatible,No direct mapping found for Bwd Avg Bulk Rate -> bwd_avg_bulk_rate,No
+subflow_fwd_packets,Subflow Fwd Packets,semantically compatible,Mapped known flow features,Yes
+subflow_fwd_bytes,Subflow Fwd Bytes,semantically compatible,Mapped known flow features,Yes
+subflow_bwd_packets,Subflow Bwd Packets,semantically compatible,Mapped known flow features,Yes
+subflow_bwd_bytes,Subflow Bwd Bytes,semantically compatible,Mapped known flow features,Yes
+fwd_init_win_bytes,Init_Win_bytes_forward,semantically compatible,Mapped known flow features,Yes
+bwd_init_win_bytes,Init_Win_bytes_backward,semantically compatible,Mapped known flow features,Yes
+,act_data_pkt_fwd,incompatible,No direct mapping found for act_data_pkt_fwd -> fwd_act_data_pkts,No
+,min_seg_size_forward,incompatible,No direct mapping found for min_seg_size_forward -> fwd_min_seg_size,No
+active_mean,Active Mean,semantically compatible,Mapped known flow features,Yes
+active_std,Active Std,semantically compatible,Mapped known flow features,Yes
+active_max,Active Max,semantically compatible,Mapped known flow features,Yes
+active_min,Active Min,semantically compatible,Mapped known flow features,Yes
+idle_mean,Idle Mean,semantically compatible,Mapped known flow features,Yes
+idle_std,Idle Std,semantically compatible,Mapped known flow features,Yes
+idle_max,Idle Max,semantically compatible,Mapped known flow features,Yes
+idle_min,Idle Min,semantically compatible,Mapped known flow features,Yes
+protocol,,BCCC-only,Not present in CICIDS2017,No
+duration,,BCCC-only,Not present in CICIDS2017,No
+packets_count,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_count,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_count,,BCCC-only,Not present in CICIDS2017,No
+total_payload_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_total_payload_bytes,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_max,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_min,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_mean,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_std,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_variance,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_median,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_skewness,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_cov,,BCCC-only,Not present in CICIDS2017,No
+payload_bytes_mode,,BCCC-only,Not present in CICIDS2017,No
+fwd_payload_bytes_variance,,BCCC-only,Not present in CICIDS2017,No
+fwd_payload_bytes_median,,BCCC-only,Not present in CICIDS2017,No
+fwd_payload_bytes_skewness,,BCCC-only,Not present in CICIDS2017,No
+fwd_payload_bytes_cov,,BCCC-only,Not present in CICIDS2017,No
+fwd_payload_bytes_mode,,BCCC-only,Not present in CICIDS2017,No
+bwd_payload_bytes_variance,,BCCC-only,Not present in CICIDS2017,No
+bwd_payload_bytes_median,,BCCC-only,Not present in CICIDS2017,No
+bwd_payload_bytes_skewness,,BCCC-only,Not present in CICIDS2017,No
+bwd_payload_bytes_cov,,BCCC-only,Not present in CICIDS2017,No
+bwd_payload_bytes_mode,,BCCC-only,Not present in CICIDS2017,No
+total_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+max_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+min_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+mean_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+std_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+median_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+skewness_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+cov_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+mode_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+variance_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_max_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_min_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_mean_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_std_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_median_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_skewness_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_cov_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_mode_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+fwd_variance_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_max_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_min_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_mean_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_std_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_median_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_skewness_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_cov_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_mode_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+bwd_variance_header_bytes,,BCCC-only,Not present in CICIDS2017,No
+active_median,,BCCC-only,Not present in CICIDS2017,No
+active_skewness,,BCCC-only,Not present in CICIDS2017,No
+active_cov,,BCCC-only,Not present in CICIDS2017,No
+active_mode,,BCCC-only,Not present in CICIDS2017,No
+active_variance,,BCCC-only,Not present in CICIDS2017,No
+idle_median,,BCCC-only,Not present in CICIDS2017,No
+idle_skewness,,BCCC-only,Not present in CICIDS2017,No
+idle_cov,,BCCC-only,Not present in CICIDS2017,No
+idle_mode,,BCCC-only,Not present in CICIDS2017,No
+idle_variance,,BCCC-only,Not present in CICIDS2017,No
+fwd_bytes_rate,,BCCC-only,Not present in CICIDS2017,No
+bwd_bytes_rate,,BCCC-only,Not present in CICIDS2017,No
+down_up_rate,,BCCC-only,Not present in CICIDS2017,No
+avg_fwd_bytes_per_bulk,,BCCC-only,Not present in CICIDS2017,No
+avg_fwd_packets_per_bulk,,BCCC-only,Not present in CICIDS2017,No
+avg_fwd_bulk_rate,,BCCC-only,Not present in CICIDS2017,No
+avg_bwd_bytes_per_bulk,,BCCC-only,Not present in CICIDS2017,No
+avg_bwd_packets_bulk_rate,,BCCC-only,Not present in CICIDS2017,No
+avg_bwd_bulk_rate,,BCCC-only,Not present in CICIDS2017,No
+fwd_bulk_state_count,,BCCC-only,Not present in CICIDS2017,No
+fwd_bulk_total_size,,BCCC-only,Not present in CICIDS2017,No
+fwd_bulk_per_packet,,BCCC-only,Not present in CICIDS2017,No
+fwd_bulk_duration,,BCCC-only,Not present in CICIDS2017,No
+bwd_bulk_state_count,,BCCC-only,Not present in CICIDS2017,No
+bwd_bulk_total_size,,BCCC-only,Not present in CICIDS2017,No
+bwd_bulk_per_packet,,BCCC-only,Not present in CICIDS2017,No
+bwd_bulk_duration,,BCCC-only,Not present in CICIDS2017,No
+fwd_fin_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_psh_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_urg_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_ece_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_syn_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_ack_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_cwr_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fwd_rst_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_fin_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_psh_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_urg_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_ece_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_syn_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_ack_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_cwr_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+bwd_rst_flag_counts,,BCCC-only,Not present in CICIDS2017,No
+fin_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+psh_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+urg_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+ece_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+syn_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+ack_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+cwr_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+rst_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_fin_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_psh_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_urg_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_ece_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_syn_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_ack_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_cwr_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_rst_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_fin_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_psh_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_urg_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_ece_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_syn_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_ack_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_cwr_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_rst_flag_percentage_in_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_fin_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_psh_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_urg_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_ece_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_syn_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_ack_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_cwr_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+fwd_rst_flag_percentage_in_fwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_fin_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_psh_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_urg_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_ece_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_syn_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_ack_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_cwr_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+bwd_rst_flag_percentage_in_bwd_packets,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_mean,,BCCC-only,Not present in CICIDS2017,No
+packet_IAT_std,,BCCC-only,Not present in CICIDS2017,No
+packet_IAT_max,,BCCC-only,Not present in CICIDS2017,No
+packet_IAT_min,,BCCC-only,Not present in CICIDS2017,No
+packet_IAT_total,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_median,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_skewness,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_cov,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_mode,,BCCC-only,Not present in CICIDS2017,No
+packets_IAT_variance,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_mean,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_std,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_max,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_min,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_total,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_median,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_skewness,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_cov,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_mode,,BCCC-only,Not present in CICIDS2017,No
+fwd_packets_IAT_variance,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_mean,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_std,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_max,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_min,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_total,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_median,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_skewness,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_cov,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_mode,,BCCC-only,Not present in CICIDS2017,No
+bwd_packets_IAT_variance,,BCCC-only,Not present in CICIDS2017,No
+delta_start,,BCCC-only,Not present in CICIDS2017,No
+handshake_duration,,BCCC-only,Not present in CICIDS2017,No
+handshake_state,,BCCC-only,Not present in CICIDS2017,No
+min_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+max_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mean_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mode_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+variance_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+std_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+median_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+skewness_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+cov_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mean_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mode_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+variance_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+std_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+median_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+skewness_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+cov_bwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+min_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+max_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mean_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+mode_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+variance_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+std_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+median_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+skewness_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+cov_fwd_packets_delta_time,,BCCC-only,Not present in CICIDS2017,No
+min_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_bwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_fwd_packets_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_bwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_fwd_header_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_bwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+min_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+max_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mean_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+mode_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+variance_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+std_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+median_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+skewness_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No
+cov_fwd_payload_bytes_delta_len,,BCCC-only,Not present in CICIDS2017,No

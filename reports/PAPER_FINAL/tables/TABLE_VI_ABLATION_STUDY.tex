@@ -1,0 +1,15 @@
+\begin{tabular}{llllrrrrl}
+\toprule
+Ablation\_ID & Description & Features & Model & BCCC\_Acc & Target\_Recall & Target\_F1 & Target\_FPR & Status \\
+\midrule
+A0 & Baseline Naive Alignment & 40 Raw Feats & Random Forest & 0.910300 & 0.002700 & 0.004300 & 0.001000 & COMPLETED \\
+A1 & Unit Harmonized Baseline & 24 Feats (H0) & Random Forest & 0.929200 & 0.097400 & 0.121800 & 0.012500 & COMPLETED \\
+A2 & Corrected Log-Rates (H1) & 24 Feats (H1) & CatBoost & 0.928400 & 0.088300 & 0.142700 & 0.195300 & COMPLETED \\
+A3 & Behavioral Invariants (H2) & 28 Feats (H2) & CatBoost & 0.928300 & 0.021600 & 0.033900 & 0.328400 & COMPLETED \\
+A4 & Individual Tree Models & 28 Feats (H2) & RF vs XGB vs Cat & 0.928600 & 0.000400 & 0.000700 & 0.094300 & COMPLETED \\
+A5 & Weighted Soft Voting & 28 Feats (H2) & Soft Voting (Gen-Aware) & 0.925900 & 0.000100 & 0.000100 & 0.101300 & COMPLETED \\
+A6 & Stacking Meta-Classifier & 28 Feats (H2) & Logistic Meta-Learner & 0.928200 & 0.000000 & 0.000000 & 0.282900 & COMPLETED \\
+A7 & Domain-Balanced Mixed Training & 28 Feats (H2) & M3\_CatBoost & 0.901182 & 0.998542 & 0.998932 & 0.000887 & COMPLETED \\
+A8 & Robustness-Aware Feature Masking & 28 Feats (H2) & CatBoost (R1) & 0.926300 & 0.000000 & 0.000000 & 0.277100 & COMPLETED \\
+\bottomrule
+\end{tabular}

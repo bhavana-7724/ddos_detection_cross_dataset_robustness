@@ -1,0 +1,13 @@
+{
+  "bccc_train_samples": 80000,
+  "bccc_test_samples": 105117,
+  "bccc_train_test_feature_overlap": 57926,
+  "bccc_train_conflicting_labels": 282,
+  "cicids_train_samples": 80000,
+  "cicids_test_samples": 33862,
+  "cicids_train_test_feature_overlap": 5664,
+  "cicids_train_conflicting_labels": 11,
+  "identifier_leakage_status": "CLEAN (IPs, ports, timestamps, flow_ids strictly excluded from H2)",
+  "preprocessing_leakage_status": "CLEAN (Fixed clips 1e-4, medians fitted on training only)",
+  "threshold_leakage_status": "CLEAN (Threshold tau=0.22 derived strictly on source validation data)"
+}
