@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ddos-detection-cross-dataset-robustness"
+version = "2.0.0"
+description = "Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  {name = "Muyo T. Vadeo"},
+  {name = "Amuluru Bhavana"},
+  {name = "Bolla Umanjali"},
+  {name = "Karthik N."},
+  {name = "Vaani V."}
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+markers = [
+  "local_artifacts: requires locally staged datasets, checkpoints, or private closure PDFs",
+]

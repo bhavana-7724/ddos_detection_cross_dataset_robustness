@@ -1,0 +1,25 @@
+robustness_suite:
+  evaluation_seeds: [42, 123, 2026]
+  models_evaluated:
+    - {id: "Frozen_M3_Stacking", threshold: 0.80, source: "reports/JNCA_FINAL_VALIDATION/models/jnca_val_selected_model.pkl"}
+    - {id: "G1_MixedM3_Stacking", threshold: 0.80, note: "Clean 80k M3 Stacking refit"}
+    - {id: "G5_JitterAug_Stacking", threshold: 0.80, note: "160k clean + 0.05 sigma Gaussian jitter refit (seed=77)"}
+    - {id: "G7_RobustnessBlend", threshold: 0.80, note: "0.5 * p_G1 + 0.5 * p_G5"}
+    - {id: "M3_RF", threshold: 0.50, note: "Best individual supervised M3 baseline"}
+  external_corruption_slice:
+    source: "CIC-DDoS2019 (Portmap.csv + UDPLag.csv)"
+    total_rows: 100000
+    benign_preserved: 8802
+    attack_sampled: 91198
+    note: "Full N=916,859 is used for clean external evaluation"
+  stress_conditions_17:
+    gaussian_noise_sigmas: [0.01, 0.05, 0.10, 0.20]
+    type_aware_physical_sigmas: [0.01, 0.05, 0.10, 0.20]
+    independent_mcar_missing_rates: [0.05, 0.10, 0.20]
+    group_structured_missingness:
+      - {group: "rates", frac: 0.10}
+      - {group: "rates", frac: 0.20}
+      - {group: "headers", frac: 0.10}
+      - {group: "length_moments", frac: 0.10}
+    outlier_contamination_fracs: [0.01, 0.05, 0.10]
+  qualification: "Non-adversarial synthetic & physical telemetry corruptions; NOT adversarial evasion attacks."

@@ -1,0 +1,31 @@
+protocols:
+  historical_three_class:
+    dataset: "BCCC-cPacket-Cloud-DDoS-2024"
+    split_ratios: [0.70, 0.15, 0.15]
+    train_size: 490541
+    val_size: 105116
+    test_size: 105117
+    features: 319
+  historical_zero_shot_40feat:
+    train: "BCCC-2024 (490,541)"
+    test: "CICIDS2017 Complete 8 files (2,830,743)"
+    decision_rules_audited: ["3-class Argmax (pred!=1)", "Binary threshold 0.50 on P(Attack)+P(Suspicious)"]
+  strict_splits_h2:
+    S0_Random_Full: "70/15/15 stratified (490,541 / 105,116 / 105,117)"
+    S0_Random_Match80k: "80,000 stratified subsample against 105,117 test"
+    S1_FeatureVector_Disjoint: "StratifiedGroupKFold on rounded canonical H2 row hash (0 OOF overlap)"
+    S2_HostPair_Disjoint: "StratifiedGroupKFold on min(src,dst)--max(src,dst) (0 OOF overlap)"
+    S3_Chronological: "Timestamp-ordered 70/15/15 BCCC, 65/15/20 CICIDS Fri; forward-time expanding OOF"
+    S4_Day4_Holdout: "Days 1-3 Train/Val (523,000 / 92,295), Day 4 Holdout Test (85,479)"
+  domain_compositions_m0_m4:
+    M0: "80,000 BCCC-only"
+    M1: "80,000 CICIDS2017-Friday-only"
+    M2: "40,000 random BCCC + 40,000 random CICIDS2017-Friday"
+    M3: "20,000 per (domain x class) cell = 80,000 strictly balanced"
+    M4: "M2 with inverse domain weights"
+  validation_selection:
+    split: "BCCC_Val + CICIDS_Fri_Val"
+    threshold_grid: [0.10, 0.15, 0.20, 0.25, 0.30, 0.35, 0.40, 0.45, 0.50, 0.55, 0.60, 0.65, 0.70, 0.75, 0.80, 0.85, 0.90]
+    fpr_constraint: 0.05
+    frozen_tau_star: 0.80
+    diagnostic_tau: 0.50
