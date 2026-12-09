@@ -8,7 +8,7 @@ data/**
 !data/README.md
 !data/dataset_manifest.json
 !data/.env.example
-datasets/
+/datasets/
 *.zip
 *.tar.gz
 *.tgz
@@ -16,9 +16,9 @@ datasets/
 *.7z
 
 # Model Checkpoints & Large Serialised Binary Predictions
-checkpoints/
-models/
-saved_models/
+/checkpoints/
+/models/
+/saved_models/
 *.joblib
 *.pkl
 *.npz

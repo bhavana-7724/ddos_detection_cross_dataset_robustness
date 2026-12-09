@@ -1,0 +1,87 @@
+# Verified Model Configurations for All Ensembles and Baselines
+# Matches results/reproducibility/MODEL_CONFIGS_VERIFIED.json and src/jnca_validation/exp2_model_selection.py
+
+h2_mixed_domain_ensemble:
+  feature_schema: H2
+  n_features: 28
+  feature_schema_sha256: "740660a574f5c63b99653a0b32b4c2b30587303312d026f3c9881fb18739f06e"
+  primary_seed: 42
+  oof_folds: 3
+  base_learners:
+    random_forest:
+      n_estimators: 100
+      max_depth: 15
+      min_samples_split: 10
+      random_state: 42
+    xgboost:
+      n_estimators: 100
+      max_depth: 6
+      learning_rate: 0.10
+      subsample: 0.8
+      colsample_bytree: 0.8
+      eval_metric: logloss
+      random_state: 42
+    catboost:
+      iterations: 100
+      depth: 6
+      learning_rate: 0.10
+      l2_leaf_reg: 5
+      random_seed: 42
+  meta_learner:
+    type: LogisticRegression
+    C: 1.0
+    penalty: l2
+    solver: lbfgs
+    max_iter: 500
+    frozen_m3_weights:
+      w_rf: 6.6342
+      w_xgb: 2.4878
+      w_cat: 0.8423
+      intercept: -3.8959
+  operating_thresholds:
+    diagnostic_default: 0.50
+    validation_calibrated_m3: 0.80
+    selection_constraint: "max validation harmonic F1 subject to validation mean FPR <= 0.05"
+  variants:
+    M3_Stacking:
+      training_pool: "80,000 mixed-domain flows (40k BCCC + 40k CICIDS Friday)"
+      checkpoint_sha256: "5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a"
+    G1_Reference_Stacking:
+      description: "Clean H2 OOF Stacking refit on 80,000 M3 training flows"
+      jitter_sigma: 0.0
+    G5_Jitter_Augmented_Stacking:
+      description: "Clean 80,000 M3 flows + 1x Gaussian jittered copy (sigma=0.05 * sigma_BCCC, clipped >= 0, seed=77)"
+      n_training_rows: 160000
+      jitter_sigma: 0.05
+      jitter_seed: 77
+    G7_Robustness_Blend:
+      description: "Equal-weighted probability blend: 0.5 * p_G1 + 0.5 * p_G5"
+      blend_weights: [0.5, 0.5]
+
+historical_3class_bccc:
+  feature_representation: "319 processed float64 features (from raw BCCC minus identifiers)"
+  optuna_trials_per_model: 3
+  seed: 42
+  base_learners:
+    random_forest:
+      n_estimators: 84
+      max_depth: 17
+      min_samples_split: 3
+      class_weight: balanced
+    xgboost:
+      n_estimators: 98
+      max_depth: 6
+      learning_rate: 0.1522077774884721
+    catboost:
+      iterations: 94
+      depth: 6
+      learning_rate: 0.09699655418650217
+  ensembles:
+    soft_voting: "Equal-weight probability average (RF, XGB, CAT)"
+    stacking: "LogisticRegression meta-learner (C=1.0, max_iter=1000) over 5-fold OOF probabilities"
+
+historical_40_feature_transfer:
+  feature_representation: "40 common flow features (src/cross_dataset/common_features.py)"
+  base_hyperparameters: "Matches historical_3class_optuna_partial"
+  meta_learner: "5-fold StackingClassifier with LogisticRegression(C=1.0, max_iter=1000)"
+  external_binary_mapping: "P(Attack) + P(Suspicious) = 1 - P(Benign); argmax rule predicts Benign vs non-Benign"
