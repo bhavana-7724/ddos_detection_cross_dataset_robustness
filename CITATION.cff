@@ -1,0 +1,44 @@
+cff-version: 1.2.0
+message: "If you use this software or empirical benchmark suite, please cite the software repository as below."
+title: "Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection"
+version: "2.0.0-jnca"
+date-released: "2026-12-09"
+repository-code: "https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness"
+keywords:
+  - DDoS detection
+  - cross-dataset generalisation
+  - data dependence
+  - feature harmonisation
+  - ensemble robustness
+  - probability calibration
+authors:
+  - family-names: "Vadeo"
+    given-names: "Muyo T."
+    affiliation: "National Institute of Technology Puducherry"
+  - family-names: "Bhavana"
+    given-names: "Amuluru"
+    affiliation: "National Institute of Technology Puducherry"
+  - family-names: "Umanjali"
+    given-names: "Bolla"
+    affiliation: "National Institute of Technology Puducherry"
+  - family-names: "N."
+    given-names: "Karthik"
+    affiliation: "National Institute of Technology Puducherry"
+  - family-names: "V."
+    given-names: "Vaani"
+    affiliation: "National Institute of Technology Puducherry"
+references:
+  - type: article
+    title: "Enhanced Detection of Distributed Denial of Service Attacks in Cloud Platforms Using Machine Learning"
+    authors:
+      - family-names: "Tawalbeh"
+        given-names: "L."
+      - family-names: "Almomani"
+        given-names: "R."
+      - family-names: "Daraghmeh"
+        given-names: "A."
+    journal: "Cluster Computing"
+    volume: 29
+    pages: "200"
+    year: 2026
+    doi: "10.1007/s10586-025-05897-7"

@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Mixed-Domain Candidate Ranking (Validation-Only Selection vs. Development-Exposed Test)}
+\label{tab:mixed_domain}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllllrl}
+\toprule
+Model\_ID & Val\_Harmonic\_F1\_Clean & Val\_Harmonic\_F1\_Corrupt\_s05 & Val\_Only\_Selection\_Score & BCCC\_Test\_F1\_th50 & CICIDS\_Test\_F1\_th50 & Test\_Harmonic\_F1\_Clean & Selected\_By\_Val\_Only & Evaluation\_Tag \\
+\midrule
+M3\_Stacking & 0.9489 & 0.6862 & 0.8474 & 0.9027 & 0.9992 & 0.9485 & True & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M3\_CatBoost & 0.9474 & 0.5007 & 0.8364 & 0.9012 & 0.9989 & 0.9475 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M2\_CatBoost & 0.9479 & 0.4832 & 0.8325 & 0.9016 & 0.9990 & 0.9478 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M4\_CatBoost & 0.9479 & 0.4832 & 0.8310 & 0.9016 & 0.9990 & 0.9478 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M3\_XGBoost & 0.9485 & 0.4887 & 0.8293 & 0.9027 & 0.9991 & 0.9485 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M3\_SoftVoting & 0.9486 & 0.4721 & 0.7993 & 0.9029 & 0.9991 & 0.9486 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+M3\_RandomForest & 0.9499 & 0.4243 & 0.7904 & 0.9049 & 0.9992 & 0.9497 & False & Development-Exposed Benchmark (Mixed-Domain Held-Out Test) \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

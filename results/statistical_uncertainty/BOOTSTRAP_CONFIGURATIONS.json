@@ -1,0 +1,7 @@
+{
+  "n_replicates_requested": 1000,
+  "seed": 42,
+  "percentile_ci_level": 0.95,
+  "cluster_weighting_rule": "Uniform draw across unique clusters with replacement; global micro-sum F1/Recall/FPR per replicate",
+  "zero_positive_replicate_policy": "Excluded from conditional empirical percentiles and exact count logged in Zero_Pos_Skipped_Replicates"
+}

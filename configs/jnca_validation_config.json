@@ -1,0 +1,32 @@
+{
+  "project": "When DDoS Detectors Fail to Transfer: Flow Harmonization, Ensemble Learning, and Robustness Across Network Datasets",
+  "target_venue": "Journal of Network and Computer Applications (Elsevier)",
+  "random_seeds": [42, 123, 2026],
+  "primary_seed": 42,
+  "feature_schema": {
+    "mode": "H2",
+    "num_features": 28,
+    "duration_unit": "seconds",
+    "duration_clip_floor_sec": 0.0001,
+    "header_clip_floor": 0.0,
+    "excluded_identifiers": ["flow_id", "timestamp", "src_ip", "dst_ip", "src_port", "dst_port", "protocol", "activity", "SimillarHTTP", "Inbound"]
+  },
+  "model_selection": {
+    "protocol": "Strict Validation-Only Pre-Declared Multi-Objective Score",
+    "weights": {
+      "val_clean_harmonic_f1": 0.25,
+      "val_worst_domain_f1": 0.20,
+      "val_corrupt_harmonic_f1_sigma0.05": 0.25,
+      "val_1_minus_mean_fpr": 0.20,
+      "complexity_efficiency": 0.10
+    },
+    "threshold_calibration_rule": "Maximize validation harmonic F1 subject to validation mean FPR <= 0.05; default tau=0.50 always reported alongside."
+  },
+  "robustness_grid": {
+    "gaussian_sigmas": [0.0, 0.01, 0.05, 0.1, 0.2, 0.5],
+    "missing_rates": [0.0, 0.05, 0.1, 0.2, 0.3],
+    "outlier_rates": [0.0, 0.01, 0.05, 0.1, 0.2],
+    "prior_shift_prevalences": [0.01, 0.05, 0.1, 0.2, 0.4]
+  },
+  "output_directory": "reports/JNCA_FINAL_VALIDATION"
+}

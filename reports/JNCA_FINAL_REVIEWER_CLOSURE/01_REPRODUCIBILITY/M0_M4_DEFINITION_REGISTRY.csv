@@ -1,0 +1,6 @@
+Model_ID,Composition,Class_Domain_Balance,Weighting,Source
+M0,"BCCC-only 80,000 train flows",Natural BCCC train ratio,Uniform (1.0),exp2_model_selection.py / execute_final_pipeline.py
+M1,"CICIDS2017-Friday-only 80,000 train flows",Natural CICIDS Fri train ratio,Uniform (1.0),exp2_model_selection.py / execute_final_pipeline.py
+M2,"40,000 BCCC + 40,000 CICIDS Fri (80,000 total)",Random uniform draw per domain (~41% / ~57% pos),Uniform (1.0),exp2_model_selection.py:L115-119
+M3,"20k BCCC-Ben + 20k BCCC-Att + 20k CIC-Ben + 20k CIC-Att (80,000 total)",Strict 25% per (domain x class) cell,Uniform (balanced by construction),exp2_model_selection.py:L121-130
+M4,Same 40k BCCC + 40k CICIDS draw as M2,Historical domain inverse weights (w_B=w_C=1.0),sample_weight (historical domain balance),exp2_model_selection.py:L132-136

@@ -1,0 +1,10 @@
+Dataset,Split_Protocol,Train_Size,Test_Size,Temporal_Overlap,Attack_Family_Overlap
+BCCC-2024,S0_Random_70_15_15,490541,105117,"Overlap 460741s (Tr [12-14 09:01..12-19 17:00], Te [12-14 09:01..12-19 17:00])",100.00% test rows in train activities (unseen=0)
+BCCC-2024,S0_Random_Matched80k,80000,105117,"Overlap 460730s (Tr [12-14 09:01..12-19 16:59], Te [12-14 09:01..12-19 17:00])",100.00% test rows in train activities (unseen=0)
+BCCC-2024,S1_FeatureVector_Disjoint,390597,180309,"Overlap 460729s (Tr [12-14 09:01..12-19 17:00], Te [12-14 09:01..12-19 16:59])",100.00% test rows in train activities (unseen=0)
+BCCC-2024,S2_HostPair_Disjoint,457254,121760,"Overlap 460740s (Tr [12-14 09:01..12-19 17:00], Te [12-14 09:01..12-19 17:00])",100.00% test rows in train activities (unseen=0)
+BCCC-2024,S3_Chronological_70_15_15,490541,105117,"Overlap 0s (Tr [12-14 09:01..12-18 11:46], Te [12-18 16:05..12-19 17:00])",92.21% test rows in train activities (unseen=5)
+BCCC-2024,S4_Day4_Holdout,523000,85479,"Overlap 0s (Tr [12-14 09:01..12-18 17:00], Te [12-19 08:59..12-19 17:00])",90.42% test rows in train activities (unseen=5)
+BCCC-2024,Dedup_Sensitivity_ExclConflict,132224,28334,"Overlap 460715s (Tr [12-14 09:01..12-19 17:00], Te [12-14 09:01..12-19 16:59])",100.00% test rows in train activities (unseen=0)
+CICIDS2017_Friday,S0_Random_Matched80k,80000,33862,"Overlap 5520s (Tr [07-07 03:30..07-07 05:02], Te [07-07 03:30..07-07 05:02])",100.00% test rows in train activities (unseen=0)
+CICIDS2017_Friday,S3_Chronological_65_15_20,146734,45149,"Overlap 0s (Tr [07-07 03:30..07-07 04:10], Te [07-07 04:14..07-07 05:02])",100.00% test rows in train activities (unseen=0)

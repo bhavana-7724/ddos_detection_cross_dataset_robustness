@@ -1,0 +1,28 @@
+{
+  "dataset_name": "CIC-DDoS2019 (03-11 Testing Day Capture: Portmap.csv + UDPLag.csv)",
+  "source_distribution": "UNB Canadian Institute for Cybersecurity (mirror: huggingface.co/datasets/baalajimaestro/CICDDoS2019)",
+  "capture_date": "2018-11-03 (strictly independent from BCCC 2023-12 and CICIDS2017 2017-07)",
+  "files": {
+    "Portmap.csv": {
+      "path": "data/cicddos2019/Portmap.csv",
+      "size_bytes": 78611080,
+      "sha256": "d0148da21f3c645b32b21b59386721eddd497a16e3de4e2950391e575fca2e28"
+    },
+    "UDPLag.csv": {
+      "path": "data/cicddos2019/UDPLag.csv",
+      "size_bytes": 319793413,
+      "sha256": "c8a471f56721118dc0c5ae86ae348cd261f81cf7313c08f5bbdf913005ce7ced"
+    }
+  },
+  "frozen_model_id": "M3_Stacking",
+  "frozen_checkpoint_sha256": "5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a",
+  "feature_schema_sha256": "740660a574f5c63b99653a0b32b4c2b30587303312d026f3c9881fb18739f06e",
+  "frozen_thresholds": {
+    "default": 0.5,
+    "val_calibrated": 0.8
+  },
+  "git_commit_hash": "b4f8836698326738f9815b50a5839bc0ed14f0a2",
+  "preprocessing_frozen": "Deterministic H2 transform (duration/1e6 for CIC, clip dur >= 1e-4, clip headers >= 0, log1p rates/ratios)",
+  "adaptation_on_target": "NONE (strict zero-shot inference; no target-label tuning, no target scaling)",
+  "prior_inspection_disclosure": "File column schema, integer-overflow check, and total label counts verified prior to execution; zero model weights or thresholds tuned on CIC-DDoS2019."
+}

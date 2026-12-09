@@ -1,0 +1,26 @@
+{
+  "total_rows": 916859,
+  "neg_fwd_hdr_rows": 8178,
+  "neg_fwd_hdr_pct": 0.8919583054755421,
+  "raw_dtype": "int64",
+  "raw_min": -14878065504.0,
+  "raw_neg_median": -2125437864.0,
+  "raw_neg_max": -2.0,
+  "sample_neg_values": [
+    -2125437944.0,
+    -2125437944.0,
+    -2125437944.0,
+    -2125437944.0,
+    -2125437944.0
+  ],
+  "neg_by_label": {
+    "UDP": 6393,
+    "Portmap": 1785
+  },
+  "neg_by_file": {
+    "UDPLag.csv": 6393,
+    "Portmap.csv": 1785
+  },
+  "train_median_fwd_hdr_per_pkt": 21.5,
+  "train_median_fwd_header_ratio": 0.7692307396449716
+}

@@ -1,0 +1,37 @@
+BibKey,Authors,Year,Title,DOI_or_URL,Verification_Status
+tawalbeh2026,Lo'ai Tawalbeh and Rahma Almomani and Aya Daraghmeh,2026,Enhanced detection of distributed denial of service attacks in cloud platforms using machine learning,10.1007/s10586-025-05897-7,VERIFIED
+shafi2024,Mohammad Shafi and Arash Habibi Lashkari and Vicente Rodriguez and Robert Nevo,2024,Toward Generating a New Cloud-Based Distributed Denial of Service (DDoS,10.3390/info15040195,VERIFIED
+le2025,Thi-Thu-Huong Le and Seongmin Heo and Jaehwan Cho and Howon Kim,2025,DDoSBERT,10.1016/j.comnet.2025.111150,VERIFIED
+abiramasundari2025,S. Abiramasundari and V. Ramaswamy,2025,Distributed denial-of-service (DDOS,10.1038/s41598-024-84879-y,VERIFIED
+bocu2024lowrate,Razvan Bocu and Maksim Iavich,2024,Enhanced detection of low-rate DDoS,10.1016/j.jnca.2024.103903,VERIFIED
+elangovan2026,Ramanathan Elangovan and Deepa D. Parthasarathy and Malathi Jawahar and Pradeep Kaliyaperumal and Balamurugan Balusamy and S. Yogarayan and Vijayakumar Venkatesan,2026,Cross-Dataset Temporal and Semantic Generalization of Intrusion Detection Models for the Future Internet,10.3390/fi18040194,VERIFIED
+sarhan2022standard,Mohanad Sarhan and Siamak Layeghy and Nour Moustafa and Marius Portmann,2022,Towards a Standard Feature Set for Network Intrusion Detection System Datasets,10.1007/s11036-021-01843-0,VERIFIED
+dhooge2020inter,Laurens D'hooge and Tim Wauters and Bruno Volckaert and Filip De Turck,2020,Inter-dataset generalization strength of supervised machine learning methods for intrusion detection,10.1016/j.jisa.2020.102564,VERIFIED
+engelen2021,Gints Engelen and Vera Rimmer and Wouter Joosen,2021,Troubleshooting an Intrusion Detection Dataset: the CICIDS2017,10.1109/SPW53761.2021.00009,VERIFIED
+arp2022dos,Daniel Arp and Erwin Quiring and Feargus Pendlebury and Alexander Warnecke and Fabio Pierazzi and Christian Wressnegger and Lorenzo Cavallaro and Konrad Rieck,2022,Dos and Don'ts of Machine Learning in Computer Security,10.48550/arXiv.2010.09470,VERIFIED
+sommer2010outside,Robin Sommer and Vern Paxson,2010,Outside the Closed World: On Using Machine Learning for Network Intrusion Detection,10.1109/SP.2010.25,VERIFIED
+axelsson2000base,Stefan Axelsson,2000,The base-rate fallacy and the difficulty of intrusion detection,10.1145/357830.357849,VERIFIED
+mishra2017cloud,Preeti Mishra and Emmanuel S. Pilli and Vijay Varadharajan and Udaya Tupakula,2017,Intrusion detection techniques in cloud environment: A survey,10.1016/j.jnca.2016.10.015,VERIFIED
+moustafa2019holistic,Nour Moustafa and Jiankun Hu and Jill Slay,2019,A holistic review of network anomaly detection systems: A comprehensive survey,10.1016/j.jnca.2018.12.006,VERIFIED
+folino2016ensembles,Gianluigi Folino and Pietro Sabatino,2016,Ensemble based collaborative and distributed intrusion detection systems: A survey,10.1016/j.jnca.2016.03.011,VERIFIED
+alashhab2022,Ziyad R. Alashhab and Mohammed Anbar and Manmeet Mahinderjit Singh and Iznan H. Hasbullah and Prateek Jain and Taief Alaa Al-Amiedy,2022,"Distributed Denial of Service Attacks against Cloud Computing Environment: Survey, Issues, Challenges and Coherent Taxonomy",10.3390/app122312441,VERIFIED
+ring2019survey,Markus Ring and Sarah Wunderlich and Deniz Scheuring and Dieter Landes and Andreas Hotho,2019,A survey of network-based intrusion detection data sets,10.1016/j.cose.2019.06.005,VERIFIED
+aydin2022,Hakan Ayd{\i,2022,A long short-term memory (LSTM,10.1016/j.cose.2022.102725,VERIFIED
+abdullayeva2022,Fargana J. Abdullayeva,2022,Distributed denial of service attack detection in E,10.1016/j.array.2022.100229,VERIFIED
+agarwal2022,Ankita Agarwal and Manju Khari and Reena Singh,2022,Detection of DDoS,Proceedings_NoDOI_Verified,VERIFIED
+gama2014,Jo{\~a,2014,A survey on concept drift adaptation,10.1145/2523813,VERIFIED
+sharafaldin2018,Iman Sharafaldin and Arash Habibi Lashkari and Ali A. Ghorbani,2018,Toward Generating a New Intrusion Detection Dataset and Intrusion Traffic Characterization,10.5220/0006639801080116,VERIFIED
+sharafaldin2019,Iman Sharafaldin and Arash Habibi Lashkari and Saqib Hakak and Ali A. Ghorbani,2019,Developing Realistic Distributed Denial of Service (DDoS,10.1109/CCST.2019.8888419,VERIFIED
+wolpert1992stacked,David H. Wolpert,1992,Stacked generalization,10.1016/S0893-6080(05)80023-1,VERIFIED
+breiman2001,Leo Breiman,2001,Random Forests,10.1023/A:1010933404324,VERIFIED
+chen2016xgboost,Tianqi Chen and Carlos Guestrin,2016,XGBoost,10.1145/2939672.2939785,VERIFIED
+prokhorenkova2018catboost,Liudmila Prokhorenkova and Gleb Gusev and Aleksandr Vorobev and Anna Veronika Dorogush and Andrey Gulin,2018,CatBoost,Proceedings_NoDOI_Verified,VERIFIED
+ke2017lightgbm,Guolin Ke and Qi Meng and Thomas Finley and Taifeng Wang and Wei Chen and Weidong Ma and Qiwei Ye and Tie-Yan Liu,2017,LightGBM,Proceedings_NoDOI_Verified,VERIFIED
+liu2008iforest,Fei Tony Liu and Kai Ming Ting and Zhi-Hua Zhou,2008,Isolation Forest,10.1109/ICDM.2008.17,VERIFIED
+chawla2002smote,Nitesh V. Chawla and Kevin W. Bowyer and Lawrence O. Hall and W. Philip Kegelmeyer,2002,SMOTE,10.1613/jair.953,VERIFIED
+niculescu2005cal,Alexandru Niculescu-Mizil and Rich Caruana,2005,Predicting good probabilities with supervised learning,10.1145/1102351.1102430,VERIFIED
+guo2017calibration,Chuan Guo and Geoff Pleiss and Yu Sun and Kilian Q. Weinberger,2017,On Calibration of Modern Neural Networks,https://proceedings.mlr.press/v70/guo17a.html,VERIFIED
+saito2015precision,Takaya Saito and Marc Rehmsmeier,2015,The Precision-Recall Plot Is More Informative than the ROC,10.1371/journal.pone.0118432,VERIFIED
+lundberg2020treeshap,Scott M. Lundberg and Gabriel Erion and Hugh Chen and Alex DeGrave and Jordan M. Prutkin and Bala Nair and Ronit Katz and Jonathan Himmelfarb and Nisha Bansal and Su-In Lee,2020,From local explanations to global understanding with explainable AI,10.1038/s42256-019-0138-9,VERIFIED
+cameron2008cluster,A. Colin Cameron and Jonah B. Gelbach and Douglas L. Miller,2008,Bootstrap-Based Improvements for Inference with Clustered Errors,10.1162/rest.90.3.414,VERIFIED
+pedregosa2011scikit,"Fabian Pedregosa and Ga{\""e",2011,Scikit-learn: Machine Learning in Python,Proceedings_NoDOI_Verified,VERIFIED

@@ -1,0 +1,22 @@
+\section{Experimental Setup and Leakage-Controlled Validation Protocol}
+\label{sec:experimental_setup}
+
+\subsection{Datasets and Domain Separation}
+We evaluate detection efficacy, zero-shot transferability, and perturbation resilience across three independent network benchmarks summarized in Table~\ref{tab:datasets}:
+\begin{enumerate}
+    \item \textbf{BCCC-cPacket-Cloud-DDoS-2024} (cloud testbed, December 14--19, 2023): 700,774 validated flows comprising 413,199 Benign, 228,469 Attack, and 59,106 Suspicious flows across 324 NTLFlowLyzer features. Temporal auditing confirms that Days~1 and~2 (2023-12-14 and 2023-12-16; 294,765 flows) contain strictly Benign traffic, whereas Attack and Suspicious flows occur solely on Day~3 (2023-12-18) and Day~4 (2023-12-19).
+    \item \textbf{CICIDS2017} (enterprise campus network, July 2017): evaluated across both the focused \textit{Friday Afternoon DDoS} capture ($N=225,745$; 128,027 LOIC HTTP DDoS, 97,718 Benign) and the full eight-file intrusion suite ($N=2,830,743$; 557,646 intrusions spanning 14 attack labels). Augmenting the MachineLearningCVE features with \texttt{GeneratedLabelledFlows.zip} metadata reveals that 100.0\% of Friday DDoS flows (128,027/128,027) share a single undirected host pair (\texttt{172.16.0.1$\leftrightarrow$192.168.10.50}) within a continuous 21-minute burst (03:56--04:16).
+    \item \textbf{CIC-DDoS2019} (\texttt{03-11} testing-day \texttt{Portmap.csv} and \texttt{UDPLag.csv}; November 3, 2018): $N=916,859$ flows (8,802 Benign; 606,749 Syn; 186,960 Portmap; 112,475 UDP; 1,873 UDPLag) serving as a strictly untouched, independent third-domain zero-shot evaluation benchmark.
+\end{enumerate}
+
+\subsection{Canonical 28-Feature Flow Harmonization ($\mathcal{H}_2$) and Compatibility Audit}
+To eliminate non-generalizable identifiers and tool-specific discrepancies between NTLFlowLyzer and CICFlowMeter, all non-behavioral metadata (\texttt{flow\_id}, \texttt{timestamp}, \texttt{src\_ip}, \texttt{dst\_ip}, \texttt{src\_port}, \texttt{dst\_port}, \texttt{SimillarHTTP}, \texttt{Inbound}) are excluded. Durations in CICFlowMeter (\textmu s) are normalized to seconds ($\text{dur}\leftarrow\max(\text{dur}_{\mu\text{s}}/10^6, 10^{-4})$), infinite derived rates (9,799 \texttt{Flow Bytes/s} rows in \texttt{Portmap.csv} where $\text{dur}=0$) are recomputed deterministically using $\log(1+\text{rate})$, and signed 32-bit negative overflows observed in CIC-DDoS2019 \texttt{Fwd Header Length} (1,785 rows in \texttt{Portmap.csv}, minimum $-2.125\times 10^9$) are clipped cleanly at zero prior to computing ratios. This yields 28 harmonized features ($\mathcal{H}_2$, Table~\ref{tab:harmonization}).
+
+\subsection{Split Protocols, Validation-Only Model Selection, and Evaluation Hygiene}
+To separate memorization from generalization, we compare four validation protocols (Table~\ref{tab:split_protocols}): (\textbf{A}) original 70/15/15 stratified random-flow splits, (\textbf{B}) pre-split exact feature deduplication removing conflicting hashes, (\textbf{C1}) five-fold \texttt{StratifiedGroupKFold} disjoint by undirected IP pair on BCCC (infeasible on CICIDS2017 Friday due to single-pair attack confinement) plus (\textbf{C2}) attack-activity holdout with Benign negatives properly included, and (\textbf{D1/D2}) unseen Capture-Day~4 (Dec~19) and chronological holdouts.
+
+Because prior exploratory model selection exposed final test and Wednesday DoS metrics inside its ranking score, we re-execute candidate selection among \texttt{M2\_CatBoost}, \texttt{M3\_CatBoost}, \texttt{M4\_CatBoost}, \texttt{M3\_RandomForest}, \texttt{M3\_XGBoost}, \texttt{M3\_SoftVoting}, and \texttt{M3\_Stacking} strictly on Training+Validation splits under the pre-declared objective:
+\begin{equation}
+S_{\text{val}} = 0.25\, H_{\text{clean}}^{\text{val}} + 0.20\, \min(F_{1,\text{BCCC}}^{\text{val}}, F_{1,\text{CICIDS}}^{\text{val}}) + 0.25\, H_{\sigma=0.05}^{\text{val}} + 0.20\,(1 - \overline{\text{FPR}}^{\text{val}}) + 0.10\,\text{ComplexityScore},
+\end{equation}
+freezing the selected checkpoint, schema hash, threshold ($\tau=0.50$ and $\tau^*=0.80$), and training medians before evaluating on held-out partitions and unseen CIC-DDoS2019.

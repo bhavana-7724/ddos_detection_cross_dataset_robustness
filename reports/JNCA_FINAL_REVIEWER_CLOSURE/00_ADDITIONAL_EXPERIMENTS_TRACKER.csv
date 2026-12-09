@@ -1,0 +1,11 @@
+Exp_ID,Reviewer_Priority,Importance,Experiment_Title,Prior_Status,Remaining_Action,Target_Dir,Status
+E1,1,Critical,Verify below-chance ROC-AUC and class mapping,Implemented in phase1,Complete controlled 40-feat leave-one-out ablation (no causal overclaim),03_AUC_VERIFICATION/,CLOSED_VERIFIED
+E2,2,Critical,Reproduce complete mixed-domain stacking model,Implemented in phase2 (max|dp|=0.191),Quantify MAE/quantiles/flips + diagnose 3-class diff,01_REPRODUCIBILITY/,CLOSED_VERIFIED
+E3,3,Critical,Evaluate stacking under chronological and host-pair splits,Implemented in phase4_5,"Deep-dive S1 (0%@0.50 vs 99.71%@0.20, Full vs Match80k) & S3 FPR=100%",04_DATA_DEPENDENCE/,CLOSED_VERIFIED
+E4,4,High,Per-attack-family cross-dataset evaluation,Implemented in phase6,Add explicit per-family binary confusion matrices with Benign ref,02_GENERALISATION/,CLOSED_VERIFIED
+E5,5,High,Probability calibration analysis,Implemented in phase8,Verify Sigmoid/Isotonic + threshold sweep discipline,07_THRESHOLD_CALIBRATION/,CLOSED_VERIFIED
+E6,6,High,"Feature distribution and domain-shift analysis (KS, PSI, corr, importances)",Implemented in phase7,Verify & add raw overflow sensitivity check,06_FEATURE_HARMONISATION/,CLOSED_VERIFIED
+E7,7,High,Compare class weighting against resampling,Implemented in phase9,Verify IMB_01..06 & held-out multi-seed robustness (G1/G5/G7),11_ROBUSTNESS_VERIFICATION/,CLOSED_VERIFIED
+E8,8,Medium,Add LightGBM and anomaly-detection baselines,Implemented in phase9 (timing slept),Rerun clean timing benchmark across all 9 baselines,09_BASELINES_AND_TIMING/,CLOSED_VERIFIED
+E9,9,High,Confidence intervals using justified cluster resampling,Implemented in phase11,Verify 1/HHI & qualify all intervals as sensitivity bounds,08_STATISTICAL_UNCERTAINTY/,CLOSED_VERIFIED
+E10,10,High,Independent reproduction of the GitHub implementation,Author self-check only (NOT independent),Execute isolated clean-workspace end-to-end check; state honestly E10 independent external check pending post-publication/author release,15_REPRODUCIBILITY_PACKAGE/,SELF_CHECK_PASS_EXT_PENDING_PUSH

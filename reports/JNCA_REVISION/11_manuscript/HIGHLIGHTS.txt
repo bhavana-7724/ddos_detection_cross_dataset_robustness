@@ -1,0 +1,5 @@
+- Reproducibility, label-mapping, and split-leakage audit across DDoS datasets [76 chars]
+- Below-chance 0.2987 ROC-AUC traced to 40-feature shift, not label inversion [75 chars]
+- Host-pair and chronological splits cut Stacking Attack F1 below random split [76 chars]
+- Validation-calibrated mixed-domain Stacking reaches 94.96% represented H-F1 [75 chars]
+- External CIC-DDoS2019 recall stays 1.69% (AUC 0.7001), confirming shift limits [78 chars]

@@ -1,0 +1,38 @@
+datasets:
+  bccc_cpacket_2024:
+    name: "BCCC-cPacket-Cloud-DDoS-2024"
+    extractor: "NTLFlowLyzer"
+    path: "${BCCC_DATA_DIR}"
+    merged_csv: "${BCCC_MERGED_CSV}"
+    valid_records: 700774
+    raw_columns: 324
+    processed_dim_historical: 319
+    classes:
+      Benign: 413199
+      Attack: 228469
+      Suspicious: 59106
+  cicids2017:
+    name: "CICIDS2017"
+    extractor: "CICFlowMeter"
+    path: "${CICIDS2017_DATA_DIR}"
+    generated_flows_zip: "${CICIDS2017_GENERATED_ZIP}"
+    complete_records: 2830743
+    complete_files: 8
+    friday_ddos:
+      filename: "Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv"
+      records: 225745
+      benign: 97718
+      attack_loic_ddos: 128027
+      attack_host_pair_count: 1
+  cic_ddos2019_external_subset:
+    name: "CIC-DDoS2019 (Two-File External Subset)"
+    extractor: "CICFlowMeter"
+    path: "${CICDDOS2019_DATA_DIR}"
+    files:
+      - "Portmap.csv"
+      - "UDPLag.csv"
+    total_records: 916859
+    benign: 8802
+    attack: 908057
+    negative_fwd_header_rows: 8178
+    role: "External non-training evaluation subset (previously inspected during development; not full CIC-DDoS2019)"

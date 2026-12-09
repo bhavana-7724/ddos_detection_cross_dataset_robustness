@@ -1,51 +1,86 @@
 # ==============================================================================
-# Git Ignore Configuration
-# Project: Robust and Generalizable DDoS Attack Detection in Cloud Computing
+# Git Ignore Configuration — JNCA Reproducibility & Release Repository
 # ==============================================================================
 
-# Datasets and Large Data Archives (>100MB limit for GitHub)
+# Raw & Processed Datasets (exceeds GitHub 100 MiB limit; obtain from official sources)
 merged_CSVs.csv
 data/**
 !data/README.md
+!data/dataset_manifest.json
+!data/.env.example
+/datasets/
 *.zip
 *.tar.gz
 *.tgz
 *.rar
 *.7z
 
-# Model Weights and Large Checkpoint Folders
-checkpoints/
-models/
-saved_models/
+# Model Checkpoints & Large Serialised Binary Predictions
+/checkpoints/
+/models/
+/saved_models/
 *.joblib
 *.pkl
-!reports/PAPER_FINAL/models/*.pkl
+*.npz
+reports/**/models/
+reports/**/predictions/
+reports/**/manifests/*.npz
 
-# Python Environments & Bytecode Caches
+# Private / Confidential Correspondence, Working Notes & Unpublished Full PDFs
+bhavana*
+CS_ML_review*
+muyo*
+manuscript_text_extracted.*
+JNCA_SENTENCE_REFINEMENT/
+reports/**/reviewer_response/
+reports/**/14_REVIEWER_RESPONSE/
+reports/**/12_reviewer_response/
+reports/**/RESPONSE_TO_REVIEWER*
+reports/JNCA_JOURNAL_SUBMISSION/manuscript/*.pdf
+reports/JNCA_JOURNAL_SUBMISSION/supplementary/*.pdf
+reports/JNCA_JOURNAL_SUBMISSION/submission_documents/Cover_Letter*
+reports/JNCA_JOURNAL_SUBMISSION/submission_documents/AUTHOR_CONFIRMATION_CHECKLIST.md
+reports/JNCA_FINAL_REVIEWER_CLOSURE/12_FINAL_MANUSCRIPT/*.pdf
+reports/JNCA_FINAL_REVIEWER_CLOSURE/13_SUPPLEMENTARY_MATERIAL/*.pdf
+reports/JNCA_REVISION/11_manuscript/*.pdf
+reports/JNCA_REVISION/15_final_manuscript/*.pdf
+
+# LaTeX Build Artifacts
+*.aux
+*.log
+*.out
+*.bbl
+*.blg
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Python Environments, Secrets & Caches
 __pycache__/
-*.pyc
-*.pyo
-*.pyd
-.Python
-env/
-venv/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
 .venv/
+venv/
+env/
 ENV/
-
-# CatBoost & ML Training Logs
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.tmp
 catboost_info/
 **/catboost_info/
-*.log
 *.tfevents*
 
-# Jupyter & Editor Configuration
+# OS & IDE Files
 .ipynb_checkpoints/
 .vscode/
 .idea/
 *.swp
 *.swo
-
-# Operating System Files
 .DS_Store
 Thumbs.db
 desktop.ini

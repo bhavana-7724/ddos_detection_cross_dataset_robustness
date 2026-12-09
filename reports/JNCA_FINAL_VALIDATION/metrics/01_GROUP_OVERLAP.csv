@@ -1,0 +1,11 @@
+Dataset,Grouping_Rule,Description,Total_Unique_Groups,Train_Unique_Groups,Val_Unique_Groups,Test_Unique_Groups,Groups_Shared_Train_Val,Groups_Shared_Train_Test,Val_Flows_From_Train_Groups,Val_Flows_From_Train_Groups_Pct,Test_Flows_From_Train_Groups,Test_Flows_From_Train_Groups_Pct
+BCCC-cPacket-2024,Undirected_IP_Pair,"min(src_ip,dst_ip)<->max(src_ip,dst_ip)",31385,27669,13464,13430,11459,11446,102921,97.91,102986,97.97
+BCCC-cPacket-2024,Directed_IP_Pair,src_ip->dst_ip,37704,33206,15214,15310,12770,12865,102408,97.42,102461,97.47
+BCCC-cPacket-2024,HostPair_DstPort_Proto,Undirected IP pair + dst_port + protocol,316310,253315,70518,70499,36222,36130,67808,64.51,67759,64.46
+BCCC-cPacket-2024,IPPair_1Min_Bucket,Heuristic 1-min time bucket + undirected IP pair,157403,124615,41602,41478,24422,24405,87172,82.93,87227,82.98
+BCCC-cPacket-2024,Capture_Date,Calendar date from timestamp,5,5,4,5,4,5,105116,100.0,105117,100.0
+BCCC-cPacket-2024,Attack_Activity,Scenario/activity label,26,26,26,26,26,26,105116,100.0,105117,100.0
+CICIDS2017-Friday-DDoS,Undirected_IP_Pair,"min(SrcIP,DstIP)<->max(SrcIP,DstIP)",3940,3797,2149,2164,2051,2063,33731,99.61,33722,99.59
+CICIDS2017-Friday-DDoS,Directed_IP_Pair,Source IP -> Destination IP,6963,6136,2679,2698,2217,2225,33342,98.46,33325,98.41
+CICIDS2017-Friday-DDoS,HostPair_DstPort_Proto,Undirected IP pair + DstPort + Protocol,33142,25909,7549,7543,3821,3739,29941,88.42,29857,88.17
+CICIDS2017-Friday-DDoS,IPPair_1Min_Bucket,Heuristic 1-min bucket + undirected IP pair,11216,9433,3840,3883,2899,2911,32850,97.01,32826,96.94

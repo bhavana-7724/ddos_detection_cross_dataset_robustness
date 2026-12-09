@@ -1,0 +1,40 @@
+\begin{table*}[htbp]
+\centering
+\caption{Original Post-Feature vs. Type-Aware Corruption and Missingness Robustness}
+\label{tab:robustness}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllll}
+\toprule
+Protocol & Perturbation\_Type & Severity\_Label & BCCC\_F1\_Mean & BCCC\_F1\_Std & CICIDS\_F1\_Mean & CICDDoS19\_BalAcc\_Mean \\
+\midrule
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.0 & 0.9027 & 0.0000 & 0.9992 & 0.5058 \\
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.01 & 0.6796 & 0.0015 & 0.9342 & 0.5067 \\
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.05 & 0.5831 & 0.0016 & 0.8348 & 0.5059 \\
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.1 & 0.5174 & 0.0001 & 0.7809 & 0.5050 \\
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.2 & 0.4308 & 0.0014 & 0.7241 & 0.5037 \\
+Original\_PostFeature\_Gaussian\_Clipped0 & Gaussian\_Noise & sigma=0.5 & 0.3004 & 0.0015 & 0.6237 & 0.4987 \\
+MCAR\_Individual\_Median\_Imputed & Missing\_Features & p=0\% & 0.9027 & 0.0000 & 0.9992 & 0.5058 \\
+MCAR\_Individual\_Median\_Imputed & Missing\_Features & p=5\% & 0.8887 & 0.0002 & 0.9987 & 0.5060 \\
+MCAR\_Individual\_Median\_Imputed & Missing\_Features & p=10\% & 0.8744 & 0.0006 & 0.9966 & 0.5065 \\
+MCAR\_Individual\_Median\_Imputed & Missing\_Features & p=20\% & 0.8413 & 0.0013 & 0.9791 & 0.5064 \\
+MCAR\_Individual\_Median\_Imputed & Missing\_Features & p=30\% & 0.7991 & 0.0003 & 0.9369 & 0.5055 \\
+Additive\_Row\_Outlier\_5Sigma & Outliers & p=0\% & 0.9027 & 0.0000 & 0.9992 & 0.5058 \\
+Additive\_Row\_Outlier\_5Sigma & Outliers & p=1\% & 0.8981 & 0.0001 & 0.9940 & 0.5057 \\
+Additive\_Row\_Outlier\_5Sigma & Outliers & p=5\% & 0.8788 & 0.0004 & 0.9734 & 0.5055 \\
+Additive\_Row\_Outlier\_5Sigma & Outliers & p=10\% & 0.8529 & 0.0009 & 0.9462 & 0.5053 \\
+Additive\_Row\_Outlier\_5Sigma & Outliers & p=20\% & 0.7983 & 0.0014 & 0.8870 & 0.5046 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.0 & 0.9027 & 0.0000 & 0.9992 & 0.5058 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.01 & 0.8793 & 0.0004 & 0.9992 & 0.5056 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.05 & 0.7953 & 0.0002 & 0.9991 & 0.5056 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.1 & 0.7255 & 0.0006 & 0.9976 & 0.5049 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.2 & 0.6437 & 0.0016 & 0.9897 & 0.5039 \\
+Type\_Aware\_Physical\_Primitive\_Jitter & TypeAware\_Noise & sigma=0.5 & 0.4948 & 0.0011 & 0.8859 & 0.5064 \\
+Semantic\_Feature\_Group\_Masking & Group\_Missingness & p=0\% & 0.9027 & 0.0000 & 0.9992 & 0.5058 \\
+Semantic\_Feature\_Group\_Masking & Group\_Missingness & p=5\% & 0.8866 & 0.0005 & 0.9894 & 0.5053 \\
+Semantic\_Feature\_Group\_Masking & Group\_Missingness & p=10\% & 0.8696 & 0.0004 & 0.9800 & 0.5049 \\
+Semantic\_Feature\_Group\_Masking & Group\_Missingness & p=20\% & 0.8329 & 0.0009 & 0.9609 & 0.5044 \\
+Semantic\_Feature\_Group\_Masking & Group\_Missingness & p=30\% & 0.7908 & 0.0012 & 0.9402 & 0.5042 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

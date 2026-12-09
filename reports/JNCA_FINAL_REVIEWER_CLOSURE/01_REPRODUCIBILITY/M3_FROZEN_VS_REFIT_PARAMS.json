@@ -1,0 +1,26 @@
+{
+  "frozen_meta_coef": [
+    6.6342344953518735,
+    2.487816554631327,
+    0.842252197351322
+  ],
+  "frozen_meta_intercept": -3.8958712474104256,
+  "refit_meta_coef": [
+    6.765739003977343,
+    2.2313340566265243,
+    0.9615620566934445
+  ],
+  "refit_meta_intercept": -3.894786859610578,
+  "frozen_base_types": [
+    "RandomForestClassifier",
+    "XGBClassifier",
+    "CatBoostClassifier"
+  ],
+  "refit_base_types": [
+    "RandomForestClassifier",
+    "XGBClassifier",
+    "CatBoostClassifier"
+  ],
+  "frozen_cat_tree_count": 100,
+  "refit_cat_tree_count": 100
+}

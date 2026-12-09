@@ -1,0 +1,3 @@
+Target_Formulation,Suspicious_Rows_Included,Train_N,Test_N,Test_Positive_Rate_Pct,BCCC_Internal_Attack_F1,BCCC_Internal_Recall,Forward_CICIDS_Fri_Recall,Forward_CICIDS_Fri_AUC
+"Merged {Attack, Suspicious} vs Benign",59106,80000,105117,41.037130055081484,0.9068689526291848,0.8549736884808865,0.0,0.20399934293464292
+Strict Attack vs Benign (Suspicious Excluded),0,73232,96211,35.57909178784131,0.9286415511105657,0.8842861733516403,0.0,0.2843289384463942

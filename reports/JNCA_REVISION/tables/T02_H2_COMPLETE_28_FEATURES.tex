@@ -1,0 +1,42 @@
+\begin{table*}[p]
+\centering
+\scriptsize
+\caption{Complete specification of all 28 features in the H2 harmonised schema (\texttt{src/jnca\_validation/features.py}).}
+\label{tab:h2_complete_28}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{rllllll}
+\toprule
+\# & Canonical Name & BCCC Source & CICFlowMeter Source & Canonical Unit & Implemented Transformation & Status \\
+\midrule
+1 & \texttt{duration\_sec} & duration & Flow Duration & seconds & \texttt{BCCC: clip(x,0); CIC: clip(x,0)/1e6} & Verified (after us->s) \\
+2 & \texttt{tot\_packets} & fwd\_packets\_count + bwd\_packets\_count & Total Fwd Packets + Total Backward Packets & packets & \texttt{clip(fwd\_p + bwd\_p, lower=1.0)} & Verified \\
+3 & \texttt{fwd\_packets} & fwd\_packets\_count & Total Fwd Packets & packets & \texttt{clip(fwd\_p, lower=0.0)} & Verified \\
+4 & \texttt{bwd\_packets} & bwd\_packets\_count & Total Backward Packets & packets & \texttt{clip(bwd\_p, lower=0.0)} & Verified \\
+5 & \texttt{tot\_bytes} & fwd\_total\_payload\_bytes + bwd\_total\_payload\_bytes & Total Length of Fwd Packets + Total Length of Bwd Packets & bytes & \texttt{clip(fwd\_b + bwd\_b, lower=0.0)} & Verified (payload bytes sum) \\
+6 & \texttt{fwd\_bytes} & fwd\_total\_payload\_bytes & Total Length of Fwd Packets & bytes & \texttt{clip(fwd\_b, lower=0.0)} & Verified \\
+7 & \texttt{bwd\_bytes} & bwd\_total\_payload\_bytes & Total Length of Bwd Packets & bytes & \texttt{clip(bwd\_b, lower=0.0)} & Verified \\
+8 & \texttt{packets\_per\_sec} & fwd\_packets\_count, bwd\_packets\_count, duration & Total Fwd/Bwd Packets, Flow Duration & log(1 + pkt/s) & \texttt{log1p(clip(tot\_p / max(dur, 1e-4), 0, 1e7))} & Approximate (extractor timeout dependent) \\
+9 & \texttt{bytes\_per\_sec} & fwd\_total\_payload\_bytes, bwd\_total\_payload\_bytes, duration & Total Length of Fwd/Bwd Packets, Flow Duration & log(1 + B/s) & \texttt{log1p(clip(tot\_b / max(dur, 1e-4), 0, 1e9))} & Approximate (payload vs wire bytes) \\
+10 & \texttt{fwd\_packets\_per\_sec} & fwd\_packets\_count, duration & Total Fwd Packets, Flow Duration & log(1 + pkt/s) & \texttt{log1p(clip(fwd\_p / max(dur, 1e-4), 0, 1e7))} & Approximate (extractor timeout dependent) \\
+11 & \texttt{bwd\_packets\_per\_sec} & bwd\_packets\_count, duration & Total Backward Packets, Flow Duration & log(1 + pkt/s) & \texttt{log1p(clip(bwd\_p / max(dur, 1e-4), 0, 1e7))} & Approximate (extractor timeout dependent) \\
+12 & \texttt{fwd\_bwd\_packet\_ratio} & fwd\_packets\_count, bwd\_packets\_count & Total Fwd/Backward Packets & log(1 + ratio) & \texttt{log1p(clip((fwd\_p + 1) / (bwd\_p + 1), 0, 1e4))} & Verified \\
+13 & \texttt{fwd\_bwd\_byte\_ratio} & fwd\_total\_payload\_bytes, bwd\_total\_payload\_bytes & Total Length of Fwd/Bwd Packets & log(1 + ratio) & \texttt{log1p(clip((fwd\_b + 1) / (bwd\_b + 1), 0, 1e6))} & Verified \\
+14 & \texttt{avg\_packet\_size} & fwd/bwd\_total\_payload\_bytes, fwd/bwd\_packets\_count & Total Length Fwd/Bwd, Total Fwd/Bwd Packets & bytes/pkt & \texttt{clip(tot\_b / max(tot\_p, 1.0), 0, 65535)} & Verified \\
+15 & \texttt{fwd\_avg\_packet\_size} & fwd\_total\_payload\_bytes, fwd\_packets\_count & Total Length of Fwd Packets, Total Fwd Packets & bytes/pkt & \texttt{clip(fwd\_b / max(fwd\_p, 1.0), 0, 65535)} & Verified \\
+16 & \texttt{bwd\_avg\_packet\_size} & bwd\_total\_payload\_bytes, bwd\_packets\_count & Total Length of Bwd Packets, Total Backward Packets & bytes/pkt & \texttt{clip(bwd\_b / max(bwd\_p, 1.0), 0, 65535)} & Verified \\
+17 & \texttt{fwd\_packet\_share} & fwd\_packets\_count, bwd\_packets\_count & Total Fwd/Backward Packets & [0, 1] & \texttt{clip(fwd\_p / tot\_p, 0, 1)} & Verified \\
+18 & \texttt{fwd\_byte\_share} & fwd\_total\_payload\_bytes, bwd\_total\_payload\_bytes & Total Length of Fwd/Bwd Packets & [0, 1] & \texttt{clip(fwd\_b / (tot\_b + 1e-6), 0, 1)} & Verified \\
+19 & \texttt{fwd\_hdr\_per\_pkt} & fwd\_total\_header\_bytes, fwd\_packets\_count & Fwd Header Length, Total Fwd Packets & bytes/pkt & \texttt{clip(clip(fwd\_h,0) / max(fwd\_p, 1.0), 0, 1000)} & Approximate (extractor header bugs) \\
+20 & \texttt{bwd\_hdr\_per\_pkt} & bwd\_total\_header\_bytes, bwd\_packets\_count & Bwd Header Length, Total Backward Packets & bytes/pkt & \texttt{clip(clip(bwd\_h,0) / max(bwd\_p, 1.0), 0, 1000)} & Approximate (extractor header bugs) \\
+21 & \texttt{packet\_length\_max} & payload\_bytes\_max & Max Packet Length & bytes [0,65535] & \texttt{clip(p\_max, 0, 65535)} & Approximate (payload vs packet len) \\
+22 & \texttt{packet\_length\_min} & payload\_bytes\_min & Min Packet Length & bytes [0,65535] & \texttt{clip(p\_min, 0, 65535)} & Approximate (payload vs packet len) \\
+23 & \texttt{packet\_length\_mean} & payload\_bytes\_mean & Packet Length Mean & bytes [0,65535] & \texttt{clip(p\_mean, 0, 65535)} & Approximate (payload vs packet len) \\
+24 & \texttt{packet\_length\_std} & payload\_bytes\_std & Packet Length Std & bytes [0,65535] & \texttt{clip(p\_std, 0, 65535)} & Approximate (payload vs packet len) \\
+25 & \texttt{abs\_payload\_asym} & derived (bwd\_avg\_pkt, fwd\_avg\_pkt) & derived (Avg Bwd/Fwd Packet Size) & [0, 1] & \texttt{clip(|bwd\_avg - fwd\_avg| / (bwd\_avg + fwd\_avg + 1e-6), 0, 1)} & Verified (exact derived formula) \\
+26 & \texttt{fwd\_header\_ratio} & derived (fwd\_total\_header\_bytes, fwd\_total\_payload\_bytes) & derived (Fwd Header Length, Total Length of Fwd Packets) & [0, 1] & \texttt{clip(fwd\_h / (fwd\_h + fwd\_b + 1e-6), 0, 1)  [bwd\_h*0 omitted]} & Approximate (header definition \& zero bwd\_h term) \\
+27 & \texttt{bwd\_packet\_share} & derived (bwd\_packets\_count, tot\_packets) & derived (Total Backward Packets, tot\_packets) & [0, 1] & \texttt{clip(bwd\_p / tot\_p, 0, 1)} & Verified \\
+28 & \texttt{packet\_length\_cv} & derived (payload\_bytes\_std, payload\_bytes\_mean) & derived (Packet Length Std, Packet Length Mean) & [0, 100] & \texttt{clip(p\_std / (p\_mean + 1e-6), 0, 100)} & Approximate (inherits payload vs packet len) \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

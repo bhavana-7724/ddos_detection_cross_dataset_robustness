@@ -1,0 +1,90 @@
+\begin{table*}[p]
+\centering
+\scriptsize
+\caption{Master experimental registry separating historical benchmarks, 40-feature transfer audit, strict-split \texttt{Stacking} vs.\ \texttt{CatBoost} protocols, frozen represented vs.\ CIC-DDoS2019 evaluations ($\tau=0.50$ and $\tau^*=0.80$), and contemporary baselines.}
+\label{tab:master_comparison}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllrrrrrrr}
+\toprule
+Category & Model & Split / Eval.\ Domain & Threshold & Test $N$ & Acc.\ (\%) & Rec.\ (\%) & Att.\ $F_1$ (\%) & Bal.\ Acc.\ (\%) & FPR (\%) & ROC-AUC \\
+\midrule
+AUC\_Investigation\_40Feat & 40Feat\_Stacking (RF+XGB+Cat->LR) & BCCC-2024 Test (15\%) & Multiclass Argmax / P(0)+P(2) & 105,117 & 91.03 & 90.20 & -- & -- & 2.55 & 0.9828 \\
+Contemporary\_Baseline & 01\_LogisticRegression & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 5.00 & 85.44 & 47.19 & 10.62 & 0.4658 \\
+Contemporary\_Baseline & 02\_RandomForest & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 1.69 & 90.56 & 50.64 & 0.41 & 0.6566 \\
+Contemporary\_Baseline & 03\_XGBoost & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 1.70 & 90.29 & 50.68 & 0.34 & 0.5680 \\
+Contemporary\_Baseline & 04\_CatBoost & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 2.58 & 90.22 & 50.96 & 0.66 & 0.4883 \\
+Contemporary\_Baseline & 05\_LightGBM & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 1.70 & 90.24 & 50.60 & 0.50 & 0.5624 \\
+Contemporary\_Baseline & 06\_IsolationForest\_BenignOnly & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 36.27 & 13.31 & 62.76 & 10.75 & 0.6375 \\
+Contemporary\_Baseline & 07\_ClassWeighted\_XGB\_BCCC & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 0.35 & 90.66 & 47.15 & 6.04 & 0.2998 \\
+Contemporary\_Baseline & 08\_SoftVoting & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 1.70 & 90.37 & 50.64 & 0.42 & 0.5986 \\
+Contemporary\_Baseline & 09\_Stacking & BCCC\_Test / CICIDS\_Fri\_Test / CICDDOS2019 & 0.50 & 916,859 & -- & 1.70 & 90.28 & 50.62 & 0.47 & 0.6324 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & BCCC\_2024\_Test & 0.50 (Diagnostic\_0.50) & 105,117 & 92.40 & 85.95 & 90.27 & 91.42 & 3.11 & 0.9624 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & BCCC\_2024\_Test & 0.80 (Historical\_Frozen\_0.80) & 105,117 & 92.69 & 84.58 & 90.47 & 91.46 & 1.67 & 0.9624 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & CIC-DDoS2019\_External\_2File & 0.50 (Diagnostic\_0.50) & 916,859 & 2.64 & 1.70 & 3.35 & 50.58 & 0.55 & 0.7001 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & CIC-DDoS2019\_External\_2File & 0.80 (Historical\_Frozen\_0.80) & 916,859 & 2.63 & 1.69 & 3.31 & 50.66 & 0.37 & 0.7001 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & CICIDS2017\_Friday\_Test & 0.50 (Diagnostic\_0.50) & 33,862 & 99.91 & 99.89 & 99.92 & 99.92 & 0.05 & 0.9999 \\
+Frozen\_M3\_Represented & M3\_Stacking (Frozen) & CICIDS2017\_Friday\_Test & 0.80 (Historical\_Frozen\_0.80) & 33,862 & 99.91 & 99.85 & 99.92 & 99.92 & 0.01 & 0.9999 \\
+Original\_BCCC\_3Class & CatBoost (3-Class Reconstructed) & BCCC-2024 Test (15\%) & Multiclass Argmax & 105,117 & 88.11 & 88.04 & -- & -- & -- & -- \\
+Original\_BCCC\_3Class & Random Forest (3-Class Reconstructed) & BCCC-2024 Test (15\%) & Multiclass Argmax & 105,117 & 90.85 & 89.18 & -- & -- & -- & -- \\
+Original\_BCCC\_3Class & Soft Voting (3-Class Reconstructed) & BCCC-2024 Test (15\%) & Multiclass Argmax & 105,117 & 90.27 & 89.31 & -- & -- & -- & -- \\
+Original\_BCCC\_3Class & Stacking (3-Class Reconstructed) & BCCC-2024 Test (15\%) & Multiclass Argmax & 105,117 & 92.80 & 88.59 & -- & -- & -- & -- \\
+Original\_BCCC\_3Class & XGBoost (3-Class Reconstructed) & BCCC-2024 Test (15\%) & Multiclass Argmax & 105,117 & 90.10 & 89.37 & -- & -- & -- & -- \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_CatBoost\_Embedded & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 75.53 & 19.03 & 23.45 & 54.21 & 10.62 & 0.5250 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_CatBoost\_Standalone & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 75.53 & 19.03 & 23.45 & 54.21 & 10.62 & 0.5250 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_RF\_Embedded & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 78.73 & 0.91 & 1.65 & 49.36 & 2.18 & 0.5250 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_Stacking & CICIDS2017 Complete (8 files) & Mapped\_Argmax\_Class1\_Eq\_Benign & 2,830,743 & 75.05 & 0.27 & 0.43 & 46.84 & 6.60 & 0.2987 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_Stacking & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 60.39 & 1.00 & 0.99 & 37.98 & 25.03 & 0.2987 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_XGB\_Embedded & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 45.46 & 8.42 & 5.74 & 31.48 & 45.46 & 0.2523 \\
+Single\_Source\_Transfer\_40Feat & 40Feat\_XGB\_Standalone & CICIDS2017 Complete (8 files) & Binary\_Threshold\_0.50 & 2,830,743 & 44.32 & 16.67 & 10.55 & 33.88 & 48.90 & 0.2709 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S0\_BCCC\_Full) & 0.50 (Default\_0.50) & 105,117 & 92.79 & 84.15 & 90.54 & 91.47 & 1.20 & 0.9630 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S0\_BCCC\_Full) & 0.35 (Val\_Calibrated) & 105,117 & 92.59 & 85.63 & 90.46 & 91.53 & 2.58 & 0.9630 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S0\_BCCC\_Match80k) & 0.50 (Default\_0.50) & 105,117 & 92.68 & 83.95 & 90.40 & 91.36 & 1.24 & 0.9621 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S0\_BCCC\_Match80k) & 0.40 (Val\_Calibrated) & 105,117 & 92.63 & 85.00 & 90.44 & 91.47 & 2.07 & 0.9621 \\
+Strict\_Split\_CatBoost & CatBoost & CICIDS2017\_Friday Test (S0\_CICIDS\_Fri\_Match80k) & 0.50 (Default\_0.50) & 33,862 & 99.94 & 99.92 & 99.95 & 99.94 & 0.04 & 1.0000 \\
+Strict\_Split\_CatBoost & CatBoost & CICIDS2017\_Friday Test (S0\_CICIDS\_Fri\_Match80k) & 0.30 (Val\_Calibrated) & 33,862 & 99.92 & 99.93 & 99.93 & 99.92 & 0.08 & 1.0000 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Full) & 0.50 (Default\_0.50) & 180,309 & 27.21 & 0.00 & 0.00 & 50.00 & 0.00 & 0.9924 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Full) & 0.20 (Val\_Calibrated) & 180,309 & 99.58 & 99.99 & 99.71 & 99.24 & 1.51 & 0.9924 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Match80k) & 0.50 (Default\_0.50) & 180,309 & 27.21 & 0.00 & 0.00 & 50.00 & 0.00 & 0.9924 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Match80k) & 0.20 (Val\_Calibrated) & 180,309 & 99.58 & 99.99 & 99.71 & 99.24 & 1.51 & 0.9924 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S2\_BCCC\_HostPair\_Full) & 0.50 (Default\_0.50) & 121,760 & 89.80 & 69.83 & 81.48 & 84.54 & 0.75 & 0.8528 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S2\_BCCC\_HostPair\_Full) & 0.45 (Val\_Calibrated) & 121,760 & 89.89 & 70.15 & 81.67 & 84.69 & 0.77 & 0.8528 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S2\_BCCC\_HostPair\_Match80k) & 0.50 (Default\_0.50) & 121,760 & 89.78 & 69.84 & 81.46 & 84.53 & 0.78 & 0.8548 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S2\_BCCC\_HostPair\_Match80k) & 0.45 (Val\_Calibrated) & 121,760 & 89.87 & 70.15 & 81.65 & 84.68 & 0.80 & 0.8548 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S3\_BCCC\_Chrono\_Full) & 0.50 (Default\_0.50) & 105,117 & 76.46 & 52.77 & 67.63 & 74.95 & 2.88 & 0.7963 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S3\_BCCC\_Chrono\_Full) & 0.20 (Val\_Calibrated) & 105,117 & 75.48 & 56.74 & 68.32 & 74.28 & 8.18 & 0.7963 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S3\_BCCC\_Chrono\_Match80k) & 0.50 (Default\_0.50) & 105,117 & 76.44 & 53.15 & 67.76 & 74.95 & 3.24 & 0.7971 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S3\_BCCC\_Chrono\_Match80k) & 0.25 (Val\_Calibrated) & 105,117 & 76.06 & 56.01 & 68.55 & 74.78 & 6.46 & 0.7971 \\
+Strict\_Split\_CatBoost & CatBoost & CICIDS2017\_Friday Test (S3\_CICIDS\_Fri\_Chrono) & 0.50 (Default\_0.50) & 45,149 & 99.62 & 99.55 & 99.25 & 99.60 & 0.35 & 0.9998 \\
+Strict\_Split\_CatBoost & CatBoost & CICIDS2017\_Friday Test (S3\_CICIDS\_Fri\_Chrono) & 0.40 (Val\_Calibrated) & 45,149 & 99.61 & 99.55 & 99.23 & 99.59 & 0.37 & 0.9998 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S4\_BCCC\_Day4\_Holdout) & 0.50 (Default\_0.50) & 85,479 & 79.20 & 58.00 & 69.84 & 76.13 & 5.75 & 0.8236 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S4\_BCCC\_Day4\_Holdout) & 0.45 (Val\_Calibrated) & 85,479 & 78.68 & 59.18 & 69.74 & 75.85 & 7.47 & 0.8236 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S4\_BCCC\_Day4\_Match80k) & 0.50 (Default\_0.50) & 85,479 & 78.70 & 57.91 & 69.30 & 75.68 & 6.55 & 0.8177 \\
+Strict\_Split\_CatBoost & CatBoost & BCCC-2024 Test (S4\_BCCC\_Day4\_Match80k) & 0.50 (Val\_Calibrated) & 85,479 & 78.70 & 57.91 & 69.30 & 75.68 & 6.55 & 0.8177 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S0\_BCCC\_Full) & 0.50 (Default\_0.50) & 105,117 & 92.99 & 85.77 & 90.95 & 91.90 & 1.98 & 0.9653 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S0\_BCCC\_Full) & 0.55 (Val\_Calibrated) & 105,117 & 93.06 & 85.35 & 90.99 & 91.89 & 1.57 & 0.9653 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S0\_BCCC\_Match80k) & 0.50 (Default\_0.50) & 105,117 & 92.79 & 85.50 & 90.69 & 91.68 & 2.13 & 0.9638 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S0\_BCCC\_Match80k) & 0.65 (Val\_Calibrated) & 105,117 & 92.87 & 84.73 & 90.70 & 91.63 & 1.47 & 0.9638 \\
+Strict\_Split\_Stacking & Stacking & CICIDS2017\_Friday Test (S0\_CICIDS\_Fri\_Match80k) & 0.50 (Default\_0.50) & 33,862 & 99.94 & 99.93 & 99.95 & 99.94 & 0.05 & 1.0000 \\
+Strict\_Split\_Stacking & Stacking & CICIDS2017\_Friday Test (S0\_CICIDS\_Fri\_Match80k) & 0.25 (Val\_Calibrated) & 33,862 & 99.93 & 99.93 & 99.94 & 99.93 & 0.07 & 1.0000 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Full) & 0.50 (Default\_0.50) & 180,309 & 27.21 & 0.00 & 0.00 & 50.00 & 0.00 & 0.9924 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Full) & 0.20 (Val\_Calibrated) & 180,309 & 27.21 & 0.00 & 0.00 & 50.00 & 0.00 & 0.9924 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Match80k) & 0.50 (Default\_0.50) & 180,309 & 27.21 & 0.00 & 0.00 & 50.00 & 0.00 & 0.9924 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S1\_BCCC\_FeatDisjoint\_Match80k) & 0.20 (Val\_Calibrated) & 180,309 & 99.58 & 99.99 & 99.71 & 99.24 & 1.51 & 0.9924 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S2\_BCCC\_HostPair\_Full) & 0.50 (Default\_0.50) & 121,760 & 82.53 & 52.94 & 66.08 & 74.74 & 3.46 & 0.6918 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S2\_BCCC\_HostPair\_Full) & 0.30 (Val\_Calibrated) & 121,760 & 75.38 & 58.31 & 60.34 & 70.88 & 16.54 & 0.6918 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S2\_BCCC\_HostPair\_Match80k) & 0.50 (Default\_0.50) & 121,760 & 89.12 & 70.48 & 80.62 & 84.21 & 2.06 & 0.8321 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S2\_BCCC\_HostPair\_Match80k) & 0.80 (Val\_Calibrated) & 121,760 & 89.22 & 68.46 & 80.32 & 83.75 & 0.95 & 0.8321 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S3\_BCCC\_Chrono\_Full) & 0.50 (Default\_0.50) & 105,117 & 46.59 & 100.00 & 63.57 & 50.00 & 100.00 & 0.7869 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S3\_BCCC\_Chrono\_Full) & 0.75 (Val\_Calibrated) & 105,117 & 69.22 & 79.15 & 70.56 & 69.85 & 39.44 & 0.7869 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S3\_BCCC\_Chrono\_Match80k) & 0.50 (Default\_0.50) & 105,117 & 46.59 & 100.00 & 63.57 & 50.00 & 100.00 & 0.7974 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S3\_BCCC\_Chrono\_Match80k) & 0.75 (Val\_Calibrated) & 105,117 & 69.07 & 83.87 & 71.65 & 70.02 & 43.84 & 0.7974 \\
+Strict\_Split\_Stacking & Stacking & CICIDS2017\_Friday Test (S3\_CICIDS\_Fri\_Chrono) & 0.50 (Default\_0.50) & 45,149 & 99.62 & 99.55 & 99.25 & 99.60 & 0.36 & 0.9998 \\
+Strict\_Split\_Stacking & Stacking & CICIDS2017\_Friday Test (S3\_CICIDS\_Fri\_Chrono) & 0.50 (Val\_Calibrated) & 45,149 & 99.62 & 99.55 & 99.25 & 99.60 & 0.36 & 0.9998 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S4\_BCCC\_Day4\_Holdout) & 0.50 (Default\_0.50) & 85,479 & 77.09 & 64.37 & 69.99 & 75.24 & 13.89 & 0.8348 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S4\_BCCC\_Day4\_Holdout) & 0.85 (Val\_Calibrated) & 85,479 & 79.31 & 59.91 & 70.63 & 76.50 & 6.92 & 0.8348 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S4\_BCCC\_Day4\_Match80k) & 0.50 (Default\_0.50) & 85,479 & 76.24 & 65.88 & 69.72 & 74.74 & 16.41 & 0.8383 \\
+Strict\_Split\_Stacking & Stacking & BCCC-2024 Test (S4\_BCCC\_Day4\_Match80k) & 0.85 (Val\_Calibrated) & 85,479 & 79.11 & 60.17 & 70.52 & 76.37 & 7.44 & 0.8383 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}

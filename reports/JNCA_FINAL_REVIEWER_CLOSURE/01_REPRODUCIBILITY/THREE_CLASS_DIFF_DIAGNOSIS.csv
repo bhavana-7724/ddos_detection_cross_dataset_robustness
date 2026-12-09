@@ -1,0 +1,9 @@
+Stage,Model,Acc,Macro_F1,Historical_Acc,Notes
+Hydrated_baseline_models_pkl,RF,0.9379072842642009,0.8702113448811315,,Loaded directly from checkpoints/baseline_models.pkl (RandomForestClassifier)
+Hydrated_baseline_models_pkl,XGB,0.9043922486372328,0.8355829058873511,,Loaded directly from checkpoints/baseline_models.pkl (XGBClassifier)
+Hydrated_baseline_models_pkl,CAT,0.9017285500918024,0.8324708685430343,,Loaded directly from checkpoints/baseline_models.pkl (CatBoostClassifier)
+Reconstructed_on_hydrated_float64,CatBoost_Tuned_EarlyStop,0.8811134259919898,0.8054897824631797,0.8824167356374326,"best_iteration=93, float64 hydrated array, catboost 1.2.10"
+Reconstructed_on_hydrated_float64,Stacking_LR_maxiter500,0.9442050286823254,0.8774766694718558,0.9442050286823254,"n_iter_=[27], base XGB/CAT without sample_weight/ES inside StackingClassifier"
+Reconstructed_on_hydrated_float64,Stacking_LR_maxiter1000,0.9442050286823254,0.8774766694718558,0.9442050286823254,"n_iter_=[27], base XGB/CAT without sample_weight/ES inside StackingClassifier"
+Reconstructed_on_hydrated_float64,RF_Tuned,0.9084734153371957,0.8397576484487798,0.9084734153371956,Exact match expected
+Reconstructed_on_hydrated_float64,XGB_NoSampleWeight_NoES,0.9444809117459593,0.873350111037385,0.9010055462009,Inside StackingClassifier XGB had neither sample_weight nor early_stopping

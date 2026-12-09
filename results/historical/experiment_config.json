@@ -1,0 +1,25 @@
+{
+    "seed": 42,
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "pandas_version": "3.0.2",
+    "numpy_version": "2.4.2",
+    "os": "nt",
+    "N_TRIALS": 3,
+    "best_params": {
+        "RF": {
+            "n_estimators": 84,
+            "max_depth": 17,
+            "min_samples_split": 3
+        },
+        "XGB": {
+            "n_estimators": 98,
+            "max_depth": 6,
+            "learning_rate": 0.1522077774884721
+        },
+        "CAT": {
+            "iterations": 94,
+            "depth": 6,
+            "learning_rate": 0.09699655418650217
+        }
+    }
+}
