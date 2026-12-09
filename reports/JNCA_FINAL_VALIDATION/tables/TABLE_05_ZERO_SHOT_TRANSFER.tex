@@ -1,0 +1,16 @@
+\begin{table*}[htbp]
+\centering
+\caption{Zero-Shot Forward and Reverse Cross-Dataset Transfer}
+\label{tab:zero_shot}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lllllllllll}
+\toprule
+Paradigm & Train\_Domain & Eval\_Domain & Accuracy & Attack\_Recall & Attack\_Precision & Attack\_F1 & FPR & ROC\_AUC & PR\_AUC & Evaluation\_Type \\
+\midrule
+G1: BCCC-Only (Zero-Shot Forward Transfer) & BCCC-cPacket (Layer-4) & CICIDS2017 Friday DDoS (Layer-7 LOIC) & 0.3709 & 0.0000 & 0.0000 & 0.0000 & 0.1431 & 0.1000 & 0.3807 & Zero-Shot Source-to-Target \\
+G1: BCCC-Only (Zero-Shot Untouched DoS) & BCCC-cPacket (Layer-4) & CICIDS2017 Wednesday DoS (Layer-7 Slowloris/Hulk) & 0.5188 & 0.0058 & 0.0176 & 0.0087 & 0.1866 & 0.4224 & 0.2990 & Zero-Shot Source-to-Target \\
+G2: CICIDS-Only (Zero-Shot Reverse Transfer) & CICIDS2017 Friday DDoS (Layer-7) & BCCC-cPacket Test (Layer-4 Transport Floods) & 0.5889 & 0.0000 & 0.0135 & 0.0000 & 0.0012 & 0.1681 & 0.2616 & Zero-Shot Source-to-Target \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

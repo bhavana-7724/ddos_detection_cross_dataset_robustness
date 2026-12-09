@@ -1,0 +1,105 @@
+Check_Name,Category,Status,Expected,Observed,Detail
+Manifest exists: manifests/00_EXISTING_EXPERIMENT_MANIFEST.json,Manifest,PASS,,,Missing reports/JNCA_FINAL_VALIDATION\manifests/00_EXISTING_EXPERIMENT_MANIFEST.json
+Manifest exists: manifests/01_SPLIT_MANIFEST.json,Manifest,PASS,,,Missing reports/JNCA_FINAL_VALIDATION\manifests/01_SPLIT_MANIFEST.json
+Manifest exists: manifests/02_FINAL_MODEL_CONFIG.json,Manifest,PASS,,,Missing reports/JNCA_FINAL_VALIDATION\manifests/02_FINAL_MODEL_CONFIG.json
+Manifest exists: manifests/03_THIRD_DATASET_MANIFEST.json,Manifest,PASS,,,Missing reports/JNCA_FINAL_VALIDATION\manifests/03_THIRD_DATASET_MANIFEST.json
+Final model checkpoint exists,Checkpoint,PASS,,,Missing reports/JNCA_FINAL_VALIDATION\models\jnca_val_selected_model.pkl
+Final model SHA-256 matches frozen manifest,Checkpoint,PASS,5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a,5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a,Hash mismatch!
+Exp1 Split Sum (BCCC-cPacket-2024 | H2 (28 harmonized ),Exp1,PASS,,,Split sum mismatch
+Exp1 Split Sum (BCCC-cPacket-2024 | H2 (28 harmonized ),Exp1,PASS,,,Split sum mismatch
+Exp1 Split Sum (CICIDS2017-Friday-DDoS | H2 (28 harmonized ),Exp1,PASS,,,Split sum mismatch
+Exp1 Split Sum (CICIDS2017-Friday-DDoS | H2 (28 harmonized ),Exp1,PASS,,,Split sum mismatch
+Exp1 Split Sum (CICIDS2017-Friday-DDoS | Raw ML-CVE (78 fea),Exp1,PASS,,,Split sum mismatch
+Exp1 F1 Identity (A_Original_Random | BCCC-cPa),Exp1,PASS,0.904017,0.904017,calc=0.90402 vs csv=0.90402
+Exp1 F1 Identity (A_Original_Random_FullTrain | BCCC-cPa),Exp1,PASS,0.905447,0.905447,calc=0.90545 vs csv=0.90545
+Exp1 F1 Identity (B_PreSplit_Deduplicated | BCCC-cPa),Exp1,PASS,0.930854,0.930854,calc=0.93085 vs csv=0.93085
+Exp1 F1 Identity (C1_Group_Disjoint_IP_Pair | BCCC-cPa),Exp1,PASS,0.814824,0.814824,calc=0.81482 vs csv=0.81482
+Exp1 F1 Identity (C2_Unseen_Attack_Family_With_Benign | BCCC-cPa),Exp1,PASS,0.837732,0.837732,calc=0.83773 vs csv=0.83773
+Exp1 F1 Identity (D1_BCCC_Capture_Day4_Holdout | BCCC-cPa),Exp1,PASS,0.69839,0.69839,calc=0.69839 vs csv=0.69839
+Exp1 F1 Identity (D2_BCCC_Chronological_70_15_15 | BCCC-cPa),Exp1,PASS,0.676964,0.676964,calc=0.67696 vs csv=0.67696
+Exp1 F1 Identity (A_Original_Random | CICIDS20),Exp1,PASS,0.999453,0.999453,calc=0.99945 vs csv=0.99945
+Exp1 F1 Identity (B_PreSplit_Deduplicated | CICIDS20),Exp1,PASS,0.999477,0.999477,calc=0.99948 vs csv=0.99948
+Exp1 F1 Identity (D_CICIDS_Chronological_65_15_20 | CICIDS20),Exp1,PASS,0.992539,0.992539,calc=0.99254 vs csv=0.99254
+Exp2 Test Harmonic F1 (M3_Stacking),Exp2,PASS,,,calc=0.94854 vs csv=0.94854
+Exp2 Raw Prediction Exact Match BCCC (M3_Stacking),Exp2_Raw,PASS,,,raw_f1=0.90274 vs csv=0.90274
+Exp2 Raw Prediction Exact Match CICIDS (M3_Stacking),Exp2_Raw,PASS,,,raw_f1=0.99924 vs csv=0.99924
+Exp2 Test Harmonic F1 (M3_CatBoost),Exp2,PASS,,,calc=0.94754 vs csv=0.94754
+Exp2 Raw Prediction Exact Match BCCC (M3_CatBoost),Exp2_Raw,PASS,,,raw_f1=0.90118 vs csv=0.90118
+Exp2 Raw Prediction Exact Match CICIDS (M3_CatBoost),Exp2_Raw,PASS,,,raw_f1=0.99893 vs csv=0.99893
+Exp2 Test Harmonic F1 (M2_CatBoost),Exp2,PASS,,,calc=0.94781 vs csv=0.94781
+Exp2 Test Harmonic F1 (M4_CatBoost),Exp2,PASS,,,calc=0.94781 vs csv=0.94781
+Exp2 Test Harmonic F1 (M3_XGBoost),Exp2,PASS,,,calc=0.94848 vs csv=0.94848
+Exp2 Test Harmonic F1 (M3_SoftVoting),Exp2,PASS,,,calc=0.94857 vs csv=0.94857
+Exp2 Raw Prediction Exact Match BCCC (M3_SoftVoting),Exp2_Raw,PASS,,,raw_f1=0.90287 vs csv=0.90287
+Exp2 Raw Prediction Exact Match CICIDS (M3_SoftVoting),Exp2_Raw,PASS,,,raw_f1=0.99914 vs csv=0.99914
+Exp2 Test Harmonic F1 (M3_RandomForest),Exp2,PASS,,,calc=0.94972 vs csv=0.94972
+Exp3 Sample Sum Conservation (T4_FinalSelected_th50),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (T4_FinalSelected_th50),Exp3,PASS,,,Identity mismatch
+Exp3 Raw Probability Match (T4_FinalSelected_th50),Exp3_Raw,PASS,,,raw TP=15478 vs csv TP=15478
+Exp3 Sample Sum Conservation (T4_FinalSelected_thVal),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (T4_FinalSelected_thVal),Exp3,PASS,,,Identity mismatch
+Exp3 Raw Probability Match (T4_FinalSelected_thVal),Exp3_Raw,PASS,,,raw TP=15301 vs csv TP=15301
+Exp3 Sample Sum Conservation (T4_FinalSelected_Dedup),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (T4_FinalSelected_Dedup),Exp3,PASS,,,Identity mismatch
+Exp3 Sample Sum Conservation (T4_FinalSelected_PortmapFile),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (T4_FinalSelected_PortmapFile),Exp3,PASS,,,Identity mismatch
+Exp3 Sample Sum Conservation (T4_FinalSelected_UDPLagFile),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (T4_FinalSelected_UDPLagFile),Exp3,PASS,,,Identity mismatch
+Exp3 Sample Sum Conservation (G1_BCCC_Only_th50),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (G1_BCCC_Only_th50),Exp3,PASS,,,Identity mismatch
+Exp3 Raw Probability Match (G1_BCCC_Only_th50),Exp3_Raw,PASS,,,raw TP=19 vs csv TP=19
+Exp3 Sample Sum Conservation (G2_CICIDS_Only_th50),Exp3,PASS,,,Count conservation failed
+Exp3 Metric Identities (G2_CICIDS_Only_th50),Exp3,PASS,,,Identity mismatch
+Exp3 Raw Probability Match (G2_CICIDS_Only_th50),Exp3_Raw,PASS,,,raw TP=18486 vs csv TP=18486
+Exp4 Full CICIDS 40-Feat Stacking Exact Raw Match,Exp4_Raw,PASS,,,raw TP=1516 vs csv TP=1516
+Experiment CSV non-empty: 01_GROUP_OVERLAP.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\01_GROUP_OVERLAP.csv
+Experiment CSV non-empty: 04_FEATURE_SHIFT.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\04_FEATURE_SHIFT.csv
+Experiment CSV non-empty: 05_CONTROLLED_ABLATION.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\05_CONTROLLED_ABLATION.csv
+Experiment CSV non-empty: 06_ROBUSTNESS_ORIGINAL.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\06_ROBUSTNESS_ORIGINAL.csv
+Experiment CSV non-empty: 06_ROBUSTNESS_TYPE_AWARE.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\06_ROBUSTNESS_TYPE_AWARE.csv
+Experiment CSV non-empty: 06_PRIOR_SHIFT.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\06_PRIOR_SHIFT.csv
+Experiment CSV non-empty: 06_SEED_STABILITY.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\06_SEED_STABILITY.csv
+Experiment CSV non-empty: 06_CONFIDENCE_INTERVALS.csv,CSV,PASS,,,Missing or empty reports/JNCA_FINAL_VALIDATION\metrics\06_CONFIDENCE_INTERVALS.csv
+Exp6 Prior Shift Bayes Identity (BCCC_Test pi=0.01),Exp6,PASS,,,expected=0.21828 vs csv=0.21828
+Exp6 Prior Shift Bayes Identity (BCCC_Test pi=0.05),Exp6,PASS,,,expected=0.59266 vs csv=0.59266
+Exp6 Prior Shift Bayes Identity (BCCC_Test pi=0.1),Exp6,PASS,,,expected=0.75439 vs csv=0.75439
+Exp6 Prior Shift Bayes Identity (BCCC_Test pi=0.2),Exp6,PASS,,,expected=0.87359 vs csv=0.87359
+Exp6 Prior Shift Bayes Identity (BCCC_Test pi=0.4),Exp6,PASS,,,expected=0.94853 vs csv=0.94853
+Exp6 Prior Shift Bayes Identity (CICIDS_Friday_Test pi=0.01),Exp6,PASS,,,expected=0.94868 vs csv=0.94868
+Exp6 Prior Shift Bayes Identity (CICIDS_Friday_Test pi=0.05),Exp6,PASS,,,expected=0.98973 vs csv=0.98973
+Exp6 Prior Shift Bayes Identity (CICIDS_Friday_Test pi=0.1),Exp6,PASS,,,expected=0.99511 vs csv=0.99511
+Exp6 Prior Shift Bayes Identity (CICIDS_Friday_Test pi=0.2),Exp6,PASS,,,expected=0.99782 vs csv=0.99782
+Exp6 Prior Shift Bayes Identity (CICIDS_Friday_Test pi=0.4),Exp6,PASS,,,expected=0.99918 vs csv=0.99918
+Exp6 Prior Shift Bayes Identity (CICDDoS2019_Unseen pi=0.01),Exp6,PASS,,,expected=0.03068 vs csv=0.03068
+Exp6 Prior Shift Bayes Identity (CICDDoS2019_Unseen pi=0.05),Exp6,PASS,,,expected=0.14157 vs csv=0.14157
+Exp6 Prior Shift Bayes Identity (CICDDoS2019_Unseen pi=0.1),Exp6,PASS,,,expected=0.25826 vs csv=0.25826
+Exp6 Prior Shift Bayes Identity (CICDDoS2019_Unseen pi=0.2),Exp6,PASS,,,expected=0.43927 vs csv=0.43927
+Exp6 Prior Shift Bayes Identity (CICDDoS2019_Unseen pi=0.4),Exp6,PASS,,,expected=0.67627 vs csv=0.67627
+Figure 01 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 02 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 03 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 04 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 05 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 06 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 07 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 08 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 09 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 10 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 11 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 12 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 13 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 14 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 15 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Figure 16 exists in PNG+PDF+SVG,Figures,PASS,,,Missing format(s)
+Table 01 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 02 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 03 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 04 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 05 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 06 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 07 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 08 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 09 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 10 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 11 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX
+Table 12 exists in CSV+LaTeX,Tables,PASS,,,Missing CSV or TeX

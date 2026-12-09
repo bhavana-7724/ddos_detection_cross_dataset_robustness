@@ -1,0 +1,10 @@
+Model_ID,Train_Time_s,Inf_Latency_us_per_flow,Model_Size_KB
+01_LogisticRegression,3.89,3.36,2.4
+02_RandomForest,1099.65,49.82,5641.9
+03_XGBoost,6.01,28.2,237.6
+04_CatBoost,24.15,14.72,118.9
+05_LightGBM,11.07,29.82,265.6
+06_IsolationForest_BenignOnly,4.01,22.58,9817.8
+07_ClassWeighted_XGB_BCCC,4.1,2.67,295.5
+08_SoftVoting,1129.81,27.88,5998.3
+09_Stacking,1171.3,27.94,5998.8

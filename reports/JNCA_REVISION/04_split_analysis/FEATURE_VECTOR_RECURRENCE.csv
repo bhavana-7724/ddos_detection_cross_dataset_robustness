@@ -1,0 +1,4 @@
+Dataset,Total_Flows,Unique_H2_Vectors,Repeated_Vector_Groups,Redundant_Rows_Beyond_First_Pct,Max_Duplicate_Cluster_Size,P99_Duplicate_Cluster_Size
+BCCC-2024 (H2 28-feat),700774,190469,12498,72.82019595475859,131983,13.0
+CICIDS2017_Friday (H2 28-feat),225745,211404,3864,6.352743139382932,702,2.0
+CIC-DDoS2019_2File (H2 28-feat),916859,127605,10504,86.08237471628681,220767,5.0

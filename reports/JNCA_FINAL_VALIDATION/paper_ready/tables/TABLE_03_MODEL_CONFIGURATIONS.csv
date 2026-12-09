@@ -1,0 +1,8 @@
+Model_ID,Algorithm,Train_Samples,Random_Seed,Best_Hyperparameters,Checkpoint_Loadable
+BCCC_3CLASS_RF_TUNED,RandomForestClassifier,490541,42,"{""n_estimators"": 84, ""max_depth"": 17, ""min_samples_split"": 3}",False
+BCCC_3CLASS_XGB_TUNED,XGBClassifier,490541,42,"{""n_estimators"": 98, ""max_depth"": 6, ""learning_rate"": 0.1522077774884721}",False
+BCCC_3CLASS_CAT_TUNED,CatBoostClassifier,490541,42,"{""iterations"": 94, ""depth"": 6, ""learning_rate"": 0.09699655418650217}",False
+BCCC_3CLASS_STACKING,StackingClassifier (RF+XGB+CAT -> LogisticRegression),490541,42,"LogisticRegression(max_iter=1000), StratifiedKFold(3, shuffle=True, seed=42)",False
+CROSS_40FEAT_STACKING,StackingClassifier (RF+XGB+CAT -> LogisticRegression),490541,42,"{""type"": ""StackingClassifier"", ""estimators"": [""rf"", ""xgb"", ""cat""], ""final_estimator"": ""LogisticRegression(max_iter=1000)"", ""cv"": ""None""}",True
+PAPER_FINAL_H0_CATBOOST,CatBoostClassifier,80000,42,"{""iterations"": 50, ""depth"": 6, ""random_seed"": 42, ""type"": ""CatBoostClassifier"", ""n_features"": 24}",True
+PAPER_FINAL_M3_CATBOOST,CatBoostClassifier (Domain-Balanced M3),80000,42,"{""learning_rate"": 0.1, ""iterations"": 100, ""depth"": 6, ""l2_leaf_reg"": 5, ""random_seed"": 42, ""type"": ""CatBoostClassifier"", ""n_features"": 28}",True

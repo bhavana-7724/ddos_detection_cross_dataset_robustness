@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Model-Selection Provenance: Exploratory Test-Exposed Score vs. Strict Validation-Only Score}
+\label{tab:model_provenance}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llllllr}
+\toprule
+Model\_ID & Harmonic\_Mean\_F1\_Clean & Wednesday\_Untouched\_F1 & Historical\_TestExposed\_Score & Val\_Harmonic\_F1\_Clean & Val\_Only\_Selection\_Score & Selected\_By\_Val\_Only \\
+\midrule
+M2\_CatBoost & 0.9482 & 0.0021 & 0.7100 & 0.9479 & 0.8325 & False \\
+M3\_CatBoost & 0.9475 & 0.0020 & 0.7258 & 0.9474 & 0.8364 & False \\
+M3\_RandomForest & 0.9497 & 0.0002 & 0.6804 & 0.9499 & 0.7904 & False \\
+M3\_SoftVoting & 0.9486 & 0.0003 & 0.6892 & 0.9486 & 0.7993 & False \\
+M3\_Stacking & N/A & N/A & N/A & 0.9489 & 0.8474 & True \\
+M3\_XGBoost & 0.9485 & 0.0003 & 0.7176 & 0.9485 & 0.8293 & False \\
+M4\_CatBoost & 0.9482 & 0.0021 & 0.7103 & 0.9479 & 0.8310 & False \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

@@ -1,0 +1,32 @@
+Path,Size_Bytes,SHA256,Status,Detail
+checkpoints/baseline_models.pkl,393664242,SKIPPED_LARGE_CACHE_GT200MB,HYDRATED_LARGE_CACHE,Skipped full joblib.load (>100 MB cache: 393.66 MB)
+checkpoints/best_params.pkl,167,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+checkpoints/clean_df.pkl,2776836382,SKIPPED_LARGE_CACHE_GT200MB,HYDRATED_LARGE_CACHE,Skipped full joblib.load (>100 MB cache: 2776.84 MB)
+checkpoints/label_encoder.pkl,447,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+checkpoints/processed_data.pkl,1788407591,SKIPPED_LARGE_CACHE_GT200MB,HYDRATED_LARGE_CACHE,Skipped full joblib.load (>100 MB cache: 1788.41 MB)
+checkpoints/splits.pkl,2637155515,SKIPPED_LARGE_CACHE_GT200MB,HYDRATED_LARGE_CACHE,Skipped full joblib.load (>100 MB cache: 2637.16 MB)
+checkpoints/stacking_model.pkl,59223198,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+checkpoints/tuned_models.pkl,62065321,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+checkpoints/cross_dataset/common_cat.pkl,3053601,08314bf4f1f9bf1f0d9501cff8dae070d2ed58f0c80311ff65f21839421461fa,VERIFIED_LOADABLE,"type=CatBoostClassifier, classes_=[np.int64(0), np.int64(1), np.int64(2)]"
+checkpoints/cross_dataset/common_features_list.pkl,785,3fa27226e881375b3e11a35af9ec80371e453b36836708791ff4e80ede13c2f3,VERIFIED_LOADABLE,type=list
+checkpoints/cross_dataset/common_imputer.pkl,1847,928190a1dda9c5282a04a20703a37d2da1904ef588d1cd162eeac845d25a7f23,VERIFIED_LOADABLE,type=SimpleImputer
+checkpoints/cross_dataset/common_rf.pkl,52981969,e53b46d9e0925ee91c98df5783c72b261d2f742a55e420d3be77e5e762c7ab2c,VERIFIED_LOADABLE,"type=RandomForestClassifier, classes_=[np.int64(0), np.int64(1), np.int64(2)]"
+checkpoints/cross_dataset/common_stacking.pkl,54323872,1ece75fc2fc96894eb44f0b76c9d72e99f87eab363ffa3afaea1ab3bfffde68f,VERIFIED_LOADABLE,"type=StackingClassifier, classes_=[np.int64(0), np.int64(1), np.int64(2)]"
+checkpoints/cross_dataset/common_xgb.pkl,1134098,63ec5b74bbc9f9ebf53ca264f8eccca5f5ef75a9c20cc80cae083c9ddfcb32a0,VERIFIED_LOADABLE,"type=XGBClassifier, classes_=[np.int64(0), np.int64(1), np.int64(2)]"
+models/stacking_model.pkl,59223198,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+models/tuned_cat.pkl,3066126,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+models/tuned_rf.pkl,57914721,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+models/tuned_xgb.pkl,1084710,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+saved_models/CatBoost.pkl,1596923,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+saved_models/RandomForest.pkl,8118385,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+saved_models/XGBoost.pkl,1668590,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER,INACCESSIBLE_CLOUD_PLACEHOLDER,UNAVAILABLE_ONEDRIVE_CLOUD_PLACEHOLDER
+reports/PAPER_FINAL/models/catboost_reproduced.pkl,64950,489f515dfc914e519e7c92d3604633c2ee055e6adffa5187a0bef66b7ff21383,VERIFIED_LOADABLE,"type=CatBoostClassifier, classes_=[np.int64(0), np.int64(1)]"
+reports/PAPER_FINAL/models/final_selected_model.pkl,120820,f74ea8b872a045c0d008afe4e810b2e9e4804988e3cf20bda8821d6ab135511f,VERIFIED_LOADABLE,"type=CatBoostClassifier, classes_=[np.float64(0.0), np.float64(1.0)]"
+reports/JNCA_FINAL_VALIDATION/models/jnca_val_selected_model.pkl,6256122,5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a,VERIFIED_LOADABLE,type=StackingWrapper
+reports/JNCA_FINAL_VALIDATION/predictions/exp2_M3_CatBoost_preds.npz,389307,71514c45c95e915b8a672f36d0ab2ae0d5572f77501caf3068fdd82cc3c0f6d6,VERIFIED_LOADABLE,"keys=['y_b_te', 'pb_te', 'y_c_te', 'pc_te']"
+reports/JNCA_FINAL_VALIDATION/predictions/exp2_M3_SoftVoting_preds.npz,460845,d2921b63e9b308086df4f829928483078d9116ee29013538abb2a9fda37742fd,VERIFIED_LOADABLE,"keys=['y_b_te', 'pb_te', 'y_c_te', 'pc_te']"
+reports/JNCA_FINAL_VALIDATION/predictions/exp2_M3_Stacking_preds.npz,452663,b74929c2111046d07334c5848e1d2deae2de8621461a01b0c3de6f092931a8ad,VERIFIED_LOADABLE,"keys=['y_b_te', 'pb_te', 'y_c_te', 'pc_te']"
+reports/JNCA_FINAL_VALIDATION/predictions/exp3_cicddos2019_preds.npz,2144588,0e283964074976198822494c0aea0596f85d0345a0acf76cba64d6df13618991,VERIFIED_LOADABLE,"keys=['y_true', 'labels', 'p_final', 'p_g1', 'p_g2', 'dedup_mask']"
+reports/JNCA_FINAL_VALIDATION/predictions/exp4_failure_samples.npz,2565671,1a79e5887d00b84b2da218fa9a5991b0e73fc25146221e43cf4d7217af3c37ac,VERIFIED_LOADABLE,"keys=['y_b_te', 'labels_b_te', 'p_bccc_stk', 'y_cic_full_sample', 'lbls_cic_sample', 'p_stk_sample', 'p_rf_sample', 'p_xgb_sample', 'p_cat_sample', 'p_h2_sample']"
+reports/JNCA_FINAL_VALIDATION/predictions/exp4_full_40feat_summary.npz,8100747,cf8e67a6d33542e49be509a60a2d7203be218a9052b738d8e499c0990a0b840b,VERIFIED_LOADABLE,"keys=['y_cic', 'pred_argmax', 'p_stk']"
+reports/JNCA_SUBMISSION_FINAL/audits/predictions/frozen_m3_stacking_predictions.npz,1048030,866d063e41778ef6d86cad0dcbf90702eca9740f097c0e3019a9e679487b8874,VERIFIED_LOADABLE,"keys=['model_id', 'checkpoint_sha256', 'thresholds', 'score_column_mapping', 'y_bccc_test', 'p_bccc_test', 'y_cicids_fri_test', 'p_cicids_fri_test', 'y_cicddos2019_full', 'p_cicddos2019_full', 'cicddos2019_dedup_first_mask']"

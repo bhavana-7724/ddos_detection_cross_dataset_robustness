@@ -1,0 +1,10 @@
+\section{Threats to Validity and Limitations}
+\label{sec:threats_to_validity}
+
+\begin{enumerate}
+    \item \textbf{Single-Pair and Single-Day Confinement in Benchmark Data:} Metadata auditing reveals that 100\% of CICIDS2017 Friday DDoS flows traverse one undirected host pair (\texttt{172.16.0.1$\leftrightarrow$192.168.10.50}) over 21~minutes, while BCCC Days~1--2 contain zero attacks. Consequently, IP-pair group-disjoint splitting is mathematically impossible on CICIDS2017 Friday, and BCCC unseen-day evaluation leaves only Day~4 (2023-12-19) with both classes.
+    \item \textbf{Severe Class Imbalance in CIC-DDoS2019 \texttt{03-11} Captures:} Because \texttt{Portmap.csv} and \texttt{UDPLag.csv} together are 99.04\% attacks ($908,057$ DDoS vs.\ $8,802$ Benign), raw Accuracy must never be interpreted without Balanced Accuracy, Macro F1, Recall, and Benign FPR. Moreover, CICFlowMeter negative 32-bit \texttt{Fwd Header Length} overflows require deterministic lower clipping at zero.
+    \item \textbf{Correlated Flow Non-Independence:} Treating correlated network flows as independent observations dramatically underestimates statistical variance, as evidenced by the 53-fold widening of 95\% BCCC Attack F1 confidence intervals under host-pair cluster bootstrapping.
+    \item \textbf{Prior Test-Set Exposure on Represented Benchmarks:} Original 70/15/15 BCCC and CICIDS2017 Friday test partitions were repeatedly examined during iterative feature harmonization; we explicitly designate those held-out splits as \textit{development-exposed} and rely on the strictly validation-selected frozen model tested on independent \textit{CIC-DDoS2019} and Day-4 holdouts for unbiased generalization claims.
+    \item \textbf{Partial Baseline Checkpoint Hydration:} Earliest three-class baseline \texttt{.pkl} files in root directories exist as unhydrated OneDrive placeholders (\texttt{OSError 22}), though all cross-dataset stacking, reproduced H0, and final validation-selected checkpoints are loaded, SHA-256 verified, and auditable.
+\end{enumerate}

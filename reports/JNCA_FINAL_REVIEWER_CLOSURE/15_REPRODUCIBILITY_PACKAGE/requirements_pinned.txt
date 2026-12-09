@@ -1,0 +1,12 @@
+numpy==2.4.2
+pandas==3.0.2
+sklearn==1.8.0
+xgboost==3.2.0
+catboost==1.2.10
+lightgbm==4.7.0
+optuna==5.0.0
+scipy==1.17.1
+matplotlib==3.10.8
+pytest==9.2.0
+fitz==1.27.1
+docx==1.2.0

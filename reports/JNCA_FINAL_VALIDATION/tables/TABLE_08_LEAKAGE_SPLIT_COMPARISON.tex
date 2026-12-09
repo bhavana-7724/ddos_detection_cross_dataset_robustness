@@ -1,0 +1,24 @@
+\begin{table*}[htbp]
+\centering
+\caption{In-Domain Performance Across Random, Deduplicated, Group-Disjoint, and Day-Separated Splits}
+\label{tab:split_protocols}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrlllll}
+\toprule
+Protocol\_ID & Dataset & Train\_N & Test\_N & Train\_Test\_Feat\_Overlap\_Pct & Test\_Recall & Test\_Attack\_F1 & Test\_FPR & Test\_ROC\_AUC \\
+\midrule
+A\_Original\_Random & BCCC-cPacket-2024 & 80000 & 105117 & 70.70 & 0.8395 & 0.9040 & 0.0124 & 0.9621 \\
+A\_Original\_Random\_FullTrain & BCCC-cPacket-2024 & 490541 & 105117 & 74.09 & 0.8415 & 0.9054 & 0.0120 & 0.9630 \\
+B\_PreSplit\_Deduplicated & BCCC-cPacket-2024 & 132224 & 28334 & 0.0000 & 0.8972 & 0.9309 & 0.0365 & 0.9809 \\
+C1\_Group\_Disjoint\_IP\_Pair & BCCC-cPacket-2024 & 457254 & 121760 & 61.45 & 0.6983 & 0.8148 & 0.0075 & 0.8528 \\
+C2\_Unseen\_Attack\_Family\_With\_Benign & BCCC-cPacket-2024 & 510944 & 88712 & 65.47 & 0.7422 & 0.8377 & 0.0128 & 0.9402 \\
+D1\_BCCC\_Capture\_Day4\_Holdout & BCCC-cPacket-2024 & 523000 & 85479 & 51.58 & 0.5800 & 0.6984 & 0.0575 & 0.8236 \\
+D2\_BCCC\_Chronological\_70\_15\_15 & BCCC-cPacket-2024 & 490541 & 105117 & 49.28 & 0.5288 & 0.6770 & 0.0292 & 0.7905 \\
+A\_Original\_Random & CICIDS2017-Friday-DDoS & 80000 & 33862 & 6.0200 & 0.9992 & 0.9995 & 0.0004 & 1.0000 \\
+B\_PreSplit\_Deduplicated & CICIDS2017-Friday-DDoS & 147973 & 31709 & 0.0000 & 0.9992 & 0.9995 & 0.0004 & 1.0000 \\
+C1\_Group\_Disjoint\_IP\_Pair & CICIDS2017-Friday-DDoS & 0 & 0 & N/A & N/A & N/A & N/A & N/A \\
+D\_CICIDS\_Chronological\_65\_15\_20 & CICIDS2017-Friday-DDoS & 146734 & 45149 & 12.31 & 0.9955 & 0.9925 & 0.0035 & 0.9998 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

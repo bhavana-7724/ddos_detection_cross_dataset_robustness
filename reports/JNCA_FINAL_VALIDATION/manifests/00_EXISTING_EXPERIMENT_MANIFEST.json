@@ -1,0 +1,298 @@
+{
+  "repository": "CS_ML mini project / ddos_detection_cross_dataset_robustness",
+  "experiment_config_json": {
+    "seed": 42,
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "pandas_version": "3.0.2",
+    "numpy_version": "2.4.2",
+    "os": "nt",
+    "N_TRIALS": 3,
+    "best_params": {
+      "RF": {
+        "n_estimators": 84,
+        "max_depth": 17,
+        "min_samples_split": 3
+      },
+      "XGB": {
+        "n_estimators": 98,
+        "max_depth": 6,
+        "learning_rate": 0.1522077774884721
+      },
+      "CAT": {
+        "iterations": 94,
+        "depth": 6,
+        "learning_rate": 0.09699655418650217
+      }
+    }
+  },
+  "checkpoints": {
+    "checkpoints/best_params.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "checkpoints/tuned_models.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "checkpoints/stacking_model.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "models/tuned_rf.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "models/tuned_xgb.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "models/tuned_cat.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "models/stacking_model.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "saved_models/RandomForest.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "saved_models/XGBoost.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "saved_models/CatBoost.pkl": {
+      "exists": true,
+      "loadable": false,
+      "status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "sha256": "UNAVAILABLE_OSERROR",
+      "params": null
+    },
+    "checkpoints/cross_dataset/common_rf.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "e53b46d9e0925ee91c98df5783c72b261d2f742a55e420d3be77e5e762c7ab2c",
+      "params": {
+        "n_estimators": 84,
+        "max_depth": 17,
+        "min_samples_split": 3,
+        "random_state": 42,
+        "class_weight": "balanced",
+        "type": "RandomForestClassifier"
+      }
+    },
+    "checkpoints/cross_dataset/common_xgb.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "63ec5b74bbc9f9ebf53ca264f8eccca5f5ef75a9c20cc80cae083c9ddfcb32a0",
+      "params": {
+        "n_estimators": 98,
+        "max_depth": 6,
+        "learning_rate": 0.1522077774884721,
+        "random_state": 42,
+        "subsample": null,
+        "colsample_bytree": null,
+        "type": "XGBClassifier"
+      }
+    },
+    "checkpoints/cross_dataset/common_cat.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "08314bf4f1f9bf1f0d9501cff8dae070d2ed58f0c80311ff65f21839421461fa",
+      "params": {
+        "learning_rate": 0.09699655418650217,
+        "iterations": 94,
+        "depth": 6,
+        "random_state": 42,
+        "auto_class_weights": "Balanced",
+        "type": "CatBoostClassifier",
+        "n_features": 40
+      }
+    },
+    "checkpoints/cross_dataset/common_stacking.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "1ece75fc2fc96894eb44f0b76c9d72e99f87eab363ffa3afaea1ab3bfffde68f",
+      "params": {
+        "type": "StackingClassifier",
+        "estimators": [
+          "rf",
+          "xgb",
+          "cat"
+        ],
+        "final_estimator": "LogisticRegression(max_iter=1000)",
+        "cv": "None"
+      }
+    },
+    "checkpoints/cross_dataset/common_imputer.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "928190a1dda9c5282a04a20703a37d2da1904ef588d1cd162eeac845d25a7f23",
+      "params": {
+        "type": "SimpleImputer"
+      }
+    },
+    "checkpoints/cross_dataset/common_features_list.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "3fa27226e881375b3e11a35af9ec80371e453b36836708791ff4e80ede13c2f3",
+      "params": {
+        "type": "list"
+      }
+    },
+    "reports/PAPER_FINAL/models/catboost_reproduced.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "489f515dfc914e519e7c92d3604633c2ee055e6adffa5187a0bef66b7ff21383",
+      "params": {
+        "iterations": 50,
+        "depth": 6,
+        "random_seed": 42,
+        "type": "CatBoostClassifier",
+        "n_features": 24
+      }
+    },
+    "reports/PAPER_FINAL/models/final_selected_model.pkl": {
+      "exists": true,
+      "loadable": true,
+      "status": "VERIFIED_LOADABLE",
+      "sha256": "f74ea8b872a045c0d008afe4e810b2e9e4804988e3cf20bda8821d6ab135511f",
+      "params": {
+        "learning_rate": 0.1,
+        "iterations": 100,
+        "depth": 6,
+        "l2_leaf_reg": 5,
+        "random_seed": 42,
+        "type": "CatBoostClassifier",
+        "n_features": 28
+      }
+    }
+  },
+  "experiments": [
+    {
+      "experiment_id": "EXP_HIST_01_BCCC_3CLASS",
+      "source_script": "run_experiment.py",
+      "checkpoint": "checkpoints/stacking_model.pkl; models/tuned_{rf,xgb,cat}.pkl",
+      "checkpoint_status": "INACCESSIBLE (OSError: [Errno 22] Invalid argument)",
+      "feature_schema": "All non-ID BCCC columns (OHE protocol/handshake_state + numeric, SimpleImputer median)",
+      "dataset": "BCCC-cPacket-Cloud-DDoS-2024 (merged_CSVs.csv, N=700,774)",
+      "split": "70/15/15 stratified flow split (490,541 / 105,116 / 105,117) [note: CSV uses exact split]",
+      "random_seed": 42,
+      "classification_task": "3-class (Attack=0, Benign=1, Suspicious=2)",
+      "decision_threshold": "argmax",
+      "reported_metrics_file": "reports/model_comparison.csv",
+      "verification_status": "HISTORICALLY_REPORTED (Stacking Acc=94.42%, MacroF1=87.75%; checkpoints cloud-unhydrated OSError 22; params preserved in experiment_config.json)"
+    },
+    {
+      "experiment_id": "EXP_HIST_02_CROSS_40FEAT",
+      "source_script": "src/cross_dataset/run_experiment_common_features.py & evaluate_cross_dataset.py",
+      "checkpoint": "checkpoints/cross_dataset/common_stacking.pkl",
+      "checkpoint_status": "VERIFIED_LOADABLE",
+      "feature_schema": "40 raw mapped features (common_features_list.pkl) + SimpleImputer(median)",
+      "dataset": "Train: BCCC 70% (N=490,541); Eval: All 8 CICIDS2017 MachineLearningCVE CSVs (N=2,830,743)",
+      "split": "BCCC 70/15/15 train -> Full CICIDS2017 zero-shot",
+      "random_seed": 42,
+      "classification_task": "3-class source mapped to binary target ({Attack,Suspicious}->1, Benign->0)",
+      "decision_threshold": "argmax mapped to binary",
+      "reported_metrics_file": "reports/cross_dataset/cicids_evaluation_metrics.csv",
+      "verification_status": "REPRODUCIBLE_AND_RECOMPUTED_IN_EXP4 (checkpoint loadable; historically reported Acc=75.05%, Recall=0.27%, F1=0.43%)"
+    },
+    {
+      "experiment_id": "EXP_HIST_03_24FEAT_H0_GEN",
+      "source_script": "src/cross_dataset/run_generalization_experiments.py",
+      "checkpoint": "Not preserved on disk (removed from reports/generalization_improvement/models during cleanup; historical metrics in git commit 08d75f3)",
+      "checkpoint_status": "HISTORICAL_GIT_ARCHIVE_ONLY",
+      "feature_schema": "24 harmonized H0 features (unit-converted duration, raw unlogged rates)",
+      "dataset": "BCCC 70/15/15 -> Full CICIDS2017 (Protocol A/B/C)",
+      "split": "70/15/15 stratified flow split",
+      "random_seed": 42,
+      "classification_task": "Binary (Benign vs Attack/Suspicious)",
+      "decision_threshold": "0.50 (default)",
+      "reported_metrics_file": "git:08d75f3:reports/generalization_improvement/metrics/ablation_study_results.csv",
+      "verification_status": "HISTORICAL_REPORTED_9.74%_RECALL (checkpoint absent; re-implemented under unified Exp 5 ablation)"
+    },
+    {
+      "experiment_id": "EXP_HIST_04_F2_GEN_AWARE_14.86",
+      "source_script": "src/cross_dataset/run_advanced_generalization_experiments.py",
+      "checkpoint": "Not preserved on disk (historical artifact in git commit 08d75f3)",
+      "checkpoint_status": "HISTORICAL_GIT_ARCHIVE_ONLY",
+      "feature_schema": "28 F2 invariant features (log1p rates, behavioral ratios)",
+      "dataset": "BCCC 120k train subsample -> Full CICIDS2017",
+      "split": "70/15/15 stratified + 120k subsample",
+      "random_seed": 42,
+      "classification_task": "Binary",
+      "decision_threshold": "0.35",
+      "reported_metrics_file": "git:08d75f3:reports/advanced_generalization_novelty/FIVE_MODEL_COMPARISON.csv",
+      "verification_status": "HISTORICAL_REPORTED_14.86%_RECALL (checkpoint absent; evaluated threshold 0.35 on Gen-Aware Soft Voting)"
+    },
+    {
+      "experiment_id": "EXP_HIST_05_CATBOOST_H0_REPRO",
+      "source_script": "src/cross_dataset/run_final_generalization_master.py & src/paper_final/execute_final_pipeline.py",
+      "checkpoint": "reports/PAPER_FINAL/models/catboost_reproduced.pkl",
+      "checkpoint_status": "VERIFIED_LOADABLE",
+      "feature_schema": "24 H0 features (raw unlogged rates, dur_clip=1e-6)",
+      "dataset": "BCCC 80k train -> CICIDS2017 Friday DDoS Full (N=225,745)",
+      "split": "70/15/15 stratified + 80k train subsample",
+      "random_seed": 42,
+      "classification_task": "Binary (Benign vs Attack/DDoS)",
+      "decision_threshold": "0.50 and 0.35",
+      "reported_metrics_file": "reports/PAPER_FINAL/metrics/AUDIT_METRIC_VERIFICATION.csv",
+      "verification_status": "REPRODUCIBLE_FROM_CHECKPOINT (verified in Exp 2 & Exp 7)"
+    },
+    {
+      "experiment_id": "EXP_HIST_06_M3_CATBOOST_PAPER_FINAL",
+      "source_script": "src/paper_final/execute_final_pipeline.py",
+      "checkpoint": "reports/PAPER_FINAL/models/final_selected_model.pkl",
+      "checkpoint_status": "VERIFIED_LOADABLE",
+      "feature_schema": "28 H2 invariant features",
+      "dataset": "M3 Domain-Balanced (20k x 4 cells from BCCC Train + CICIDS Friday Train)",
+      "split": "70/15/15 stratified flow split + 80k train pool -> 20k/class/domain balanced",
+      "random_seed": 42,
+      "classification_task": "Binary mixed-domain DDoS detection",
+      "decision_threshold": "0.50",
+      "reported_metrics_file": "reports/PAPER_FINAL/metrics/MODEL_SELECTION_BENCHMARK.csv",
+      "verification_status": "EXPLORATORY_TEST_EXPOSED_SELECTION (execute_final_pipeline.py line 539 used Test F1, Test FPR, and Wednesday F1 in multi_obj_score)"
+    }
+  ],
+  "known_audit_discrepancies_in_paper_final": [
+    "execute_final_pipeline.py line 330 used X_tr.isin(X_te.to_dict('list')).all(axis=1) (column-wise set membership, not exact row-tuple match).",
+    "execute_final_pipeline.py line 539 included clean test Harmonic F1, test FPR, and Wednesday DoS F1 inside multi_obj_score when selecting M3_CatBoost -> compromises untouched status of test & Wednesday sets.",
+    "execute_final_pipeline.py lines 855-863 (TABLE_ABLATION), 1090-1091 (fig12), 1118-1124 (TABLE_II), and 1140-1145 (TABLE_VII) contained hardcoded numbers rather than computed values (e.g. fig12 claimed Slowloris 94.2% recall despite Wednesday DoS recall being 0.10% at tau=0.50).",
+    "execute_final_pipeline.py line 378 (Group Holdout) evaluated test mask strictly on attack rows (0 benign rows in test), making Accuracy == Recall by construction and Precision=100% trivially."
+  ]
+}

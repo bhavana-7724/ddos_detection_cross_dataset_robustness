@@ -1,0 +1,34 @@
+{
+  "git": {
+    "commit": "b4f8836698326738f9815b50a5839bc0ed14f0a2",
+    "branch": "main",
+    "remote": "origin\thttps://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness.git (fetch)\norigin\thttps://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness.git (push)",
+    "log_top3": "b4f8836 Exclude model checkpoints from repository\nec603c4 refactor: clean repository for GitHub release and academic submission\n08d75f3 Initial release: reproducible DDoS detection experiments",
+    "status_short": "## main\n M README.md\n M requirements.txt\n?? JNCA_SENTENCE_REFINEMENT/\n?? REPRODUCIBILITY.md\n?? configs/\n?? data/\n?? manuscript_text_extracted.docx\n?? manuscript_text_extracted.txt\n?? reports/JNCA_FINAL_VALIDATION/\n?? reports/JNCA_SUBMISSION_FINAL/\n?? scripts/\n?? src/jnca_revision/\n?? src/jnca_submission_final/\n?? src/jnca_validation/"
+  },
+  "env": {
+    "timestamp_utc": "2026-12-07T05:56:35.633788+00:00",
+    "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.26300-SP0",
+    "processor": "Intel64 Family 6 Model 142 Stepping 12, GenuineIntel",
+    "cpu_logical": 8,
+    "ram_gb": 16.93,
+    "packages": {
+      "numpy": "2.4.2",
+      "pandas": "3.0.2",
+      "scipy": "1.17.1",
+      "sklearn": "1.8.0",
+      "xgboost": "3.2.0",
+      "catboost": "1.2.10",
+      "lightgbm": "4.7.0",
+      "optuna": "5.0.0",
+      "matplotlib": "3.10.8",
+      "seaborn": "0.13.2",
+      "joblib": "1.5.3",
+      "fitz": "1.27.1",
+      "docx": "1.2.0",
+      "pytest": "9.2.0",
+      "psutil": "7.2.2"
+    }
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "train_shape": [
+    490541,
+    319
+  ],
+  "val_shape": [
+    105116,
+    319
+  ],
+  "test_shape": [
+    105117,
+    319
+  ],
+  "dtype": "float64",
+  "num_feature_count": 314,
+  "cat_categories": [
+    [
+      "TCP"
+    ],
+    [
+      "0",
+      "1",
+      "2",
+      "3"
+    ]
+  ]
+}

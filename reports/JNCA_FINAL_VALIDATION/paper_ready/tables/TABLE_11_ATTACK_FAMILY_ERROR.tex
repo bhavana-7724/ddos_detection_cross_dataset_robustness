@@ -1,0 +1,45 @@
+\begin{table*}[htbp]
+\centering
+\caption{Per-Attack-Family Zero-Shot Error Analysis Across CICIDS2017 Intrusion Types}
+\label{tab:attack_family_error}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrlll}
+\toprule
+Model & Attack\_Family & Support & TP & Recall & AUC\_vs\_Benign & Median\_Prob \\
+\midrule
+40Feat\_Stacking (argmax) & ALL\_INTRUSIONS\_T1 & 557646 & 1516 & 0.0027 & 0.2987 & 0.0792 \\
+H2\_CatBoost\_G1 (th=0.50) & ALL\_INTRUSIONS\_T1 & 557646 & 4311 & 0.0077 & 0.4167 & 0.1598 \\
+40Feat\_Stacking (argmax) & Bot & 1966 & 4 & 0.0020 & 0.2985 & 0.0854 \\
+H2\_CatBoost\_G1 (th=0.50) & Bot & 1966 & 18 & 0.0092 & 0.5010 & 0.1909 \\
+40Feat\_Stacking (argmax) & DDoS & 128027 & 14 & 0.0001 & 0.3470 & 0.1129 \\
+H2\_CatBoost\_G1 (th=0.50) & DDoS & 128027 & 0 & 0.0000 & 0.1070 & 0.0298 \\
+40Feat\_Stacking (argmax) & DoS GoldenEye & 10293 & 0 & 0.0000 & 0.3134 & 0.0875 \\
+H2\_CatBoost\_G1 (th=0.50) & DoS GoldenEye & 10293 & 2 & 0.0002 & 0.4791 & 0.1850 \\
+40Feat\_Stacking (argmax) & DoS Hulk & 231073 & 1498 & 0.0065 & 0.3288 & 0.0963 \\
+H2\_CatBoost\_G1 (th=0.50) & DoS Hulk & 231073 & 721 & 0.0031 & 0.4346 & 0.1563 \\
+40Feat\_Stacking (argmax) & DoS Slowhttptest & 5499 & 0 & 0.0000 & 0.2304 & 0.0466 \\
+H2\_CatBoost\_G1 (th=0.50) & DoS Slowhttptest & 5499 & 0 & 0.0000 & 0.2788 & 0.0220 \\
+40Feat\_Stacking (argmax) & DoS slowloris & 5796 & 0 & 0.0000 & 0.2721 & 0.0581 \\
+H2\_CatBoost\_G1 (th=0.50) & DoS slowloris & 5796 & 1044 & 0.1801 & 0.4402 & 0.1978 \\
+40Feat\_Stacking (argmax) & FTP-Patator & 7938 & 0 & 0.0000 & 0.2901 & 0.0900 \\
+H2\_CatBoost\_G1 (th=0.50) & FTP-Patator & 7938 & 2 & 0.0003 & 0.3535 & 0.2105 \\
+40Feat\_Stacking (argmax) & Heartbleed & 11 & 0 & 0.0000 & 0.4003 & 0.1528 \\
+H2\_CatBoost\_G1 (th=0.50) & Heartbleed & 11 & 0 & 0.0000 & 0.2526 & 0.0832 \\
+40Feat\_Stacking (argmax) & Infiltration & 36 & 0 & 0.0000 & 0.3289 & 0.0929 \\
+H2\_CatBoost\_G1 (th=0.50) & Infiltration & 36 & 0 & 0.0000 & 0.4313 & 0.2369 \\
+40Feat\_Stacking (argmax) & PortScan & 158930 & 0 & 0.0000 & 0.2179 & 0.0588 \\
+H2\_CatBoost\_G1 (th=0.50) & PortScan & 158930 & 949 & 0.0060 & 0.6317 & 0.4388 \\
+40Feat\_Stacking (argmax) & SSH-Patator & 5897 & 0 & 0.0000 & 0.3574 & 0.1350 \\
+H2\_CatBoost\_G1 (th=0.50) & SSH-Patator & 5897 & 1539 & 0.2610 & 0.7764 & 0.4756 \\
+40Feat\_Stacking (argmax) & Web Attack ï¿½ Brute Force & 1507 & 0 & 0.0000 & 0.2127 & 0.0562 \\
+H2\_CatBoost\_G1 (th=0.50) & Web Attack ï¿½ Brute Force & 1507 & 33 & 0.0219 & 0.2167 & 0.0391 \\
+40Feat\_Stacking (argmax) & Web Attack ï¿½ Sql Injection & 21 & 0 & 0.0000 & 0.3138 & 0.0980 \\
+H2\_CatBoost\_G1 (th=0.50) & Web Attack ï¿½ Sql Injection & 21 & 2 & 0.0952 & 0.6530 & 0.2717 \\
+40Feat\_Stacking (argmax) & Web Attack ï¿½ XSS & 652 & 0 & 0.0000 & 0.1854 & 0.0562 \\
+H2\_CatBoost\_G1 (th=0.50) & Web Attack ï¿½ XSS & 652 & 1 & 0.0015 & 0.1496 & 0.0391 \\
+40Feat\_Stacking (argmax) & BENIGN (Negatives / FPR) & 2273097 & 150020 & 0.0660 & N/A & 0.2101 \\
+H2\_CatBoost\_G1 (th=0.50) & BENIGN (Negatives / FPR) & 2273097 & 407261 & 0.1792 & N/A & 0.1909 \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

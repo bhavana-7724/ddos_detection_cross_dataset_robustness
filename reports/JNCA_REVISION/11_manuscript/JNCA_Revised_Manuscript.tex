@@ -1,0 +1,386 @@
+\documentclass[preprint,12pt]{elsarticle}
+\journal{Journal of Network and Computer Applications}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs,multirow,array,tabularx}
+\usepackage{graphicx}
+\usepackage{xurl}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\graphicspath{{../figures/pdf/}{{../figures/png/}}}
+
+\begin{document}
+\begin{frontmatter}
+
+\title{Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection}
+
+\author[nitp]{Muyo T. Vadeo}
+\author[nitp]{Amuluru Bhavana}
+\author[nitp]{Bolla Umanjali}
+\author[nitp]{Karthik N.}
+\author[nitp]{Vaani V.}
+\address[nitp]{Department of Computer Science and Engineering, National Institute of Technology Puducherry, Karaikal, India}
+
+\begin{abstract}
+High random-holdout accuracy on a network intrusion dataset does not guarantee reliable Distributed Denial of Service (DDoS) detection across distinct operational environments. This empirical study examines reproducibility, cross-dataset generalisation, data dependence, probability calibration, and telemetry corruption using BCCC-cPacket-Cloud-DDoS-2024 ($N=700{,}774$), complete CICIDS2017 ($N=2{,}830{,}743$), and a two-file CIC-DDoS2019 subset ($N=916{,}859$). Tracing a previously reported below-chance ROC-AUC (0.2987) on CICIDS2017 rules out label-column inversion and confirms covariate-shifted score reversal driven by unharmonised features and embedded XGBoost ranking (0.2523). Strict host-pair and chronological partitions paired with group- and forward-time stacking out-of-fold generation lower Attack $F_1$ relative to random splits containing 72.82\% repeated feature vectors and 97.97\% host-pair overlap. While mixed-domain stacking achieves 94.96\% represented harmonic $F_1$ at the validation-calibrated threshold ($\tau^*=0.80$), zero-shot recall on the CIC-DDoS2019 subset remains 1.69\% (ROC-AUC 0.7001), even across validation calibration, resampling strategies, and nine contemporary baselines. Cluster resampling yields substantially wider intervals than i.i.d.\ row bootstrapping, motivating strict capture-disjoint evaluation.
+\end{abstract}
+
+\begin{keyword}
+DDoS detection \sep Cross-dataset generalisation \sep Feature harmonisation \sep Data leakage \sep Probability calibration \sep Ensemble learning
+\end{keyword}
+
+\end{frontmatter}
+
+\section{Introduction}\label{sec:intro}
+Detecting Distributed Denial of Service (DDoS) floods and resource-exhaustion attacks requires reliable deployment across changing sensors, extractors, and enterprise traffic baselines~\cite{alashhab2022,mishra2017cloud}. Recent cloud DDoS benchmarks such as BCCC-cPacket-Cloud-DDoS-2024~\cite{shafi2024,tawalbeh2026} exhibit strong within-collection accuracy under random holdouts, yet cross-dataset intrusion studies~\cite{arp2022dos,sarhan2022standard,elangovan2026} repeatedly demonstrate severe transfer degradation. Rather than proposing a new classifier or universal detector, this study addresses one central empirical question: \emph{Why do machine learning-based DDoS detection models achieve strong random-split and represented-domain performance while failing to generalise reliably to independent network environments?}
+
+Specifically, we contribute: (i) an end-to-end reproducibility audit resolving historical missing-checkpoint boundaries and verifying mixed-domain stacking within 0.02~percentage points of frozen accuracy; (ii) root-cause verification of the historical 0.2987 ROC-AUC failure; (iii) exact documentation of all 28 harmonised H2 features; (iv) evaluation of the actual stacking architecture under feature-disjoint, host-pair-disjoint, chronological, capture-day, and matched-size protocols; (v) dual-threshold ($\tau=0.50$ and $\tau^*=0.80$) represented vs.\ external evaluation with leakage-free validation calibration; (vi) comparison against Logistic Regression, LightGBM, Isolation Forest, and imbalance-correction strategies; and (vii) multi-seed Gaussian, type-aware, missingness, outlier, and cluster-resampling uncertainty analyses.
+
+\section{Related Work}\label{sec:related}
+Cloud DDoS surveys establish ensemble and deep learning paradigms across benchmark collections~\cite{mishra2017cloud,moustafa2019holistic,folino2016ensembles,bocu2024lowrate}. On BCCC-cPacket-Cloud-DDoS-2024~\cite{shafi2024}, Tawalbeh \emph{et al.}~\cite{tawalbeh2026} reduced 273 features to 50 and reported within-dataset Random Forest accuracy of 95\% (precision 94\%) and gradient-boosting accuracies near 93\% without cross-dataset evaluation, whereas Le \emph{et al.}~\cite{le2025} reported 98.98\% accuracy using DDoSBERT under random splits. Methodological audits~\cite{arp2022dos,engelen2021} warn against spurious correlations, flow duplicates, and temporal leakage, while Sarhan \emph{et al.}~\cite{sarhan2022standard} and Elangovan \emph{et al.}~\cite{elangovan2026} confirm that feature-schema alignment alone rarely bridges heterogeneous captures.
+
+\input{../tables/SOTA_COMPARISON.tex}
+
+\section{Datasets, Label Semantics, and H2 Feature Harmonisation}\label{sec:data}
+Three collections are kept strictly separate in all analyses:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+\item \textbf{BCCC-cPacket-Cloud-DDoS-2024}~\cite{shafi2024}: Extracted with NTLFlowLyzer; 700,774 valid flows after excluding 2 embedded header lines (413,199 Benign, 228,469 Attack, 59,106 Suspicious). Both merged binary (\{Attack, Suspicious\} $\to 1$) and strict Attack-vs-Benign (excluding 59,106 Suspicious rows) tasks are audited separately.
+\item \textbf{CICIDS2017}~\cite{sharafaldin2018}: Extracted with CICFlowMeter across 8 files totalling 2,830,743 flows (2,273,097 Benign; 557,646 intrusion flows). Used separately as complete all-intrusion evaluation, focused Friday DDoS ($N=225{,}745$, all 128,027 attacks traversing one host pair), and per-family evaluation.
+\item \textbf{CIC-DDoS2019 External Subset}~\cite{sharafaldin2019}: Two files (\texttt{Portmap.csv} and \texttt{UDPLag.csv}, $N=916{,}859$, 99.04\% attack prevalence, 8,802 Benign). Excluded strictly from training, feature selection, and threshold tuning.
+\end{enumerate}
+
+\paragraph{H2 28-Feature Representation}
+To align extractors without zero-duration divergence, \texttt{duration} (s in BCCC; $\mu$s $\times 10^{-6}$ in CICFlowMeter) is clipped at $10^{-4}$\,s for rate denominators, rates and heavy-tailed ratios receive $\log(1+\cdot)$, CIC-DDoS2019 32-bit integer overflows (8,178 negative \texttt{Fwd Header Length} entries) are clipped to zero, and four derived indicators (\texttt{abs\_payload\_asym}, \texttt{fwd\_header\_ratio} $= h_f / (h_f + b_f + 10^{-6})$, \texttt{bwd\_packet\_share}, and \texttt{packet\_length\_cv}) complete the 28-feature vector (Supplementary Table~S1).
+
+\section{Experimental Methodology and Safeguards}\label{sec:method}
+Base classifiers use Random Forest~\cite{breiman2001} (100 trees, depth 15), XGBoost~\cite{chen2016xgboost} (100 estimators, depth 6, lr 0.1), and CatBoost~\cite{prokhorenkova2018catboost} (100 iterations, depth 6, lr 0.1, $\ell_2=5$), combined via equal soft voting and out-of-fold (OOF) Logistic Regression stacking ($C=1.0$). For fair baseline benchmarking (Section~\ref{sec:baselines}), Logistic Regression (train-fitted standard scaling), LightGBM~\cite{ke2017lightgbm}, benign-only Isolation Forest~\cite{liu2008iforest}, and class weighting/resampling inside training folds are added. All splits use deterministic manifest indices: S0 (Random Stratified 70/15/15), S1 (Feature-Vector Disjoint via \texttt{StratifiedGroupKFold} with matching internal group OOF), S2 (Undirected Host-Pair Disjoint with group OOF), S3 (Chronological forward-chaining OOF), and S4 (Day-4 Holdout with group OOF), plus matched-80,000 training controls.
+
+Probability calibration~\cite{niculescu2005cal} (Sigmoid Platt scaling and Isotonic regression) and threshold selection ($\tau^*=0.80$ maximising validation $H_{F_1}$ subject to mean validation $\text{FPR}\le 0.05$) are restricted strictly to validation splits.
+
+\section{Results}\label{sec:results}
+
+\subsection{Reproducibility Audit}
+Legacy three-class checkpoints in root folders are unhydrated cloud stubs (\texttt{OSError 22}); reconstructing the baseline via preserved Optuna parameters matches Random Forest and XGBoost historical accuracy to $10^{-16}$ while reconstructed three-class Stacking achieves 92.80\% accuracy versus 94.42\% historically, highlighting encoding/placeholder limits. Conversely, mixed-domain \texttt{M3\_Stacking} reproduces within 0.017~pp accuracy on BCCC (\texttt{|dAcc|} $= 0.000171$) and 0.003~pp on CICIDS2017 Friday (\texttt{|dAcc|} $= 0.000030$), with max single-row score shift $\Delta p \le 0.191$ across versions (Table~\ref{tab:repro}).
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{Historical versus reproduced performance comparison across preserved and reconstructed configurations.}
+\label{tab:repro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Experiment & Model & Feats & Hist.\ Acc.\ (\%) & Repro.\ Acc.\ (\%) & Hist.\ Macro-$F_1$ & Repro.\ Macro-$F_1$ \\
+\midrule
+BCCC\_3Class\_Reconstructed & Random Forest & 319 & 90.85 & 90.85 & 83.98 & 83.98 \\
+BCCC\_3Class\_Reconstructed & XGBoost & 319 & 90.10 & 90.10 & 83.16 & 83.16 \\
+BCCC\_3Class\_Reconstructed & CatBoost & 319 & 88.24 & 88.11 & 80.69 & 80.55 \\
+BCCC\_3Class\_Reconstructed & Soft Voting & 319 & 90.31 & 90.27 & 83.33 & 83.30 \\
+BCCC\_3Class\_Reconstructed & Stacking & 319 & 94.42 & 92.80 & 87.75 & 86.63 \\
+M3\_Stacking\_BCCC\_Test\_th0.50 & M3\_Stacking & 28 & 92.40 & 92.38 & 92.02 & 92.00 \\
+M3\_Stacking\_CICIDS\_Fri\_Test\_th0.50 & M3\_Stacking & 28 & 99.91 & 99.92 & 99.91 & 99.92 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Root-Cause Investigation of Below-Chance ROC-AUC (0.2987)}
+Evaluating the preserved 40-feature checkpoint across all 2,830,743 CICIDS2017 flows verifies exact probability complementarity ($\max|(1-P(\text{Benign}))-(P(\text{Attack})+P(\text{Susp}))|=0$) and internal BCCC AUC $>0.97$ (Table~\ref{tab:auc}). The below-chance AUC (0.2987) stems from covariate-shifted score inversion: CICIDS2017 Benign flows receive median score 0.2101 versus 0.0792 for Attacks, driven primarily by embedded XGBoost (0.2523) rather than CatBoost (0.5250). Figure~\ref{fig:auc} illustrates ROC curves and benign/attack score overlap.
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{Verification of 40-feature checkpoints on complete CICIDS2017 ($N=2{,}830{,}743$).}
+\label{tab:auc}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrll}
+\toprule
+Model Variant & Decision Rule & TP & FP & Rec.\ (\%) & FPR (\%) & ROC-AUC & $1-$AUC (Diag.) & Med.\ Pos & Med.\ Neg \\
+\midrule
+40Feat\_Stacking & Mapped\_Argmax\_Class1\_Eq\_Benign & 1,516 & 150,020 & 0.27 & 6.60 & 0.2987 & 0.7013 & 0.0792 & 0.2101 \\
+40Feat\_Stacking & Binary\_Threshold\_0.50 & 5,586 & 569,060 & 1.00 & 25.03 & 0.2987 & 0.7013 & 0.0792 & 0.2101 \\
+40Feat\_RF\_Embedded & Mapped\_Argmax\_Class1\_Eq\_Benign & 0 & 310 & 0.00 & 0.01 & 0.5250 & 0.4750 & 0.3373 & 0.3141 \\
+40Feat\_RF\_Embedded & Binary\_Threshold\_0.50 & 5,049 & 49,544 & 0.91 & 2.18 & 0.5250 & 0.4750 & 0.3373 & 0.3141 \\
+40Feat\_XGB\_Embedded & Mapped\_Argmax\_Class1\_Eq\_Benign & 16,088 & 945,775 & 2.88 & 41.61 & 0.2523 & 0.7477 & 0.0946 & 0.3804 \\
+40Feat\_XGB\_Embedded & Binary\_Threshold\_0.50 & 46,975 & 1,033,340 & 8.42 & 45.46 & 0.2523 & 0.7477 & 0.0946 & 0.3804 \\
+40Feat\_CatBoost\_Embedded & Mapped\_Argmax\_Class1\_Eq\_Benign & 48,985 & 81,321 & 8.78 & 3.58 & 0.5250 & 0.4750 & 0.2994 & 0.2943 \\
+40Feat\_CatBoost\_Embedded & Binary\_Threshold\_0.50 & 106,133 & 241,297 & 19.03 & 10.62 & 0.5250 & 0.4750 & 0.2994 & 0.2943 \\
+40Feat\_XGB\_Standalone & Mapped\_Argmax\_Class1\_Eq\_Benign & 71,995 & 1,062,361 & 12.91 & 46.74 & 0.2709 & 0.7291 & 0.1423 & 0.4615 \\
+40Feat\_XGB\_Standalone & Binary\_Threshold\_0.50 & 92,942 & 1,111,532 & 16.67 & 48.90 & 0.2709 & 0.7291 & 0.1423 & 0.4615 \\
+40Feat\_CatBoost\_Standalone & Mapped\_Argmax\_Class1\_Eq\_Benign & 48,985 & 81,321 & 8.78 & 3.58 & 0.5250 & 0.4750 & 0.2994 & 0.2943 \\
+40Feat\_CatBoost\_Standalone & Binary\_Threshold\_0.50 & 106,133 & 241,297 & 19.03 & 10.62 & 0.5250 & 0.4750 & 0.2994 & 0.2943 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.96\linewidth]{fig01_auc_roc_comparison.pdf}
+\caption{ROC comparison comparing 40-feature transfer on CICIDS2017 against internal BCCC and frozen H2 M3 Stacking across domains.}
+\label{fig:auc}
+\end{figure}
+
+\subsection{Data Dependence and Stacking Under Strict Splits}
+Random splits leave high test redundancy (BCCC H2 72.82\% repeated rows beyond first instance; 1,586 conflicting-label groups covering 56.79\% of rows) and 97.97\% host-pair overlap. Evaluating the actual Stacking pipeline under group-OOF and forward-time OOF splits confirms sharp degradation under temporal and Day-4 shifts in both full-train and matched-80k regimes (Table~\ref{tab:splits}, Figure~\ref{fig:splits}). Host-pair splitting on CICIDS2017 Friday and simultaneous feature+host-pair connected-component splitting on BCCC (giant component $>97\%$) are structurally infeasible without degenerate splits.
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{CatBoost versus leakage-free OOF Stacking across strict BCCC split protocols ($\tau=0.50$), separating full outer splits from matched 80,000-flow controls.}
+\label{tab:splits}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Protocol ID & Model & Train $N$ & Test $N$ & Feat.\ Ov.\ (\%) & Pair Ov.\ (\%) & Att.\ $F_1$ (\%) & Rec.\ (\%) & FPR (\%) & ROC-AUC \\
+\midrule
+S0\_BCCC\_Full & CatBoost & 490,541 & 105,117 & 74.10 & 97.97 & 90.54 & 84.15 & 1.20 & 0.9630 \\
+S0\_BCCC\_Full & Stacking & 490,541 & 105,117 & 74.10 & 97.97 & 90.95 & 85.77 & 1.98 & 0.9653 \\
+S0\_BCCC\_Match80k & CatBoost & 80,000 & 105,117 & 70.70 & 91.14 & 90.40 & 83.95 & 1.24 & 0.9621 \\
+S0\_BCCC\_Match80k & Stacking & 80,000 & 105,117 & 70.70 & 91.14 & 90.69 & 85.50 & 2.13 & 0.9638 \\
+S1\_BCCC\_FeatDisjoint\_Full & CatBoost & 390,597 & 180,309 & 0.00 & 99.15 & 0.00 & 0.00 & 0.00 & 0.9924 \\
+S1\_BCCC\_FeatDisjoint\_Full & Stacking & 390,597 & 180,309 & 0.00 & 99.15 & 0.00 & 0.00 & 0.00 & 0.9924 \\
+S1\_BCCC\_FeatDisjoint\_Match80k & CatBoost & 80,000 & 180,309 & 0.00 & 96.94 & 0.00 & 0.00 & 0.00 & 0.9924 \\
+S1\_BCCC\_FeatDisjoint\_Match80k & Stacking & 80,000 & 180,309 & 0.00 & 96.94 & 0.00 & 0.00 & 0.00 & 0.9924 \\
+S2\_BCCC\_HostPair\_Full & CatBoost & 457,254 & 121,760 & 61.45 & 0.00 & 81.48 & 69.83 & 0.75 & 0.8528 \\
+S2\_BCCC\_HostPair\_Full & Stacking & 457,254 & 121,760 & 61.45 & 0.00 & 66.08 & 52.94 & 3.46 & 0.6918 \\
+S2\_BCCC\_HostPair\_Match80k & CatBoost & 80,000 & 121,760 & 57.48 & 0.00 & 81.46 & 69.84 & 0.78 & 0.8548 \\
+S2\_BCCC\_HostPair\_Match80k & Stacking & 80,000 & 121,760 & 57.48 & 0.00 & 80.62 & 70.48 & 2.06 & 0.8321 \\
+S3\_BCCC\_Chrono\_Full & CatBoost & 490,541 & 105,117 & 49.28 & 61.42 & 67.63 & 52.77 & 2.88 & 0.7963 \\
+S3\_BCCC\_Chrono\_Full & Stacking & 490,541 & 105,117 & 49.28 & 61.42 & 63.57 & 100.00 & 100.00 & 0.7869 \\
+S3\_BCCC\_Chrono\_Match80k & CatBoost & 80,000 & 105,117 & 45.54 & 52.94 & 67.76 & 53.15 & 3.24 & 0.7971 \\
+S3\_BCCC\_Chrono\_Match80k & Stacking & 80,000 & 105,117 & 45.54 & 52.94 & 63.57 & 100.00 & 100.00 & 0.7974 \\
+S4\_BCCC\_Day4\_Holdout & CatBoost & 523,000 & 85,479 & 51.58 & 62.60 & 69.84 & 58.00 & 5.75 & 0.8236 \\
+S4\_BCCC\_Day4\_Holdout & Stacking & 523,000 & 85,479 & 51.58 & 62.60 & 69.99 & 64.37 & 13.89 & 0.8348 \\
+S4\_BCCC\_Day4\_Match80k & CatBoost & 80,000 & 85,479 & 49.31 & 52.73 & 69.30 & 57.91 & 6.55 & 0.8177 \\
+S4\_BCCC\_Day4\_Match80k & Stacking & 80,000 & 85,479 & 49.31 & 52.73 & 69.72 & 65.88 & 16.41 & 0.8383 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{fig07_catboost_vs_stacking_strict_splits.pdf}
+\caption{CatBoost versus Stacking Attack $F_1$ across strict BCCC protocols under full training and matched-80k sample budgets.}
+\label{fig:splits}
+\end{figure}
+
+\subsection{Frozen Dual-Threshold Evaluation, External Subset Failure, and Calibration}
+Reporting both $\tau=0.50$ and validation-selected $\tau^*=0.80$ consistently resolves threshold ambiguity (Table~\ref{tab:frozen}). On represented BCCC and CICIDS Friday holdouts, M3 Stacking attains $H_{F_1}=94.96\%$ at $\tau^*=0.80$. On CIC-DDoS2019, recall drops to 1.685\% (Portmap near zero; balanced accuracy 50.66\%), demonstrating that 99.78\% precision is an artefact of 99.04\% positive prevalence (Figure~\ref{fig:fam}). Validation-fitted Sigmoid and Isotonic calibration alter Brier/ECE without raising external ROC-AUC (Table~\ref{tab:cal}).
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{Complete dual-threshold evaluation of frozen validation-selected M3 Stacking ($\tau=0.50$ vs.\ $\tau^*=0.80$).}
+\label{tab:frozen}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrrrr}
+\toprule
+Domain & Threshold Label & $\tau$ & $N$ & Rec.\ (\%) & Prec.\ (\%) & Att.\ $F_1$ (\%) & Bal.\ Acc.\ (\%) & FPR (\%) & ROC-AUC \\
+\midrule
+BCCC\_2024\_Test & Diagnostic\_0.50 & 0.50 & 105,117 & 85.95 & 95.06 & 90.27 & 91.42 & 3.11 & 0.9624 \\
+BCCC\_2024\_Test & Historical\_Frozen\_0.80 & 0.80 & 105,117 & 84.58 & 97.24 & 90.47 & 91.46 & 1.67 & 0.9624 \\
+CICIDS2017\_Friday\_Test & Diagnostic\_0.50 & 0.50 & 33,862 & 99.89 & 99.96 & 99.92 & 99.92 & 0.05 & 0.9999 \\
+CICIDS2017\_Friday\_Test & Historical\_Frozen\_0.80 & 0.80 & 33,862 & 99.85 & 99.99 & 99.92 & 99.92 & 0.01 & 0.9999 \\
+CIC-DDoS2019\_External\_2File & Diagnostic\_0.50 & 0.50 & 916,859 & 1.70 & 99.69 & 3.35 & 50.58 & 0.55 & 0.7001 \\
+CIC-DDoS2019\_External\_2File & Historical\_Frozen\_0.80 & 0.80 & 916,859 & 1.69 & 99.78 & 3.31 & 50.66 & 0.37 & 0.7001 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{fig09_per_attack_family_recall.pdf}
+\caption{Per-attack-family recall across CICIDS2017 and the external CIC-DDoS2019 two-file subset at $\tau^*=0.80$.}
+\label{fig:fam}
+\end{figure}
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{Leakage-free validation calibration results across represented and external test populations.}
+\label{tab:cal}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrrr}
+\toprule
+Domain & Calibration & Brier & Log Loss & ECE (15-bin) & ROC-AUC & $F_1$ ($\tau=0.80$) & FPR ($\tau=0.80$) \\
+\midrule
+BCCC\_2024\_Test & Uncalibrated\_M3 & 0.06158 & 0.21213 & 0.01997 & 0.9624 & 90.47 & 1.67 \\
+BCCC\_2024\_Test & Sigmoid\_ValCalibrated & 0.06106 & 0.20995 & 0.02478 & 0.9624 & 90.47 & 1.33 \\
+BCCC\_2024\_Test & Isotonic\_ValCalibrated & 0.05830 & 0.19677 & 0.00247 & 0.9624 & 89.74 & 0.46 \\
+CICIDS2017\_Friday\_Test & Uncalibrated\_M3 & 0.00091 & 0.01311 & 0.01046 & 0.9999 & 99.92 & 0.01 \\
+CICIDS2017\_Friday\_Test & Sigmoid\_ValCalibrated & 0.00083 & 0.01188 & 0.00910 & 0.9999 & 99.92 & 0.01 \\
+CICIDS2017\_Friday\_Test & Isotonic\_ValCalibrated & 0.00081 & 0.00423 & 0.00116 & 0.9999 & 99.87 & 0.01 \\
+CIC-DDoS2019\_External\_2File & Uncalibrated\_M3 & 0.90787 & 3.43951 & 0.93959 & 0.7001 & 3.31 & 0.37 \\
+CIC-DDoS2019\_External\_2File & Sigmoid\_ValCalibrated & 0.92303 & 3.70012 & 0.94786 & 0.7001 & 3.31 & 0.34 \\
+CIC-DDoS2019\_External\_2File & Isotonic\_ValCalibrated & 0.93342 & 13.71052 & 0.95409 & 0.6344 & 1.86 & 0.20 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\subsection{Contemporary Baselines, Domain Shift, Robustness, and Uncertainty}\label{sec:baselines}
+Across nine baselines trained identically on M3/BCCC, LightGBM matches tree ensemble speed while Isolation Forest (benign-only anomaly rank) attains lower represented $F_1$ and no baseline resolves CIC-DDoS2019 shift (Table~\ref{tab:base}). Univariate KS/PSI and benign-only domain classification confirm profound extractor/traffic shifts across BCCC, CICIDS2017, and CIC-DDoS2019 (Figure~\ref{fig:ks}). Under multi-seed corruption (Figure~\ref{fig:rob}), type-aware primitive noise preserves higher $F_1$ than non-equivalent post-feature Gaussian noise, while external balanced accuracy hovers near 50\%. Finally, 1,000-replicate cluster and 5-min time-block bootstrapping reveal wide resampling sensitivity relative to invalid i.i.d.\ row intervals (Table~\ref{tab:ui}).
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{Contemporary baseline benchmark under equal H2 feature representation ($\tau=0.50$).}
+\label{tab:base}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{lrrrrrrrr}
+\toprule
+Model ID & Train (s) & Lat.\ ($\mu$s) & BCCC $F_1$ (\%) & CIC Fri $F_1$ (\%) & Rep.\ $H_{F_1}$ (\%) & Ext19 Rec.\ (\%) & Ext19 Bal.\ Acc.\ & Ext19 AUC \\
+\midrule
+01\_LogisticRegression & 3.89 & 3.4 & 85.44 & 97.64 & 91.14 & 5.00 & 47.19 & 0.4658 \\
+02\_RandomForest & 1099.65 & 49.8 & 90.56 & 99.91 & 95.00 & 1.69 & 50.64 & 0.6566 \\
+03\_XGBoost & 6.01 & 28.2 & 90.29 & 99.88 & 94.84 & 1.70 & 50.68 & 0.5680 \\
+04\_CatBoost & 24.15 & 14.7 & 90.22 & 99.87 & 94.80 & 2.58 & 50.96 & 0.4883 \\
+05\_LightGBM & 11.07 & 29.8 & 90.24 & 99.87 & 94.81 & 1.70 & 50.60 & 0.5624 \\
+06\_IsolationForest\_BenignOnly & 4.01 & 22.6 & 13.31 & 96.13 & 23.38 & 36.27 & 62.76 & 0.6375 \\
+07\_ClassWeighted\_XGB\_BCCC & 4.10 & 2.7 & 90.66 & 0.00 & 0.00 & 0.35 & 47.15 & 0.2998 \\
+08\_SoftVoting & 1129.81 & 27.9 & 90.37 & 99.89 & 94.89 & 1.70 & 50.64 & 0.5986 \\
+09\_Stacking & 1171.30 & 27.9 & 90.28 & 99.91 & 94.85 & 1.70 & 50.62 & 0.6324 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{fig11_ks_psi_heatmap.pdf}
+\caption{Kolmogorov--Smirnov statistic and 10-bin Population Stability Index across all 28 H2 features.}
+\label{fig:ks}
+\end{figure}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=0.95\linewidth]{fig20_gaussian_robustness_curves.pdf}
+\caption{Multi-seed Gaussian corruption curves ($\pm 1$ std across 3 noise seeds) on represented benchmarks at $\tau=0.50$ and $\tau^*=0.80$.}
+\label{fig:rob}
+\end{figure}
+
+\begin{table*}[ht]
+\centering
+\scriptsize
+\caption{1,000-replicate bootstrap uncertainty sensitivity intervals ($\tau=0.50$), contrasting row i.i.d., host-pair cluster, and capture-time blocks.}
+\label{tab:ui}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrrrr}
+\toprule
+Domain & Resampling Method & Units $G$ & Zero-Pos Skipped & Point $F_1$ (\%) & 95\% Interval (\%) & Width (pp) \\
+\midrule
+BCCC\_Test & Row\_IID\_Bootstrap & 105,117 & 0 & 90.27 & [90.06, 90.50] & 0.44 \\
+BCCC\_Test & HostPair\_Cluster\_Bootstrap & 13,430 & 0 & 90.27 & [71.93, 95.56] & 23.64 \\
+BCCC\_Test & TimeWindow\_Block\_Bootstrap & 390 & 0 & 90.27 & [80.88, 94.93] & 14.05 \\
+CICIDS\_Fri\_Test & Row\_IID\_Bootstrap & 33,862 & 0 & 99.92 & [99.90, 99.95] & 0.06 \\
+CICIDS\_Fri\_Test & HostPair\_Cluster\_Bootstrap & 2,164 & 347 & 99.92 & [99.91, 99.94] & 0.03 \\
+CICIDS\_Fri\_Test & TimeWindow\_Block\_Bootstrap & 47 & 0 & 99.92 & [99.85, 99.96] & 0.11 \\
+\bottomrule
+\end{tabular}%
+}
+\end{table*}
+
+\section{Discussion, Limitations, and Operational Implications}\label{sec:discussion}
+Our empirical findings demonstrate that mixed-domain training yields high detection on domains represented in training yet fails zero-shot transfer to unseen captures due to extractor semantics, benign baseline drift, and disjoint attack-layer distributions (unidirectional L4 floods in BCCC vs.\ reflection/transport characteristics in CIC-DDoS2019). Threats to validity include inaccessible unhydrated three-class binary pickles, prior inspection of the two-file CIC-DDoS2019 benchmark, concentration of CICIDS2017 Friday positives within a single host pair, non-equivalence of noise scales across perturbation operators, and dependence between host-pair clusters prohibiting claims of exact asymptotic confidence coverage.
+
+\section{Conclusion and Future Work}\label{sec:conclusion}
+Rather than introducing a universal classifier, this study supplies verified evidence explaining why high random-split accuracy in DDoS detection collapses under temporal, group-disjoint, and cross-extractor evaluation. Future deployment studies should enforce packet-level uniform feature extraction, host-pair and session-disjoint multi-site evaluation, pre-registered external benchmarks held strictly unseen prior to final freeze, and explicit balanced-accuracy reporting.
+
+\section*{CRediT Author Contribution Statement}
+\textbf{Muyo T. Vadeo}, \textbf{Amuluru Bhavana}, \textbf{Bolla Umanjali}, \textbf{Karthik N.}, and \textbf{Vaani V.} contributed equally to conceptualisation, software implementation, experimental validation, formal analysis, writing, and manuscript revision. Specific disaggregated CRediT role logs were not separately recorded prior to submission.
+
+\section*{Data and Code Availability}
+Public datasets (BCCC-cPacket-Cloud-DDoS-2024, CICIDS2017, and CIC-DDoS2019) are obtainable from their respective maintainers~\cite{shafi2024,sharafaldin2018,sharafaldin2019}. Reproducibility scripts, split manifests, and audit registries are maintained at \url{https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness}.
+
+\section*{Declaration of Competing Interest and Funding}
+The authors declare no known competing financial interests or personal relationships that could have appeared to influence this work. This work received no external grant funding.
+
+\section*{Declaration of Generative AI Use}
+AI-assisted tooling was used to assist with code auditing, experimental automation scripts, language editing, and LaTeX formatting; all experimental executions, checksums, and numerical claims were programmatically verified by the authors.
+
+\begingroup\small\setlength{\bibsep}{2pt}
+\begin{thebibliography}{99}
+\bibitem{alashhab2022}
+Z.~R. Alashhab, M.~Anbar, M.~M. Singh, I.~H. Hasbullah, P.~Jain, T.~A. Al-Amiedy, Distributed denial of service attacks against cloud computing environment: Survey, issues, challenges and coherent taxonomy, Applied Sciences 12~(23) (2022) 12441. \href{https://doi.org/10.3390/app122312441}{\path{doi:10.3390/app122312441}}.
+
+\bibitem{shafi2024}
+M.~Shafi, A.~H. Lashkari, V.~Rodriguez, R.~Nevo, Toward generating a new cloud-based distributed denial of service ({DDoS}) dataset and cloud intrusion traffic characterization, Information 15~(4) (2024) 195. \href{https://doi.org/10.3390/info15040195}{\path{doi:10.3390/info15040195}}.
+
+\bibitem{tawalbeh2026}
+L.~Tawalbeh, R.~Almomani, A.~Daraghmeh, Enhanced detection of distributed denial of service attacks in cloud platforms using machine learning, Cluster Computing 29 (2026) 200. \href{https://doi.org/10.1007/s10586-025-05897-7}{\path{doi:10.1007/s10586-025-05897-7}}.
+
+\bibitem{arp2022dos}
+D.~Arp, E.~Quiring, F.~Pendlebury, A.~Warnecke, F.~Pierazzi, C.~Wressnegger, L.~Cavallaro, K.~Rieck, Dos and don'ts of machine learning in computer security, in: Proceedings of the 31st USENIX Security Symposium, 2022. \href{https://doi.org/10.48550/arXiv.2010.09470}{\path{doi:10.48550/arXiv.2010.09470}}.
+
+\bibitem{sarhan2022standard}
+M.~Sarhan, S.~Layeghy, N.~Moustafa, M.~Portmann, Towards a standard feature set for network intrusion detection system datasets, Mobile Networks and Applications 27 (2022). \href{https://doi.org/10.1007/s11036-021-01843-0}{\path{doi:10.1007/s11036-021-01843-0}}.
+
+\bibitem{engelen2021}
+G.~Engelen, V.~Rimmer, W.~Joosen, Troubleshooting an intrusion detection dataset: The {CICIDS2017} case study, in: 2021 IEEE Security and Privacy Workshops (SPW), 2021, pp. 7--12. \href{https://doi.org/10.1109/SPW53761.2021.00009}{\path{doi:10.1109/SPW53761.2021.00009}}.
+
+\bibitem{elangovan2026}
+R.~Elangovan, D.~D. Parthasarathy, M.~Jawahar, P.~Kaliyaperumal, B.~Balusamy, S.~Yogarayan, V.~Venkatesan, Cross-dataset temporal and semantic generalization of intrusion detection models for the future internet, Future Internet 18~(4) (2026) 194. \href{https://doi.org/10.3390/fi18040194}{\path{doi:10.3390/fi18040194}}.
+
+\bibitem{mishra2017cloud}
+P.~Mishra, E.~S. Pilli, V.~Varadharajan, U.~Tupakula, Intrusion detection techniques in cloud environment: A survey, Journal of Network and Computer Applications 77 (2017) 18--47. \href{https://doi.org/10.1016/j.jnca.2016.10.015}{\path{doi:10.1016/j.jnca.2016.10.015}}.
+
+\bibitem{moustafa2019holistic}
+N.~Moustafa, J.~Hu, J.~Slay, A holistic review of network anomaly detection systems: A comprehensive survey, Journal of Network and Computer Applications 128 (2019) 33--48. \href{https://doi.org/10.1016/j.jnca.2018.12.006}{\path{doi:10.1016/j.jnca.2018.12.006}}.
+
+\bibitem{folino2016ensembles}
+G.~Folino, P.~Sabatino, Ensemble based collaborative and distributed intrusion detection systems: A survey, Journal of Network and Computer Applications 66 (2016) 1--16. \href{https://doi.org/10.1016/j.jnca.2016.03.011}{\path{doi:10.1016/j.jnca.2016.03.011}}.
+
+\bibitem{bocu2024lowrate}
+R.~Bocu, M.~Iavich, Enhanced detection of low-rate {DDoS} attack patterns using machine learning models, Journal of Network and Computer Applications (2024) 103903. \href{https://doi.org/10.1016/j.jnca.2024.103903}{\path{doi:10.1016/j.jnca.2024.103903}}.
+
+\bibitem{gama2014}
+J.~Gama, I.~{\v{Z}}liobait{\.e}, A.~Bifet, M.~Pechenizkiy, A.~Bouchachia, A survey on concept drift adaptation, ACM Computing Surveys 46~(4) (2014) 44:1--44:37. \href{https://doi.org/10.1145/2523813}{\path{doi:10.1145/2523813}}.
+
+\bibitem{agarwal2022}
+A.~Agarwal, M.~Khari, R.~Singh, Detection of {DDoS} attack using deep learning model in cloud storage application, Wireless Personal Communications 127~(1) (2022) 419--439.
+
+\bibitem{abdullayeva2022}
+F.~J. Abdullayeva, Distributed denial of service attack detection in e-government cloud via data clustering, Array 15 (2022) 100229. \href{https://doi.org/10.1016/j.array.2022.100229}{\path{doi:10.1016/j.array.2022.100229}}.
+
+\bibitem{aydin2022}
+H.~Ayd{\i}n, Z.~Orman, M.~A. Ayd{\i}n, A long short-term memory ({LSTM})-based distributed denial of service ({DDoS}) detection and defense system design in public cloud network environment, Computers \& Security 118 (2022) 102725. \href{https://doi.org/10.1016/j.cose.2022.102725}{\path{doi:10.1016/j.cose.2022.102725}}.
+
+\bibitem{le2025}
+T.-T.-H. Le, S.~Heo, J.~Cho, H.~Kim, {DDoSBERT}: Fine-tuning variant text classification bidirectional encoder representations from transformers for {DDoS} detection, Computer Networks 262 (2025) 111150. \href{https://doi.org/10.1016/j.comnet.2025.111150}{\path{doi:10.1016/j.comnet.2025.111150}}.
+
+\bibitem{abiramasundari2025}
+S.~Abiramasundari, V.~Ramaswamy, Distributed denial-of-service ({DDOS}) attack detection using supervised machine learning algorithms, Scientific Reports 15 (2025) 13098. \href{https://doi.org/10.1038/s41598-024-84879-y}{\path{doi:10.1038/s41598-024-84879-y}}.
+
+\bibitem{sharafaldin2018}
+I.~Sharafaldin, A.~H. Lashkari, A.~A. Ghorbani, Toward generating a new intrusion detection dataset and intrusion traffic characterization, in: Proceedings of ICISSP, 2018, pp. 108--116. \href{https://doi.org/10.5220/0006639801080116}{\path{doi:10.5220/0006639801080116}}.
+
+\bibitem{sharafaldin2019}
+I.~Sharafaldin, A.~H. Lashkari, S.~Hakak, A.~A. Ghorbani, Developing realistic distributed denial of service ({DDoS}) attack dataset and taxonomy, in: IEEE ICCST, 2019, pp. 1--8. \href{https://doi.org/10.1109/CCST.2019.8888419}{\path{doi:10.1109/CCST.2019.8888419}}.
+
+\bibitem{breiman2001}
+L.~Breiman, Random forests, Machine Learning 45~(1) (2001) 5--32. \href{https://doi.org/10.1023/A:1010933404324}{\path{doi:10.1023/A:1010933404324}}.
+
+\bibitem{chen2016xgboost}
+T.~Chen, C.~Guestrin, {XGBoost}: A scalable tree boosting system, in: ACM SIGKDD, 2016, pp. 785--794. \href{https://doi.org/10.1145/2939672.2939785}{\path{doi:10.1145/2939672.2939785}}.
+
+\bibitem{prokhorenkova2018catboost}
+L.~Prokhorenkova, G.~Gusev, A.~Vorobev, A.~V. Dorogush, A.~Gulin, {CatBoost}: Unbiased boosting with categorical features, in: Advances in Neural Information Processing Systems (NeurIPS), 2018.
+
+\bibitem{ke2017lightgbm}
+G.~Ke, Q.~Meng, T.~Finley, T.~Wang, W.~Chen, W.~Ma, Q.~Ye, T.-Y. Liu, {LightGBM}: A highly efficient gradient boosting decision tree, in: Advances in Neural Information Processing Systems (NeurIPS), 2017.
+
+\bibitem{liu2008iforest}
+F.~T. Liu, K.~M. Ting, Z.-H. Zhou, Isolation forest, in: IEEE ICDM, 2008, pp. 413--422. \href{https://doi.org/10.1109/ICDM.2008.17}{\path{doi:10.1109/ICDM.2008.17}}.
+
+\bibitem{niculescu2005cal}
+A.~Niculescu-Mizil, R.~Caruana, Predicting good probabilities with supervised learning, in: Proceedings of ICML, 2005, pp. 625--632. \href{https://doi.org/10.1145/1102351.1102430}{\path{doi:10.1145/1102351.1102430}}.
+\end{thebibliography}
+\endgroup
+
+
+\end{document}

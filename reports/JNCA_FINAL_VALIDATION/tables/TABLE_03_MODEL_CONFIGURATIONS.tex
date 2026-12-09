@@ -1,0 +1,20 @@
+\begin{table*}[htbp]
+\centering
+\caption{Model Architectures and Hyperparameter Provenance}
+\label{tab:model_configs}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{llrrlr}
+\toprule
+Model\_ID & Algorithm & Train\_Samples & Random\_Seed & Best\_Hyperparameters & Checkpoint\_Loadable \\
+\midrule
+BCCC\_3CLASS\_RF\_TUNED & RandomForestClassifier & 490541 & 42 & \{"n\_estimators": 84, "max\_depth": 17, "min\_samples\_split": 3\} & False \\
+BCCC\_3CLASS\_XGB\_TUNED & XGBClassifier & 490541 & 42 & \{"n\_estimators": 98, "max\_depth": 6, "learning\_rate": 0.1522077774884721\} & False \\
+BCCC\_3CLASS\_CAT\_TUNED & CatBoostClassifier & 490541 & 42 & \{"iterations": 94, "depth": 6, "learning\_rate": 0.09699655418650217\} & False \\
+BCCC\_3CLASS\_STACKING & StackingClassifier (RF+XGB+CAT -> LogisticRegression) & 490541 & 42 & LogisticRegression(max\_iter=1000), StratifiedKFold(3, shuffle=True, seed=42) & False \\
+CROSS\_40FEAT\_STACKING & StackingClassifier (RF+XGB+CAT -> LogisticRegression) & 490541 & 42 & \{"type": "StackingClassifier", "estimators": ["rf", "xgb", "cat"], "final\_estimator": "LogisticRegression(max\_iter=1000)", "cv": "None"\} & True \\
+PAPER\_FINAL\_H0\_CATBOOST & CatBoostClassifier & 80000 & 42 & \{"iterations": 50, "depth": 6, "random\_seed": 42, "type": "CatBoostClassifier", "n\_features": 24\} & True \\
+PAPER\_FINAL\_M3\_CATBOOST & CatBoostClassifier (Domain-Balanced M3) & 80000 & 42 & \{"learning\_rate": 0.1, "iterations": 100, "depth": 6, "l2\_leaf\_reg": 5, "random\_seed": 42, "type": "CatBoostClassifier", "n\_features": 28\} & True \\
+\bottomrule
+\end{tabular}
+}
+\end{table*}

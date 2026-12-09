@@ -1,0 +1,5 @@
+# Split Feasibility Report (Protocols S0-S5 & Cross-Domain Constraints)
+
+1. **S2 Undirected Host-Pair Disjointness on CICIDS2017 Friday (`NOT FEASIBLE`):** Verified directly from `TrafficLabelling /Friday-WorkingHours-Afternoon-DDos.pcap_ISCX.csv`: all **128,027** DDoS attack flows occur across **`1`** unique undirected host pair (`Top1_Attack_Pair_Share_Pct = 100.00%`). Any host-pair-disjoint train/test split therefore places 100% of attacks on one side and 0% on the other.
+2. **S5 Joint Feature-Vector AND Host-Pair Disjointness via Bipartite Connected Components on BCCC (`INFEASIBLE FOR NON-DEGENERATE SPLIT`):** Union-Find over shared H2 feature hashes OR shared host pairs collapses **`695,432` flows (99.24%)** and **`285,101` attacks (99.14%)** into a single giant component linked by recurring common/handshake vectors.
+3. **Matched-Size vs. Full-Train Separation:** Comparing Matched-80k (`S0_BCCC_Match80k`..`S4_BCCC_Day4_Match80k`) against full-train protocols isolates genuine split-protocol shifts from training sample-size reductions.

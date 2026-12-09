@@ -1,0 +1,48 @@
+{
+  "bccc_dedup_counts": {
+    "unique_nonconflicting_total": 188892,
+    "train": 132224,
+    "val": 28334,
+    "test": 28334
+  },
+  "bccc_group_ip_pair": {
+    "train_n": 457254,
+    "train_pos": 209335,
+    "val_n": 121760,
+    "val_pos": 39120,
+    "test_n": 121760,
+    "test_pos": 39120,
+    "shared_ip_pairs_tr_te": 0
+  },
+  "bccc_day4_holdout": {
+    "train_n": 523000,
+    "train_pos": 214273,
+    "val_n": 92295,
+    "val_pos": 37813,
+    "test_n": 85479,
+    "test_pos": 35489
+  },
+  "bccc_total_valid": 700774,
+  "cicids_friday_total": 225745,
+  "cicids_friday_attack_ip_pairs": 1,
+  "bccc_date_label_crosstab": {
+    "Attack": {
+      "2023-12-14": 0,
+      "2023-12-16": 0,
+      "2023-12-18": 220276,
+      "2023-12-19": 8193
+    },
+    "Benign": {
+      "2023-12-14": 105087,
+      "2023-12-16": 189678,
+      "2023-12-18": 68444,
+      "2023-12-19": 49990
+    },
+    "Suspicious": {
+      "2023-12-14": 0,
+      "2023-12-16": 0,
+      "2023-12-18": 31808,
+      "2023-12-19": 27296
+    }
+  }
+}

@@ -1,0 +1,4 @@
+Dataset,Total_Flows,Unique_H2_Vectors,Repeated_Vector_Groups,Redundant_Rows_Beyond_First_Pct,Binary_Conflicting_Groups,Binary_Conflicting_Rows,Binary_Conflicting_Rows_Pct,MultiClass_Conflicting_Groups,MultiClass_Conflicting_Rows,MultiClass_Conflicting_Rows_Pct,Max_Duplicate_Cluster_Size,P99_Duplicate_Cluster_Size
+BCCC-2024 (H2 28-feat),700774,190469,12498,72.82019595475859,1586,397995,56.79363104224757,4046,412036,58.79727272986726,131983,13.0
+CICIDS2017_Friday (H2 28-feat),225745,211404,3864,6.352743139382932,25,434,0.1922523200956832,25,434,0.1922523200956832,702,2.0
+CIC-DDoS2019_2File (H2 28-feat),916859,127605,10504,86.08237471628681,16,288411,31.45641805337571,199,451489,49.24301337501186,220767,5.0

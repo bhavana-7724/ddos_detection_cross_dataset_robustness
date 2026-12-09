@@ -1,0 +1,3 @@
+Dataset,Total_Flows,Unique_Host_Pairs,Attack_Bearing_Host_Pairs,Pure_Attack_Pairs,Mixed_Label_Pairs,Benign_Bearing_Pairs,Median_Pair_Size,P95_Pair_Size,Max_Pair_Size,Largest_Cluster_Flow_Pct,Top1_Attack_Pair_Share_Pct
+BCCC-2024,700774,31385,8162,8162,0,23223,3.0,23.0,131096,18.707315054496885,45.58671650873685
+CICIDS2017_Friday,225745,3940,1,0,1,3940,4.0,24.0,159367,70.59602649006622,100.0

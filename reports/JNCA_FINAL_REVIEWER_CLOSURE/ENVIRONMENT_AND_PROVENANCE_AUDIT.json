@@ -1,0 +1,58 @@
+{
+  "timestamp_utc": "2026-12-07T13:11:29.239120Z",
+  "git_commit_head": "b4f8836698326738f9815b50a5839bc0ed14f0a2",
+  "git_remote_origin": "https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness.git",
+  "python_version": "3.11.9 (tags/v3.11.9:de54cf5, Apr  2 2024, 10:12:12) [MSC v.1938 64 bit (AMD64)]",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "cpu_logical_cores": 8,
+  "ram_gb": 15.77,
+  "gpu": "Intel(R) UHD Graphics (CPU-only execution)",
+  "storage_drives": {
+    "C:\\": {
+      "total_gb": 156.35,
+      "free_gb": 0.59
+    },
+    "D:\\": {
+      "total_gb": 354.7,
+      "free_gb": 340.43
+    }
+  },
+  "package_versions": {
+    "numpy": "2.4.2",
+    "pandas": "3.0.2",
+    "sklearn": "1.8.0",
+    "xgboost": "3.2.0",
+    "catboost": "1.2.10",
+    "lightgbm": "4.7.0",
+    "optuna": "5.0.0",
+    "scipy": "1.17.1",
+    "matplotlib": "3.10.8",
+    "pytest": "9.2.0",
+    "fitz": "1.27.1",
+    "docx": "1.2.0"
+  },
+  "onedrive_placeholder_summary": {
+    "hydrated_required_data_and_frozen_artifacts": [
+      "merged_CSVs.csv (1206.80 MB)",
+      "data/cicids2017/MachineLearningCVE/*.csv (8 files, ~884 MB)",
+      "data/cicddos2019/Portmap.csv (78.61 MB), UDPLag.csv (319.79 MB)",
+      "reports/JNCA_FINAL_VALIDATION/models/jnca_val_selected_model.pkl (6.26 MB)",
+      "reports/JNCA_FINAL_VALIDATION/manifests/clean_split_indices.npz (5.90 MB)",
+      "checkpoints/cross_dataset/common_*.pkl (~57 MB)",
+      "checkpoints/clean_df.pkl, processed_data.pkl, splits.pkl, baseline_models.pkl (hydrated)"
+    ],
+    "cloud_only_placeholders_not_hydrated_locally": [
+      "checkpoints/best_params.pkl",
+      "checkpoints/label_encoder.pkl",
+      "checkpoints/stacking_model.pkl",
+      "checkpoints/tuned_models.pkl",
+      "models/stacking_model.pkl",
+      "models/tuned_cat.pkl",
+      "models/tuned_rf.pkl",
+      "models/tuned_xgb.pkl",
+      "saved_models/CatBoost.pkl",
+      "saved_models/RandomForest.pkl",
+      "saved_models/XGBoost.pkl"
+    ]
+  }
+}
