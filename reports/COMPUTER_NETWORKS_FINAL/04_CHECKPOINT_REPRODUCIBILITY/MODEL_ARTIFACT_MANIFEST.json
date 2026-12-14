@@ -1,0 +1,199 @@
+{
+  "python_version": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "hydrated_3class_recovered": true,
+  "stacking_orig_test_acc": 0.9442050286823254,
+  "stacking_orig_test_macro_f1": 0.8774766694718558,
+  "checkpoints": [
+    {
+      "Artifact_ID": "HIST_3CLS_STACKING",
+      "Relative_Path": "checkpoints/stacking_model.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 59223198,
+      "SHA256": "b78ab432eee56a18b66a74be6763672f83c37f69d62105d4f4960787f70540cd",
+      "Object_Type": "StackingClassifier",
+      "Description": "Historical 3-class BCCC StackingClassifier (319 OHE float64)"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_STACKING_DUP",
+      "Relative_Path": "models/stacking_model.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 59223198,
+      "SHA256": "b78ab432eee56a18b66a74be6763672f83c37f69d62105d4f4960787f70540cd",
+      "Object_Type": "StackingClassifier",
+      "Description": "Mirror of historical 3-class StackingClassifier"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_TUNED_DICT",
+      "Relative_Path": "checkpoints/tuned_models.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 62065321,
+      "SHA256": "70de1ea736a68534dc1fa1736f4d89a03ce08e4aea88061b5c4a0f6721b8042a",
+      "Object_Type": "dict",
+      "Description": "Historical tuned 3-class RF/XGB/CAT dict"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_BEST_PARAMS",
+      "Relative_Path": "checkpoints/best_params.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 167,
+      "SHA256": "fd552a07141cce3d914e7503b13b7d78d65c8613399bb492435d79cc37c33fa6",
+      "Object_Type": "dict",
+      "Description": "Optuna 3-trial best hyperparameters"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_LABEL_ENC",
+      "Relative_Path": "checkpoints/label_encoder.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 447,
+      "SHA256": "08a50436a70a52b35377f6f5c1fe88e19f894e8e2ebced6b18f66953c085a39a",
+      "Object_Type": "LabelEncoder",
+      "Description": "LabelEncoder [Attack=0, Benign=1, Suspicious=2]"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_BASELINES",
+      "Relative_Path": "checkpoints/baseline_models.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 393664242,
+      "SHA256": "06d368c3745460a7eb7f74dbb75a84bd05e0ee81351f3ec92db7d7877571fc44",
+      "Object_Type": "dict",
+      "Description": "Untuned baseline RF/XGB/CAT dict"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_RF_STANDALONE",
+      "Relative_Path": "models/tuned_rf.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 57914721,
+      "SHA256": "5868aca9b20cbe7052f7ce95492a232581334910679e385b3928e5938bb546fe",
+      "Object_Type": "RandomForestClassifier",
+      "Description": "Standalone tuned 3-class RF (84 trees)"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_XGB_STANDALONE",
+      "Relative_Path": "models/tuned_xgb.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 1084710,
+      "SHA256": "771fcd145a28414852ba1ece72f393f565b601a848f551ea58a46b7759c59f17",
+      "Object_Type": "XGBClassifier",
+      "Description": "Standalone tuned 3-class XGB (98 trees)"
+    },
+    {
+      "Artifact_ID": "HIST_3CLS_CAT_STANDALONE",
+      "Relative_Path": "models/tuned_cat.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 3066126,
+      "SHA256": "59fc922c6338e75e47c55949907c581eea9d2821ae3061a866e201f99365c486",
+      "Object_Type": "CatBoostClassifier",
+      "Description": "Standalone tuned 3-class CatBoost (94 trees)"
+    },
+    {
+      "Artifact_ID": "HIST_EARLY_RF",
+      "Relative_Path": "saved_models/RandomForest.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 8118385,
+      "SHA256": "1038bb5a0da629ed6233535c55e2cd5348daadd3d6983f92e9b6162170e668a8",
+      "Object_Type": "RandomForestClassifier",
+      "Description": "Early baseline 3-class RF (55 trees)"
+    },
+    {
+      "Artifact_ID": "HIST_EARLY_XGB",
+      "Relative_Path": "saved_models/XGBoost.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 1668590,
+      "SHA256": "105306e560842d116c75309492b041f2d81091c765d0ab34640e2e2a96fc1e4f",
+      "Object_Type": "XGBClassifier",
+      "Description": "Early baseline 3-class XGB"
+    },
+    {
+      "Artifact_ID": "HIST_EARLY_CAT",
+      "Relative_Path": "saved_models/CatBoost.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 1596923,
+      "SHA256": "9cfd46c8443a7d1ded3559b45aa8fa9faeb65d5e86cc5357367d05caa2869ab1",
+      "Object_Type": "CatBoostClassifier",
+      "Description": "Early baseline 3-class CatBoost"
+    },
+    {
+      "Artifact_ID": "HIST_40F_STACKING",
+      "Relative_Path": "checkpoints/cross_dataset/common_stacking.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 54323872,
+      "SHA256": "1ece75fc2fc96894eb44f0b76c9d72e99f87eab363ffa3afaea1ab3bfffde68f",
+      "Object_Type": "StackingClassifier",
+      "Description": "Historical 40-feature common stacking model"
+    },
+    {
+      "Artifact_ID": "HIST_40F_RF",
+      "Relative_Path": "checkpoints/cross_dataset/common_rf.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 52981969,
+      "SHA256": "e53b46d9e0925ee91c98df5783c72b261d2f742a55e420d3be77e5e762c7ab2c",
+      "Object_Type": "RandomForestClassifier",
+      "Description": "Historical 40-feature standalone RF"
+    },
+    {
+      "Artifact_ID": "HIST_40F_XGB",
+      "Relative_Path": "checkpoints/cross_dataset/common_xgb.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 1134098,
+      "SHA256": "63ec5b74bbc9f9ebf53ca264f8eccca5f5ef75a9c20cc80cae083c9ddfcb32a0",
+      "Object_Type": "XGBClassifier",
+      "Description": "Historical 40-feature standalone XGB"
+    },
+    {
+      "Artifact_ID": "HIST_40F_CAT",
+      "Relative_Path": "checkpoints/cross_dataset/common_cat.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 3053601,
+      "SHA256": "08314bf4f1f9bf1f0d9501cff8dae070d2ed58f0c80311ff65f21839421461fa",
+      "Object_Type": "CatBoostClassifier",
+      "Description": "Historical 40-feature standalone CatBoost"
+    },
+    {
+      "Artifact_ID": "HIST_40F_IMPUTER",
+      "Relative_Path": "checkpoints/cross_dataset/common_imputer.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 1847,
+      "SHA256": "928190a1dda9c5282a04a20703a37d2da1904ef588d1cd162eeac845d25a7f23",
+      "Object_Type": "SimpleImputer",
+      "Description": "Fitted SimpleImputer (median) on 40-feature BCCC train"
+    },
+    {
+      "Artifact_ID": "HIST_40F_FEATURES",
+      "Relative_Path": "checkpoints/cross_dataset/common_features_list.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 785,
+      "SHA256": "3fa27226e881375b3e11a35af9ec80371e453b36836708791ff4e80ede13c2f3",
+      "Object_Type": "list",
+      "Description": "40 common feature list"
+    },
+    {
+      "Artifact_ID": "FROZEN_M3_STACKING",
+      "Relative_Path": "reports/JNCA_FINAL_VALIDATION/models/jnca_val_selected_model.pkl",
+      "Exists_Locally": true,
+      "Hydrated_Readable": true,
+      "Size_Bytes": 6256122,
+      "SHA256": "5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a",
+      "Object_Type": "StackingWrapper",
+      "Description": "Validation-selected frozen H2 M3 StackingWrapper (tau*=0.80)"
+    }
+  ]
+}

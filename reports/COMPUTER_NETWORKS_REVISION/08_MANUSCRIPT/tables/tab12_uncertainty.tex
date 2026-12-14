@@ -1,0 +1,25 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Resampling sensitivity intervals ($B=1{,}000$ replicates) across i.i.d.\ row, host-pair cluster, and temporal-window block units, plus cluster concentration and paired comparisons.}
+\label{tab:uncertainty}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l l r r r r r l @{}}
+\toprule
+Test Domain & Resampling Method ($\tau$) & Units & Valid Reps & $F_1$ Point (\%) & 95\% Interval (\%) & Width (pp) & Statistical Qualification \\
+\midrule
+BCCC\_Test & Row\_IID\_Bootstrap (0.50) & 105,117 & 1000 & 90.27 & [90.06, 90.50] & 0.44 & i.i.d. violated \\
+BCCC\_Test & HostPair\_Cluster\_Bootstrap (0.50) & 13,430 & 1000 & 90.27 & [71.93, 95.56] & 23.64 & Descriptive sensitivity bound \\
+BCCC\_Test & TimeWindow\_Block\_Bootstrap (0.50) & 390 & 1000 & 90.27 & [80.88, 94.93] & 14.05 & Descriptive sensitivity bound \\
+BCCC\_Test & HostPair\_Cluster\_Bootstrap (0.80) & 13,430 & 1000 & 90.47 & [72.33, 95.64] & 23.30 & Descriptive sensitivity bound \\
+CICIDS\_Fri\_Test & Row\_IID\_Bootstrap (0.80) & 33,862 & 1000 & 99.92 & [99.89, 99.95] & 0.06 & i.i.d. violated \\
+CICIDS\_Fri\_Test & HostPair\_Cluster\_Bootstrap (0.80) & 2,164 & 653 & 99.92 & [99.92, 99.92] & 0.01 & 347/1000 zero-pos dropped \\
+CICIDS\_Fri\_Test & TimeWindow\_Block\_Bootstrap (0.80) & 47 & 1000 & 99.92 & [99.87, 99.96] & 0.09 & Descriptive sensitivity bound \\
+\midrule
+\multicolumn{8}{@{}p{0.96\textwidth}@{}}{\textit{Cluster Concentration:} BCCC Test has 13,430 pairs (max size 19,407, 18.46\% flows, $1/\mathrm{HHI}=21.62$); CICIDS Fri Test has 2,164 pairs (1 attack-bearing pair, 70.51\% flows, $1/\mathrm{HHI}=1.999$).} \\
+\multicolumn{8}{@{}p{0.96\textwidth}@{}}{\textit{Cluster-Paired M3 Stacking Diffs (BCCC Test, 0.50):} vs.\ CatBoost $+0.05$ pp [$-0.96, +2.05$]; vs.\ XGB $-0.02$ pp [$-1.10, +1.78$]; vs.\ RF $-0.29$ pp [$-1.65, +0.97$] (all include $0$).} \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

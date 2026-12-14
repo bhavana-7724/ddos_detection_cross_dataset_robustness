@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.0pt}
+\caption{Held-out multi-seed corruption robustness verification ($\text{seeds}=\{42,123,2026\}$ across all 18 stress conditions) and external CIC-DDoS2019 provenance.}
+\label{tab:sec15_robustness}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l r r r r r r r r r @{}}
+\toprule
+Model (Own Val $\tau^*$) & Clean $H_{F_1}$ & Mean Corrupt & Mean Drop (pp) & Gauss $\sigma=0.05$ & Type-Aware $\sigma=0.05$ & Ext.\ Rec.\ (\%) & Ext.\ TP / FP & Ext.\ Bal.\ Acc & Ext.\ AUC \\
+\midrule
+Frozen\_M3\_Stacking (0.80) & 94.96 & 78.82 & 16.14 & 38.21 & 86.06 & 1.685 & 15,301 / 33 & 50.66 & 0.7001 \\
+G1\_MixedM3\_Stacking (0.80) & 94.98 & 79.09 & 15.89 & 40.19 & 85.16 & 1.685 & 15,301 / 33 & 50.66 & 0.6324 \\
+G5\_JitterAug\_Stacking (0.80) & 94.84 & 90.00 & 4.84 & 94.51 & 89.74 & 1.685 & 15,299 / 26 & 50.69 & 0.7001 \\
+G7\_RobustnessBlend (0.80) & 94.94 & 82.42 & 12.52 & 60.16 & 87.81 & 1.685 & 15,301 / 24 & 50.71 & 0.6581 \\
+G5\_GroupedOOF (0.80) & 94.83 & --- & --- & 94.51 & --- & 1.685 & --- & --- & 0.6866 \\
+M3\_RF (0.50) & 95.00 & 79.86 & 15.15 & 41.79 & 90.13 & 1.692 & 15,365 / 36 & 50.64 & 0.6566 \\
+\midrule
+\multicolumn{10}{@{}p{0.96\textwidth}@{}}{\textit{Model-Selection Chronology Note:} Earlier noisy validation ($\sigma=0.05$ at $\tau=0.50$) favoured G7 (94.38\%) over G5 (94.20\%) and G1 (67.90\%); subsequent held-out multi-seed evaluation at validation-selected $\tau^*=0.80$ strongly favours G5 ($90.00\%$ vs.\ G7 $82.42\%$).} \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

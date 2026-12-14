@@ -1,8 +1,8 @@
-name: JNCA Reproducibility & Unit Checks
+name: Computer Networks Reproducibility & Unit Checks
 
 on:
   push:
-    branches: ["main", "release/jnca-final-research"]
+    branches: ["main", "release/computer-networks-revision"]
   pull_request:
     branches: ["main"]
 
@@ -31,4 +31,4 @@ jobs:
 
       - name: Run lightweight unit & release integrity tests
         run: |
-          python -m pytest -v tests/test_release_reproducibility.py tests/test_jnca_revision.py -k "not frozen_artifacts_integrity"
+          python -m pytest -v tests/test_release_reproducibility.py tests/test_jnca_revision.py tests/test_comnet_revision.py -k "not frozen_artifacts_integrity and not hydrated_historical_stacking_checkpoint_present and not pre_blind_manifest_and_protocol_hashes and not comnet_deliverables_when_generated"

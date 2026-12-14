@@ -1,0 +1,28 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Complete 40-feature zero-shot cross-dataset evaluation on all $2{,}830{,}743$ CICIDS2017 flows: independent Mann--Whitney rank verification, score-complement symmetry, base-learner ablations, and median score inversion.}
+\label{tab:cross_auc_ablation}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+Model / Ablation Configuration & BCCC Int.\ AUC & CICIDS Sklearn & CICIDS Rank AUC & $1 - s$ AUC & Med.\ Benign & Med.\ Attack \\
+\midrule
+RF\_Embedded & 0.9823 & 0.524957 & 0.524957 & 0.4750 & 0.3141 & 0.3373 \\
+XGB\_Embedded & 0.9819 & 0.252331 & 0.252331 & 0.7477 & 0.3804 & 0.0946 \\
+CatBoost\_Embedded & 0.9774 & 0.524952 & 0.524952 & 0.4750 & 0.2943 & 0.2994 \\
+SoftVoting\_RF\_CAT & 0.9812 & 0.517329 & 0.517329 & 0.4827 & 0.2998 & 0.3215 \\
+SoftVoting\_RF\_XGB & 0.9827 & 0.300905 & 0.300905 & 0.6991 & 0.3689 & 0.2165 \\
+SoftVoting\_XGB\_CAT & 0.9804 & 0.314987 & 0.314987 & 0.6850 & 0.3770 & 0.2084 \\
+SoftVoting\_Full\_RF\_XGB\_CAT & 0.9818 & 0.341164 & 0.341164 & 0.6588 & 0.3733 & 0.2471 \\
+SoftVoting\_ValWeighted\_RF\_XGB\_CAT & 0.9818 & 0.335349 & 0.335349 & 0.6647 & 0.3712 & 0.2407 \\
+Stacking\_OOF\_RF\_CAT\_NoXGB & 0.9824 & 0.476193 & 0.476193 & 0.5238 & 0.0968 & 0.1039 \\
+Stacking\_OOF\_RF\_XGB\_NoCAT & 0.9828 & 0.299809 & 0.299809 & 0.7002 & 0.2135 & 0.0811 \\
+Stacking\_OOF\_XGB\_CAT\_NoRF & 0.9811 & 0.274561 & 0.274561 & 0.7254 & 0.2971 & 0.0559 \\
+Stacking\_OOF\_Full\_Refit & 0.9828 & 0.298022 & 0.298022 & 0.7020 & 0.2136 & 0.0793 \\
+Historical\_Stacking\_Full\_Checkpoint & 0.9828 & 0.298674 & 0.298674 & 0.7013 & 0.2101 & 0.0792 \\
+Historical\_Stacking\_BCCC\_IsotonicCal & 0.9828 & 0.302631 & 0.302631 & 0.6974 & 0.2359 & 0.1272 \\
+\bottomrule
+\end{tabular}}
+\end{table}

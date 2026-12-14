@@ -1,0 +1,7 @@
+Experiment,Metric,Author_Self_Reported,Independent_Evaluator_Observed,Abs_Diff
+3Class_BCCC_Stacking_Hydrated,Accuracy,0.944205,,
+3Class_BCCC_Stacking_Hydrated,Macro_F1,0.877477,,
+Frozen_M3_Stacking_tau0.80,BCCC_Test_F1,0.904724,,
+Frozen_M3_Stacking_tau0.80,CICIDS17_Fri_Test_F1,0.999245,,
+40Feat_BCCC_to_CICIDS17_Full,ROC_AUC,0.298674,,
+G5_JitterAug_SEC15_Gauss005,HF1_3SeedMean,0.945103,,

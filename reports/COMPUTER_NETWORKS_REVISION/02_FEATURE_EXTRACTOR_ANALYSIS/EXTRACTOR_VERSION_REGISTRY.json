@@ -1,0 +1,27 @@
+{
+  "NTLFlowLyzer": {
+    "repo_url": "https://github.com/ahlashkari/NTLFlowLyzer",
+    "local_commit": "d99cd5377faaed53b39450ce262652902501188d",
+    "runtime": "Python 3.11.9 (dpkt, multipledispatch, scipy, numpy)",
+    "protocol_filter_source": "NTLFlowLyzer/network_flow_capturer.py:188-198 (TCP only; non-TCP skipped)",
+    "header_convention_source": "NTLFlowLyzer/network_flow_capturer.py:217 (TCP header = len(ip.data) - len(tcp_layer.data))",
+    "std_formula_source": "NTLFlowLyzer/features/utils.py (statistics.pstdev: population 1/N)",
+    "timeouts_source": "NTLFlowLyzer/config.json (max_flow_duration=3600s, activity_timeout=300s)",
+    "single_packet_retention": "Retained via finished_flows + ongoing_flows",
+    "dataset_role": "Used for BCCC-cPacket-Cloud-DDoS-2024"
+  },
+  "CICFlowMeter_4_0": {
+    "repo_url": "https://github.com/ahlashkari/CICFlowMeter",
+    "local_commit": "98a5ebad0df579cc8b43eedd3421b3ae87699901",
+    "runtime": "OpenJDK 1.8.0_202 + jnetpcap-1.4.r1425 + Npcap",
+    "protocol_filter_source": "src/main/java/cic/cs/unb/ca/jnetpcap/PacketReader.java:128-149 (TCP=6 + UDP=17)",
+    "header_convention_source": "PacketReader.java:142,147 (tcp.getHeaderLength() / 8B UDP)",
+    "first_packet_bug_source": "BasicFlow.java:129,142,156 (firstPacket payload added twice to flowLengthStats)",
+    "duplicate_fin_check_source": "FlowGenerator.java:135,166 (bwdFIN + bwdFIN == 2 instead of fwd+bwd FIN)",
+    "single_packet_drop_source": "FlowGenerator.java:94 (if flow.packetCount() <= 1 skipped on timeout)",
+    "std_formula_source": "Apache Commons Math3 SummaryStatistics (sample 1/(n-1))",
+    "timeouts_source": "Cmd/FlowGenerator (flowTimeout=120s, activityTimeout=5s)",
+    "dataset_role": "Used for CICIDS2017, CIC-DDoS2019, and CSE-CIC-IDS2018 (V3 CSV variants)"
+  },
+  "bccc_raw_pcap_disclosure": "Raw BCCC-cPacket-Cloud-DDoS-2024 PCAPs are not held locally; same-PCAP dual extraction is performed on authentic UNB CIC-DDoS2019 PCAP slices plus controlled synthetic fixtures."
+}

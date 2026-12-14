@@ -1,0 +1,5 @@
+Scope,Executor,Status,Evidence_Summary
+Level_A_Hydrated_Checkpoints,Authors_Clean_Local,Completed_Bitwise_Exact,3-class stacking 94.4205% & M3 frozen hash verified
+Level_B_Refit_Discrepancy_Audit,Authors_Clean_Local,Completed_Bounded_Approximate,Refit M3 agrees closely on aggregate HF1; XGB OpenMP/thread nondeterminism documented
+Level_C_Blind_External_PCAP,Authors_Clean_Local,Completed_Locally,Full CIC-DDoS2019 + blind CSE-CIC-IDS2018 + dual-extractor PCAP run
+External_Third_Party_Human_Eval,External_Researcher,PENDING,Independent evaluator outside authoring group has not yet executed the suite

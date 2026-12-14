@@ -1,0 +1,23 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Benchmark collections, flow-extractor provenance, valid sample counts, and pre-freeze exposure status across all evaluated campaigns.}
+\label{tab:datasets}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.1cm} >{\raggedright\arraybackslash}p{2.0cm} r r r >{\raggedright\arraybackslash}p{3.5cm} @{}}
+\toprule
+Collection / Scope & Extractor & Valid Flows & Benign & Attack & Role \& Pre-Freeze Status \\
+\midrule
+BCCC-cPacket-Cloud-DDoS-2024~\cite{shafi2024} & NTLFlowLyzer & 700,774 & 413,199 & 287,575$^{\dagger}$ & Primary 3-class (228,469 Attack + 59,106 Suspicious) \& M3 train/test \\
+CICIDS2017 Complete (8 CSVs)~\cite{sharafaldin2018} & CICFlowMeter & 2,830,743 & 2,273,097 & 557,646 & Full 40-feat zero-shot evaluation target (14 labels) \\
+CICIDS2017 Friday DDoS & CICFlowMeter & 225,745 & 97,718 & 128,027 & Represented M3 binary source/test (1 attack host pair) \\
+CIC-DDoS2019 (2-File Subset)~\cite{sharafaldin2019} & CICFlowMeter & 916,859 & 8,802 & 908,057 & Previously inspected external development baseline \\
+CIC-DDoS2019 (Expanded Remaining) & CICFlowMeter & 69,510,778 & 105,026 & 69,405,752 & Newly evaluated Day 03-11 (new) + Day 01-12 files \\
+CIC-DDoS2019 (Pooled Both Days) & CICFlowMeter & 70,427,637 & 113,828 & 70,313,809 & Combined 18-file evaluation (all available captures) \\
+CSE-CIC-IDS2018 (3 DoS/DDoS Days) & CICFlowMeter & 3,145,724 & 1,803,682 & 1,342,042 & Unexamined pre-frozen blind DoS/DDoS benchmark \\
+CSE-CIC-IDS2018 (Day 14-02 Control) & CICFlowMeter & 1,048,575 & 667,626 & 380,949 & Separate BruteForce non-DoS negative control \\
+\bottomrule
+\multicolumn{6}{@{}p{0.96\textwidth}@{}}{$^{\dagger}$Merged binary Attack+Suspicious on BCCC; exact 3-class splits are $490,541$ train / $105,116$ val / $105,117$ test. Repeated literal header lines dropped cleanly.}
+\end{tabular}}
+\end{table}

@@ -1,0 +1,79 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage[margin=0.72in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\title{Supplementary Material: Beyond Random Splits --- Cross-Dataset Generalisation, Flow-Extractor Dependence and Robustness in Machine Learning-Based DDoS Detection}
+\author{Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., and Vaani V.\\Department of Computer Science and Engineering, National Institute of Technology Puducherry, India}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Supplementary Note S1: 28-Feature H2 Schema \& Semantic Equivalence Tiers}
+All $28$ H2 features constructed across \texttt{NTLFlowLyzer} (\texttt{d99cd53}) and \texttt{CICFlowMeter-4.0} (\texttt{98a5eba}) are documented below alongside their deterministic structural equivalence classification.
+
+\begin{longtable}{@{} l p{3.5cm} p{3.5cm} l @{}}
+\toprule
+H2 Feature & BCCC Source & CICFlowMeter Source & Equivalence Tier \\
+\midrule
+\endhead
+\texttt{duration\_sec} & duration & Flow Duration / 1e6 & Tier\_2\_Timeout\_Sensitive \\
+\texttt{tot\_packets} & fwd\_packets\_count + bwd\_packets\_count (clip >=1) & Total Fwd + Bwd Packets (clip >=1) & Tier\_2\_Timeout\_Sensitive \\
+\texttt{fwd\_packets} & fwd\_packets\_count & Total Fwd Packets & Tier\_2\_Direction\_Role\_Sensitive \\
+\texttt{bwd\_packets} & bwd\_packets\_count & Total Backward Packets & Tier\_2\_Direction\_Role\_Sensitive \\
+\texttt{tot\_bytes} & fwd\_total\_payload\_bytes + bwd\_total\_payload\_bytes & Total Length of Fwd + Bwd Packets & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_bytes} & fwd\_total\_payload\_bytes & Total Length of Fwd Packets & Tier\_2\_Direction\_Role\_Sensitive \\
+\texttt{bwd\_bytes} & bwd\_total\_payload\_bytes & Total Length of Bwd Packets & Tier\_2\_Direction\_Role\_Sensitive \\
+\texttt{packets\_per\_sec} & log1p(clip(tot\_p / clip(dur, 1e-4), 0, 1e7)) & same on converted CIC & Tier\_2\_ZeroDur\_Clock\_Sensitive \\
+\texttt{bytes\_per\_sec} & log1p(clip(tot\_b / clip(dur, 1e-4), 0, 1e9)) & same & Tier\_2\_ZeroDur\_Clock\_Sensitive \\
+\texttt{fwd\_packets\_per\_sec} & log1p(clip(fwd\_p / clip(dur, 1e-4), 0, 1e7)) & same & Tier\_2\_ZeroDur\_Clock\_Sensitive \\
+\texttt{bwd\_packets\_per\_sec} & log1p(clip(bwd\_p / clip(dur, 1e-4), 0, 1e7)) & same & Tier\_2\_ZeroDur\_Clock\_Sensitive \\
+\texttt{fwd\_bwd\_packet\_ratio} & log1p(clip((fwd\_p+1)/(bwd\_p+1), 0, 1e4)) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_bwd\_byte\_ratio} & log1p(clip((fwd\_b+1)/(bwd\_b+1), 0, 1e6)) & same & Tier\_1\_High\_Compatibility \\
+\texttt{avg\_packet\_size} & clip(tot\_b / tot\_p, 0, 65535) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_avg\_packet\_size} & clip(fwd\_b / clip(fwd\_p, 1), 0, 65535) & same & Tier\_1\_High\_Compatibility \\
+\texttt{bwd\_avg\_packet\_size} & clip(bwd\_b / clip(bwd\_p, 1), 0, 65535) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_packet\_share} & clip(fwd\_p / tot\_p, 0, 1) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_byte\_share} & clip(fwd\_b / (tot\_b + 1e-6), 0, 1) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_hdr\_per\_pkt} & clip(fwd\_h / clip(fwd\_p, 1), 0, 1000) & same (after clip lower=0) & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\texttt{bwd\_hdr\_per\_pkt} & clip(bwd\_h / clip(bwd\_p, 1), 0, 1000) & same (after clip lower=0) & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\texttt{packet\_length\_max} & payload\_bytes\_max & Max Packet Length & Tier\_1\_High\_Compatibility \\
+\texttt{packet\_length\_min} & payload\_bytes\_min & Min Packet Length & Tier\_1\_High\_Compatibility \\
+\texttt{packet\_length\_mean} & payload\_bytes\_mean & Packet Length Mean & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\texttt{packet\_length\_std} & payload\_bytes\_std (pstdev 1/N) & Packet Length Std (sample 1/(n-1)) & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\texttt{abs\_payload\_asym} & abs(bwd\_avg-fwd\_avg)/(bwd\_avg+fwd\_avg+1e-6) & same & Tier\_1\_High\_Compatibility \\
+\texttt{fwd\_header\_ratio} & fwd\_h / (fwd\_h + fwd\_b + 1e-6) & same & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\texttt{bwd\_packet\_share} & clip(bwd\_p / tot\_p, 0, 1) & same & Tier\_1\_High\_Compatibility \\
+\texttt{packet\_length\_cv} & clip(p\_std / (p\_mean + 1e-6), 0, 100) & same & Tier\_3\_Extractor\_Bug\_Vulnerable \\
+\bottomrule
+\end{longtable}
+
+\section*{Supplementary Note S2: Deterministic Corner-Case PCAP Fixtures}
+Controlled micro-PCAP fixture outputs verifying protocol filtering, Packet \#1 payload double-counting (\texttt{BasicFlow.firstPacket()}), sample vs.\ population standard deviation, and idle-timeout splitting:
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+Fixture ID & CFM Flows & NTL Flows & CFM Mean (B) & NTL Mean (B) & CFM Std (B) & NTL Std (B) \\
+\midrule
+F1\_Uniform\_16B & 1 & 1 & 16.00 & 16.00 & 0.00 & 0.00 \\
+F2\_Hetero\_6pkt & 1 & 1 & 61.43 & 55.00 & 32.88 & 28.14 \\
+F3\_TCP\_plus\_UDP & 2 & 1 & 32.00 & 32.00 & 0.00 & 0.00 \\
+F4\_Timeouts\_Edge & 2 & 3 & 20.00 & 20.00 & 0.00 & 0.00 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section*{Supplementary Note S3: Repository Artifacts \& Independent Reproduction Checkpoints}
+Complete CSV tables, raw confusion matrices, checkpoint SHA-256 digests (\texttt{ENVIRONMENT\_LOCK\_FILE.txt}), and standalone reproduction templates are archived under \texttt{reports/COMPUTER\_NETWORKS\_REVISION/00\_AUDIT/} through \texttt{07\_MASTER\_RESULTS/}.
+
+\end{document}

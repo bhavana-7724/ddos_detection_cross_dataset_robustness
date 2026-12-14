@@ -1,0 +1,9 @@
+Claim_ID,Statement,Evidence_Artifact,Manuscript_Location,Support_Level
+C1,Expanded 18-file DDoS19 + blind IDS2018 zero-shot recall collapses to 0.18% / 10.42%,01_EXTERNAL_VALIDATION/EXPANDED_EXTERNAL_RESULTS.csv,"Sec 10, Table 7",SUPPORTED_EXACT
+C2,NTLFlowLyzer skips non-TCP & CFM double-counts Packet #1 causing 15-36pp drop,02_FEATURE_EXTRACTOR_ANALYSIS/CORNER_CASE_FIXTURE_RESULTS.csv,"Sec 11, Table 8",SUPPORTED_SOURCE_AND_PCAP
+C3,Common-extractor alignment leaves external recall at 0.47% (AUC 0.1753),02_FEATURE_EXTRACTOR_ANALYSIS/COMMON_EXTRACTOR_RESULTS.csv,"Sec 11, Table 8",SUPPORTED_EXACT
+C4,Below-chance 0.2987 AUC stems from XGB inversion (0.2523) + meta-LR,03_BELOW_CHANCE_AUC/INDEPENDENT_AUC_RECALCULATION.csv,"Sec 9, Table 6",SUPPORTED_MACHINE_PRECISION
+C5,22/22 checkpoints hydrated & stacking_model.pkl gives bit-exact 94.4205%,04_CHECKPOINT_REPRODUCIBILITY/ARTIFACTS_14ITEM_AUDIT.csv,"Sec 7, Table 4",SUPPORTED_SHA256_EXACT
+C6,Host-pair & chronological splits collapse Stacking & widen intervals 53.6x,07_MASTER_RESULTS/MASTER_EXPERIMENT_REGISTRY.csv,"Sec 8 & 15, Tables 5 & 12",SUPPORTED_EXACT
+C7,G5 cuts represented corruption drop 69.54% (grouped-OOF unchanged),07_MASTER_RESULTS/G5_GROUPED_OOF_SENSITIVITY.csv,"Sec 14, Table 11",SUPPORTED_MULTI_SEED
+C8,External third-party human reproduction outside authors,05_INDEPENDENT_REPRODUCTION/PC5_INDEPENDENT_REPRODUCTION_CLOSURE.md,Sec 15 & 16,EXPLICITLY_PENDING

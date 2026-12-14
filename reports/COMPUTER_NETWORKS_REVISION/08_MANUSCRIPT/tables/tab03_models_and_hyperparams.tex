@@ -1,0 +1,20 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{4pt}
+\caption{Model architectures, exact verified hyperparameter configurations, and meta-learner weights recovered from codebase and frozen checkpoints.}
+\label{tab:models}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{3.2cm} >{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{5.8cm} >{\raggedright\arraybackslash}p{3.2cm} @{}}
+\toprule
+Model / Stage & Scope & Verified Configuration & Source / Checksum Note \\
+\midrule
+Historical 3-Class RF / XGB / CatBoost & BCCC-2024 (319p, Optuna 3 trials) & RF: $n\_est=84$, depth $=17$, min\_split $=3$, balanced; XGB: $n\_est=98$, depth $=6$, $\eta=0.1522$; CatBoost: iter $=94$, depth $=6$, $\eta=0.0970$ & \texttt{run\_experiment.py}; hydrated \texttt{processed\_\allowbreak data.pkl} \\
+40-Feat Common Stacking & BCCC $\to$ CICIDS2017 (40 raw) & Same base params + default \texttt{StackingClassifier} 5-fold CV; Meta-LR ($C=1.0$, max\_iter $=1000$) & \texttt{common\_\allowbreak stacking.pkl} (\texttt{1ece75fc...}) \\
+Mixed M3 Stacking (RF, XGB, CatBoost $\to$ OOF LR) & H2 28-feat (Frozen M3, G1, G5, S0--S4) & RF: $100$ trees, depth $=15$, min\_split $=10$; XGB: $100$, depth $=6$, $\eta=0.10$, subsamp $=0.8$, col $=0.8$; CatBoost: $100$, depth $=6$, $\eta=0.10$, $\ell_2=5$; 3-fold OOF LR ($C=1.0$, max\_iter $=500$) & Frozen M3 LR coefs $[6.6342, 2.4878, 0.8423]$, intercept $-3.8959$ (\texttt{5f50c177...}) \\
+G5 / G7 Robustness Extensions & H2 28-feat (80k $\times 2$ / blend) & G5: concatenates M3 (80k) with $0.05\,\sigma_{\text{BCCC}}$ Gaussian jitter copy (160k, seed 77); G7: probability average $0.5\,p_{\text{G1}} + 0.5\,p_{\text{G5}}$ & \texttt{run\_timing\_\allowbreak and\_robustness\_\allowbreak suite.py} \\
+Contemporary Baselines & H2 28-feat (M3 80k / 40k / BCCC 80k) & LR (\texttt{StandardScaler}, $C=1.0$); LightGBM ($100$ trees, $31$ leaves, depth $=6$); Isolation Forest ($100$ trees, contam $=0.05$, 40k Benign); CW-XGB (balanced sample weights); Soft Voting (equal mean) & \texttt{BASELINE\_COMPARISON.csv}; clean rerun timings \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

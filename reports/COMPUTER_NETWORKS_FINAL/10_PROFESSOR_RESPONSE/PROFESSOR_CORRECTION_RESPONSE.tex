@@ -1,0 +1,40 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.78in]{geometry}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\begin{document}
+\begin{center}
+{\Large\bfseries Point-by-Point Response to Professor Corrections}\\[0.4em]
+{\large Target Journal: \textit{Computer Networks} (Elsevier)}\\[0.2em]
+{\small Authors: Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., and Vaani V.}
+\end{center}
+
+\section*{Summary}
+All five major professor weaknesses (\textbf{PC1--PC5}) and every internal numerical audit discrepancy identified during post-revision verification have been addressed experimentally, verified against raw saved files, and incorporated into \texttt{Computer\_Networks\_Final\_Manuscript.tex}.
+
+\begin{enumerate}[leftmargin=*,itemsep=6pt]
+    \item \textbf{PC1 --- External dataset subset limited to two files and not a new blind evaluation:}
+    Resolved in Section~10 (Table~7, Figures~4--5) and \texttt{01\_EXTERNAL\_VALIDATION/}. Models, $28$-feature H2 aliases, and validation-calibrated thresholds were SHA-256 frozen inside \texttt{FROZEN\_MODEL\_MANIFEST.json} prior to accessing expanded Day 03-11 and Day 01-12 CIC-DDoS2019 ($18$ captures, $N=70{,}427{,}637$ flows) and genuinely unexamined CSE-CIC-IDS2018 captures ($N=3{,}145{,}724$ DoS/DDoS + $1{,}048{,}575$ BruteForce control). Full-population exact ROC-AUC/AP was recomputed across $100\%$ of flows for \texttt{Prev\_2File} ($0.700111$), \texttt{Blind\_IDS2018} ($0.559548$), and \texttt{BruteForce} ($0.693132$), correcting prior $<120\text{k}$ strided estimates ($0.7126$, $0.5623$). Excel's $1{,}048{,}576$-line AWS CSV release limit and omission of \texttt{Thuesday-20-02-2018} are explicitly documented, while the earlier two-file subset remains flagged as development-exposed rather than blind.
+
+    \item \textbf{PC2 --- Feature-extractor differences need deeper treatment:}
+    Resolved in Section~11 (Table~8, Figures~6--7) and \texttt{02\_FEATURE\_EXTRACTOR\_ANALYSIS/}. Official \texttt{NTLFlowLyzer} (\texttt{d99cd53}) and \texttt{CICFlowMeter-4.0} (\texttt{98a5eba}) were compiled from source and evaluated across four synthetic corner-case fixtures and five identical real UNB CIC-DDoS2019 PCAPs ($5{,}713$ matched TCP pairs), alongside a capture-disjoint $2\times 2$ cross-extractor matrix ($B\to A$ drops $36.04$\,pp from $94.92\%$ to $58.88\%$ $F_1$), common-extractor probe ($0.47\%$ external TCP recall under \texttt{NTLFlowLyzer} itself), full $28\times 18$ semantic equivalence documentation, and explicit resolution of \texttt{BasicFlow.java} (\texttt{long}) vs.\ $8{,}779{,}248$ historical UNB negative header counts (verified identical under clipping vs.\ $21.5$\,B/pkt median imputation).
+
+    \item \textbf{PC3 --- Below-chance ROC-AUC results need a clear explanation:}
+    Resolved in Section~9 (Table~6, Figure~3) and \texttt{03\_BELOW\_CHANCE\_AUC/}. Exact non-parametric Mann--Whitney rank-sum calculation reproduces \texttt{sklearn} to machine precision ($\max|\Delta|=1.11\times 10^{-16}$, $\text{AUC}=0.298674$ across $2{,}830{,}743$ CICIDS2017 flows), complement symmetry holds identically ($\text{AUC}(1-s)=0.701326$), and base-learner ablations isolate embedded XGBoost OOD rank inversion ($0.252331$ AUC, Benign median $0.3804 >$ Attack $0.0946$) compounded by unregularised multinomial meta-LR weighting ($0.4762$ even without XGBoost vs.\ $0.5173$ Soft Voting).
+
+    \item \textbf{PC4 --- Historical model checkpoints not fully available:}
+    Resolved in Section~7 (Table~4) and \texttt{04\_CHECKPOINT\_REPRODUCIBILITY/}. All $22$ legacy and frozen artifacts are verified locally hydrated via SHA-256; direct evaluation of hydrated \texttt{checkpoints/stacking\_model.pkl} (\texttt{b78ab432...}) reproduces historical $94.4205\%$ accuracy ($\text{Macro-}F_1=87.7477\%$) bit-for-bit; and M3 refit differences are reconciled between per-stratum \texttt{RandomState(42)} ($68/87$ flips) and sequential RNG ($590/516$ and $628/522$ flips).
+
+    \item \textbf{PC5 --- Independent reproduction not yet completed:}
+    Resolved in Section~15 and \texttt{05\_INDEPENDENT\_\allowbreak REPRODUCTION/}. Level A/B/C execution protocols, pinned environment lockfiles, and blank evaluator report templates are distributed in full, while \textbf{independent third-party human reproduction outside the authoring team is explicitly disclosed as PENDING} across manuscript, abstract, cover letter, and checklists.
+\end{enumerate}
+
+\end{document}

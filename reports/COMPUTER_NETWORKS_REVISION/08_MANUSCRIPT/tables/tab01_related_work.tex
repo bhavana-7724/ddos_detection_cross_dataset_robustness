@@ -1,0 +1,27 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3pt}
+\caption{Comparison with peer-reviewed cloud and cross-dataset DDoS detection studies. Metrics from within-collection studies reflect different splits, label formulations, and feature sets and are not directly commensurable with cross-dataset evaluation.}
+\label{tab:related_work}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} >{\raggedright\arraybackslash}p{2.35cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{2.85cm} >{\raggedright\arraybackslash}p{2.05cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{1.05cm} >{\raggedright\arraybackslash}p{3.0cm} @{}}
+\toprule
+Study & Dataset(s) & Method & Split Protocol & Ext.\ Val. & Robust. & Reported Result \& Limitation \\
+\midrule
+Shafi et al.\ (2024a,b)~\cite{shafi2024,shafi2024ntlflowlyzer} & BCCC-2024 & NTLFlowLyzer + RF + ANOVA/IG/ET (316 feats) & Within-dataset split & No & No & RF benchmark $\approx 94\%$ acc.; cross-extractor shift untested \\
+Le et al.\ (2025)~\cite{le2025} & BCCC-2024 & DDoSBERT + Mutual Info & Within-dataset random split & No & No & $98.98\%$ acc.\ (cited in~\cite{tawalbeh2026}); leakage/shift untested \\
+Tawalbeh et al.\ (2026)~\cite{tawalbeh2026} & BCCC-2024 & 7 ML + 1D-CNN ($273 \to 50$ / $77$ feats) & Within-dataset holdout & No & No & RF $95\%$ acc., $94\%$ prec.; boosting $\approx 93\%$; unseen traffic deferred \\
+Abiramasundari \& Ramaswamy (2025)~\cite{abiramasundari2025} & CICIDS2017 / 2018 / 2019 & Supervised ML + PCA/FS ($79 \to 61$ feats) & Within-dataset holdout & No & No & $98.6\%$--$99\%$ in-domain acc.; no cross-extractor alignment \\
+Bocu \& Iavich (2024)~\cite{bocu2024lowrate} & Low-rate DDoS benchmarks & ML ensemble detectors & Within-benchmark & No & Partial & Strong low-rate in-domain F1; cross-tool transfer untested \\
+Sarhan et al.\ (2022)~\cite{sarhan2022standard} & 4 NetFlow IDS collections & Standardised NetFlow schema & Cross-dataset transfer & Yes & No & Schema alignment alone leaves large cross-domain drops \\
+D'hooge et al.\ (2020)~\cite{dhooge2020inter} & CICIDS2017 / CSE-CIC-2018 & Supervised ML classifiers & Inter-dataset transfer & Yes & No & Quantifies severe generalisation drop between collections \\
+Elangovan et al.\ (2026)~\cite{elangovan2026} & Multiple IDS benchmarks & Cross-dataset semantic \& temporal eval. & Temporal \& cross-dataset & Yes & Partial & Documents temporal/semantic drops; lacks BCCC-2024 audit \\
+Engelen et al.\ (2021)~\cite{engelen2021} & CICIDS2017 & CICFlowMeter reconstruction audit & Artifact diagnosis & N/A & N/A & Exposes extractor bugs, duplicates, and labelling errors \\
+Arp et al.\ (2022)~\cite{arp2022dos} & Security ML benchmarks & Leakage \& base-rate pitfall taxonomy & Methodological audit & Across domains & N/A & Formalises spurious correlations and sampling dependence \\
+\midrule
+Present Study (2026) & BCCC-2024, CICIDS2017 (2.83M), CIC-DDoS2019 (Full 2-Day), Blind IDS2018 & RF, XGB, CatBoost, LightGBM, LR, iForest, Soft Voting, OOF Stacking (28 H2) & S0--S4, Mixed M3, Zero-Shot & Yes (Multi-campaign) & Yes (4 corrupts) & 3-class $94.42\%$; M3 $H_{F_1}=94.96\%$; Chrono $63.57\%$; G5 $90.00\%$ corrupt; ext.\ recall $1.685\%$ \\
+\bottomrule
+\end{tabular}}
+
+\end{table}
