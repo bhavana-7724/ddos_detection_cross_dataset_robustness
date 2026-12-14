@@ -1,0 +1,29 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Quantitative domain-shift metrics across feature extractors and post-hoc validation-fitted probability calibration results.} 
+\label{tab:shift_calibration}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l r r r r r r @{}}
+\toprule
+\multicolumn{7}{l}{\textit{Panel A: Post-Hoc Calibration (Fitted Strictly on BCCC\_Val + CICIDS\_Fri\_Val, Evaluated Held-Out at $\tau=0.50$ / $\tau^*=0.80$)}} \\
+Domain \& Calibrator & ROC-AUC & Brier & Log-Loss & 15-Bin ECE & $F_1$ @ 0.50 (\%) & $F_1$ @ 0.80 (\%) \\
+\midrule
+BCCC\_2024\_Test (Uncalibrated\_M3) & 0.9624 & 0.0616 & 0.2121 & 0.0200 & 90.27 & 90.47 \\
+BCCC\_2024\_Test (Sigmoid) & 0.9624 & 0.0611 & 0.2100 & 0.0248 & 90.39 & 90.47 \\
+BCCC\_2024\_Test (Isotonic) & 0.9624 & 0.0583 & 0.1968 & 0.0025 & 90.30 & 89.74 \\
+CICIDS2017\_Friday\_Test (Uncalibrated\_M3) & 0.9999 & 0.0009 & 0.0131 & 0.0105 & 99.92 & 99.92 \\
+CICIDS2017\_Friday\_Test (Sigmoid) & 0.9999 & 0.0008 & 0.0119 & 0.0091 & 99.92 & 99.92 \\
+CICIDS2017\_Friday\_Test (Isotonic) & 0.9999 & 0.0008 & 0.0042 & 0.0012 & 99.90 & 99.87 \\
+CIC-DDoS2019\_External\_2File (Uncalibrated\_M3) & 0.7001 & 0.9079 & 3.4395 & 0.9396 & 3.35 & 3.31 \\
+CIC-DDoS2019\_External\_2File (Sigmoid) & 0.7001 & 0.9230 & 3.7001 & 0.9479 & 3.35 & 3.31 \\
+CIC-DDoS2019\_External\_2File (Isotonic) & 0.6344 & 0.9334 & 13.7105 & 0.9541 & 3.31 & 1.86 \\
+\midrule
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{\textit{Panel B: Cross-Domain Benign Classifier Separability \& Feature Dependency Shift Summary}} \\
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{Benign-Domain Logistic AUC: BCCC vs.\ CICIDS2017 $= 0.9901$; BCCC vs.\ CIC-DDoS2019 $= 0.9854$. TreeSHAP Spearman $\rho$: Within-BCCC $= 0.8522$, Within-CICIDS $= 0.7969$, Cross-Domain $= -0.2961$.} \\
+\multicolumn{7}{@{}p{0.96\textwidth}@{}}{Spearman Corr.\ Frobenius Shift: vs.\ CIC Fri $= 16.79$; vs.\ CIC All $= 12.58$; vs.\ CIC-DDoS2019 $= 19.12$ (top KS: \texttt{packet\_length\_min} $=0.9963$, \texttt{bytes\_per\_sec} $=0.9066$).} \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

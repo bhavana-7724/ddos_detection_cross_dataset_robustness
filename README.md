@@ -1,7 +1,7 @@
-# Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection
+# Beyond Random Splitting: An Empirical Analysis on Robustness and Cross-Dataset Generalisation for Machine Learning-Based DDoS Detection
 
-**Target Journal:** *Journal of Network and Computer Applications* (Elsevier) — *Prepared for submission (not yet submitted, accepted, or published).*  
-**Release:** `v2.0.0-jnca`  
+**Target Journal:** *Computer Networks* (Elsevier) — targeted revision of the 20-page manuscript (*prepared for submission; not yet submitted, accepted, or published*).  
+**Branch:** `release/computer-networks-revision` (`v3.0.0-comnet`, preserving historical `v2.0.0-jnca` and `main`)  
 **Authors:** Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., Vaani V.  
 **Affiliation:** Department of Computer Science and Engineering, National Institute of Technology Puducherry, Karaikal, India.
 
@@ -9,26 +9,25 @@
 
 ## 1. Overview
 
-Machine learning Distributed Denial of Service (DDoS) detectors routinely report exceeding 94%–99% within-collection accuracy on public flow datasets. However, random stratified splits hide exact feature-vector recurrence, host-pair overlap, temporal confinement, and extractor-specific idiosyncrasies that prevent reliable deployment in unseen network environments.
+Machine learning Distributed Denial of Service (DDoS) detectors routinely report exceeding 94%–99% within-collection accuracy on public flow datasets. However, random stratified splits hide exact feature-vector recurrence, host-pair overlap, temporal confinement, and flow-extractor idiosyncrasies that prevent reliable deployment in unseen network environments.
 
 Rather than claiming a newly invented detector, this repository provides a strictly protocol-separated empirical audit of:
-1. **Reproducibility forensics** across legacy 3-class checkpoints and mixed-domain ensembles.
-2. **Data dependence & strict-split sensitivity** comparing random, feature-disjoint, host-pair-disjoint, chronological, and capture-day holdouts.
-3. **Cross-dataset failure diagnosis** across unharmonised 40-feature transfer (`0.2987` ROC-AUC ablation) and 28-feature harmonised (`H2`) transfer.
-4. **Represented-domain corruption robustness** via source-side Gaussian jitter augmentation (`G5`), multi-seed physical/statistical stresses, and calibration analysis.
-5. **Statistical reliability** using `1,000`-replicate cluster and temporal-block resampling sensitivity intervals.
+1. **Reproducibility forensics** across all 22 locally hydrated legacy 3-class checkpoints (`stacking_model.pkl`: `94.4205%` bit-exact) and mixed-domain M3 refits.
+2. **Data dependence & strict-split sensitivity** comparing random, feature-disjoint, host-pair-disjoint, chronological, and capture-day holdouts (`S0`–`S4`).
+3. **Expanded cross-dataset generalisation & below-chance ROC-AUC** across 40-feature transfer (`0.2987` Mann–Whitney-verified ROC-AUC), 28-feature `H2` transfer, expanded 18-file `CIC-DDoS2019` (`70.43M` flows), and pre-frozen `CSE-CIC-IDS2018` (`3.15M` DoS/DDoS + `1.05M` BruteForce control).
+4. **Controlled flow-extractor dependence** comparing source-compiled `NTLFlowLyzer` (`d99cd53`) and `CICFlowMeter-4.0` (`98a5eba`) on identical PCAPs, common-extractor probes, and 22-file negative `Fwd Header Length` counts.
+5. **Represented-domain corruption robustness** via source-side Gaussian jitter augmentation (`G5`) across `18` verified stress conditions and `1,000`-replicate cluster sensitivity intervals.
 
 ---
 
-## 2. Research Contributions
+## 2. Research Contributions & Professor-Correction Coverage
 
-- **Protocol-Separated Three-Dataset Audit:** Strictly separates historical 3-class BCCC classification (`319` processed features), 40-feature zero-shot transfer to complete CICIDS2017 (`2.83M`), `S0`–`S4` strict splits, `M0`–`M4` represented-domain training, and external `CIC-DDoS2019` evaluation.
-- **Bit-Exact Historical Recovery & Refit Forensics:** Recovers historical 3-class Stacking (`94.42%` accuracy, `87.75%` Macro-F1) bit-for-bit on the hydrated `float64` matrix (`processed_data.pkl`) and isolates refit probability drift (`max |dp| = 0.1907`) solely to `XGBoost` OpenMP boundary summation sensitivity.
-- **Below-Chance ROC-AUC Ablation (`0.2987`):** Rules out class-label inversion on complete CICIDS2017 and isolates how linear meta-learning degrades ranking (`0.4762` without XGBoost vs. `0.5173` soft voting) before embedded XGBoost (`0.2523`) deepens rank reversal.
-- **Disentangling Five Dependence Mechanisms:** Evaluates **both** CatBoost and leakage-free out-of-fold Stacking across `S0`–`S4`, explaining the `S1` duplicate-cluster cliff and `S3` chronological meta-intercept collapse (`100%` FPR at threshold `0.50`).
-- **Contemporary Baselines & Imbalance Analysis:** Uninterrupted 8-core CPU timing and performance comparison across nine model configurations (`LR`, `RF`, `XGBoost`, `CatBoost`, `LightGBM`, benign-only `IsolationForest`, `CW-XGBoost`, `SoftVoting`, `Stacking`) and six resampling/balancing strategies (`IMB_01`–`IMB_06`).
-- **Controlled Corruption Robustness (`G5`):** Improves held-out multi-seed (`{42, 123, 2026}`) mean corrupted harmonic F1 across 17 stresses from `79.09%` (`G1`) to **`90.00%`** (`+10.91` pp) and Gaussian noise robustness (`sigma = 0.05`) from `40.19%` to **`94.51%`** without falsely claiming external domain generalisation.
-- **Cluster-Aware Statistical Sensitivity:** Demonstrates `53.6x` widening of 95% bounds under `13,430` host-pair clusters (`23.64` pp width, `1/HHI = 21.62`) relative to i.i.d. flow resampling (`0.44` pp).
+- **Expanded Four-Dataset External Evaluation (`PC1`):** Retains the development-exposed 2-file `CIC-DDoS2019` subset (`916,859` flows) separately and scales zero-shot evaluation under a SHA-256 pre-frozen manifest (`FROZEN_MODEL_MANIFEST.json`) to all 18 `CIC-DDoS2019` captures (`70,427,637` flows) and pre-frozen `CSE-CIC-IDS2018` (`3,145,724` DoS/DDoS + `1,048,575` BruteForce negative control).
+- **Controlled Flow-Extractor & Same-PCAP Analysis (`PC2`):** Compiles `NTLFlowLyzer` (`d99cd53`) and `CICFlowMeter-4.0` (`98a5eba`) from source, exposing UDP omission (`3,036` vs. `190,975` flows on `SliceA_0311_Portmap`), `BasicFlow.firstPacket()` payload double-counting, `15.32–36.04 pp` cross-extractor $F_1$ drops, `0.47%` external recall (`0.1753` ROC-AUC) even under common `NTLFlowLyzer` extraction, and `8,779,248` negative `Fwd Header Length` rows across `CIC-DDoS2019` (`0` in examined `CSE-CIC-IDS2018`).
+- **Mathematical Below-Chance ROC-AUC Verification (`PC3`):** Exact Mann–Whitney rank-sum calculation reproduces `scikit-learn` (`0.298674` vs. `0.298674`; $\mathrm{AUC}(1-s)=0.701326$) on all `2,830,743` `CICIDS2017` flows, isolating embedded `XGBoost` rank inversion (`0.2523`) compounded by linear meta-learning (`0.4762` without XGBoost vs. `0.5173` soft voting).
+- **Bit-Exact Historical Checkpoint Recovery (`PC4`):** All `22` legacy and frozen artifacts are locally hydrated and SHA-256 verified; direct evaluation of `checkpoints/stacking_model.pkl` recovers `94.4205%` accuracy (`87.7477%` Macro-$F_1$) bit-for-bit on hydrated `float64` `processed_data.pkl`, while M3 refit differences are reconciled across per-stratum `RandomState(42)` (`68/87` flips) vs. sequential RNG (`590/516` and `628/522` flips).
+- **Independent Reproduction Package (`PC5`):** Provides Level A/B/C reproduction protocols ([`docs/INDEPENDENT_REPRODUCTION.md`](docs/INDEPENDENT_REPRODUCTION.md)), `150`-row master registry, `48/48` passing automated tests, and `18/18` manuscript numerical checks, while honestly marking third-party human reproduction **PENDING**.
+- **Controlled Corruption Robustness (`G5`) & Cluster Uncertainty:** `G5` jitter augmentation lifts mean corrupted harmonic $F_1$ across `18` stress conditions from `79.09%` (`G1`) to **`90.00%`** (`+10.91` pp; grouped-OOF verified) and Gaussian noise ($\sigma=0.05$) from `40.19%` to **`94.51%`**, while `13,430` host-pair clusters span `23.64` pp (`53.6x` wider than i.i.d. `0.44` pp).
 
 ---
 
@@ -42,108 +41,72 @@ Rather than claiming a newly invented detector, this repository provides a stric
 
 ## 4. Datasets
 
-Raw datasets are not distributed in this repository. Official UNB CIC download links, staging layouts, environment variables (`configs/datasets/datasets.yaml`), and all 11 verified SHA-256 checksums are documented in [`data/README.md`](data/README.md) and [`data/dataset_manifest.json`](data/dataset_manifest.json).
+Raw datasets are not distributed in this repository. Official UNB CIC download links, staging layouts, environment variables (`configs/datasets/datasets.yaml`), and SHA-256 checksums are documented in [`data/README.md`](data/README.md) and [`data/dataset_manifest.json`](data/dataset_manifest.json).
 
 | Collection | Extractor | Records (`N`) | Role in Study | Official Source |
 |---|---|---:|---|---|
 | **BCCC-cPacket-Cloud-DDoS-2024** | NTLFlowLyzer | 700,774 | 3-class source (`Benign/Attack/Suspicious`) & binary `M3`/`S0–S4` | [UNB CIC](https://www.unb.ca/cic/datasets/) |
 | **CICIDS2017 (Complete, 8 CSVs)** | CICFlowMeter | 2,830,743 | Historical 40-feat zero-shot target & 14-family audit | [UNB CICIDS2017](https://www.unb.ca/cic/datasets/ids-2017.html) |
 | **CICIDS2017 (Friday DDoS)** | CICFlowMeter | 225,745 | Represented binary LOIC DDoS domain (`M3`/`S0`/`S3`) | Same as above |
-| **CIC-DDoS2019 (2-File Subset)** | CICFlowMeter | 916,859 | External testing-day files (`Portmap.csv`, `UDPLag.csv`; `99.04%` positive) | [UNB CIC-DDoS2019](https://www.unb.ca/cic/datasets/ddos-2019.html) |
+| **CIC-DDoS2019 (2-File Subset)** | CICFlowMeter | 916,859 | Development-exposed external target (`Portmap.csv`, `UDPLag.csv`; `99.04%` positive) | [UNB CIC-DDoS2019](https://www.unb.ca/cic/datasets/ddos-2019.html) |
+| **CIC-DDoS2019 (Expanded, 18 CSVs)** | CICFlowMeter | 70,427,637 | Expanded Day 03-11 + Day 01-12 external evaluation (`99.79%` positive) | Same as above |
+| **CSE-CIC-IDS2018 (3 DoS/DDoS CSVs)** | CICFlowMeter | 3,145,724 | Pre-frozen external confirmation (AWS Excel `1,048,576`-line cap; `42.63%` positive) | [UNB CSE-CIC-IDS2018](https://www.unb.ca/cic/datasets/ids-2018.html) |
+| **CSE-CIC-IDS2018 (BruteForce)** | CICFlowMeter | 1,048,575 | Non-DDoS negative-control evaluation (`Wednesday-14-02-2018`; `36.33%` positive) | Same as above |
 
 ---
 
-## 5. Models & Methodology
+## 5. Main Results Summary
 
-- **Base Ensembles & Stacking:** Random Forest (`100` trees, `depth=15`), XGBoost (`100`, `depth=6`, `lr=0.10`), CatBoost (`100`, `depth=6`, `l2=5`), equal Soft Voting, and 3-fold OOF `LogisticRegression` Stacking (`configs/models/ensembles.yaml`).
-- **`H2` Harmonisation (`28` features):** Removes 10 identifier/metadata columns, converts CIC microseconds to seconds, floors zero-duration denominators at `1e-4 s`, applies `log1p` rate compression, clips negative headers at `0.0`, and computes `4` derived behavioural features ([`docs/FEATURE_HARMONISATION.md`](docs/FEATURE_HARMONISATION.md)).
-- **Domain Compositions (`M0`–`M4`):** Contrast single-source (`M0`, `M1`), uniform random (`M2`), strictly balanced `20k x 4` cell (`M3`), and inverse-weighted (`M4`) training; validation locks `tau* = 0.80` prior to test exposure.
-- **Robustness Variants (`G1`, `G5`, `G7`):** `G1` is clean `M3` Stacking (`80k`); `G5` concatenates clean `M3` with one Gaussian-jittered copy (`160k`, scale `0.05 * sigma_BCCC`, seed `77`, non-negative clipped); `G7` forms equal blend `0.5 * p_G1 + 0.5 * p_G5`.
-
----
-
-## 6. Main Results Summary
-
-### Historical 3-Class (`319` Features) & Strict-Split `H2` (`BCCC-2024`, `tau = 0.50`)
+### Historical 3-Class (`319` Features) & Strict-Split `H2` (`BCCC-2024`, $\tau = 0.50$)
 | Protocol | Model | Score | Key Qualification |
 |---|---|---:|---|
-| 3-Class Random (`70/15/15`) | Stacking / RF / XGB / CAT | **94.42%** Acc (`87.75%` Macro-F1) | Recovered bit-exact on hydrated `float64` `processed_data.pkl` |
-| `S0` Random (`H2`) | CatBoost / Stacking | `90.54%` / `90.95%` Attack F1 | Masked by `74.10%` test vector & `97.97%` host-pair overlap |
-| `S2` Host-Pair Disjoint (`H2`) | CatBoost / Stacking | `81.48%` / `66.08%` Attack F1 | Disjoint endpoint splits reveal sharp drop |
-| `S3` Chronological (`H2`) | CatBoost / Stacking | `67.63%` / `63.57%` Attack F1 | Stacking predicts 100% positive (`100%` FPR) at `0.50` via OOF skew |
-| `S4` Day-4 Holdout (`H2`) | CatBoost / Stacking | `69.84%` / `69.99%` Attack F1 | Holds out `5` unseen Day-4 attack activities |
+| 3-Class Random (`70/15/15`) | Stacking / RF / XGB / CAT | **94.4205%** Acc (`87.7477%` Macro-F1) | Bit-exact on hydrated `stacking_model.pkl` & `float64` `processed_data.pkl` |
+| `S0` Random (`H2`) | CatBoost / Stacking | `90.54%` / `90.95%` Attack $F_1$ | Masked by `74.10%` test vector & `97.97%` host-pair overlap |
+| `S2` Host-Pair Disjoint (`H2`) | CatBoost / Stacking | `81.48%` / `66.08%` Attack $F_1$ | Disjoint endpoint splits reveal sharp drop |
+| `S3` Chronological (`H2`) | CatBoost / Stacking | `67.63%` / `63.57%` Attack $F_1$ | Stacking predicts 100% positive (`100%` FPR) at `0.50` via OOF skew |
+| `S4` Day-4 Holdout (`H2`) | CatBoost / Stacking | `69.84%` / `69.99%` Attack $F_1$ | Holds out `5` unseen Day-4 attack activities |
 
-<p align="center">
-  <img src="figures/generalisation/fig04_strict_splits_catboost_vs_stacking.png" alt="Strict Splits Comparison" width="90%"/>
-</p>
+### Expanded External, Pre-Frozen Confirmation & Common-Extractor Results
+| Model | Dataset / Protocol | Recall (%) | ROC-AUC | Qualification |
+|---|---|---:|---:|---|
+| `Frozen_M3_Stacking` ($\tau^*=0.80$) | `CIC-DDoS2019` (2-File, `916,859`) | `1.685` | `0.7001` | Exact 100%-pop AUC (`0.700111`); dev-exposed |
+| `Frozen_M3_Stacking` ($\tau^*=0.80$) | `CIC-DDoS2019` (18-File, `70.43M`) | `0.18` | `0.7552` | Strided AUC (`0.755249`); zero-shot collapse |
+| `Frozen_M3_Stacking` ($\tau^*=0.80$) | `CSE-CIC-IDS2018` (DoS/DDoS, `3.15M`) | `10.42` | `0.5595` | Exact 100%-pop AUC (`0.559548`; `0.5623` strided) |
+| `M3_IsolationForest_Raw` ($\tau=0.55$) | `CIC-DDoS2019` (18-File, `70.43M`) | `78.16` | `0.8868` | `2.96%` FPR; drops to `0.13%` (`0.2030` AUC) on IDS2018 |
+| `M3_IsolationForest_Quantile` ($\tau=0.75$) | `CIC-DDoS2019` (18-File, `70.43M`) | `90.07` | `0.8877` | Uses frozen source-only M3 `[p1, p99]` quantiles; `5.91%` FPR |
+| `BCCC_Only_NTL` (Common Extractor) | `CIC-DDoS2019` TCP (`19,325` flows) | `0.47` | `0.1753` | Eliminating extractor shift does not restore transfer |
 
-### Cross-Dataset Transfer Failure & Represented vs. External Evaluation
-| Evaluation Population | Protocol | Attack Recall (%) | Attack F1 (%) | ROC-AUC |
-|---|---|---:|---:|---:|
-| BCCC -> Complete CICIDS2017 (`2.83M`) | Historical 40-feat (Argmax) | `0.2719` | `0.4275` | `0.2987` |
-| `BCCC -> CICIDS Fri` / `CICIDS Fri -> BCCC` | Bidirectional H2 zero-shot | `0.00` / `0.00` | `0.00` / `0.00` | `0.2040` / `0.2449` |
-| **Frozen `M3` Represented (`tau* = 0.80`)** | BCCC (`90.47%`) / CICIDS Fri (`99.92%`) | `84.58` / `99.85` | **`94.96`** (`H_F1`) | `0.9624` / `0.9999` |
-| **Frozen `M3` External `CIC-DDoS2019` (`tau* = 0.80`)** | 2-File subset (`N=916,859`) | **`1.685`** (`15,301/908,057`) | **`3.31`** | **`0.7001`** |
-
-Per-family breakdown at `0.80` vs. `8,802` Benign: `Portmap` `1/186,960` (`0.0005%`, AUC `0.7228`), `Syn` `15,300/606,749` (`2.522%`, AUC `0.6574`), `UDP` `0/112,475` (`0.00%`, AUC `0.8903`), `UDPLag` `0/1,873` (`0.00%`, AUC `0.8460`). Full baseline tables and Isolation Forest protocol reconciliation (`1.96%` quantile-scaled vs. `23.38%` uncalibrated shift) appear in [`docs/RESULTS.md`](docs/RESULTS.md).
-
-<p align="center">
-  <img src="figures/generalisation/fig05_40feat_ablation_roc_pr.png" alt="40-Feat ROC-AUC Ablation" width="48%"/>
-  <img src="figures/generalisation/fig06_cicddos2019_family_roc_pr.png" alt="CIC-DDoS2019 Family Evaluation" width="48%"/>
-</p>
+### Below-Chance ROC-AUC (`CICIDS2017`, `2,830,743` flows) & `G5` Robustness (`18` Stresses)
+- **ROC-AUC Verification (`common_stacking.pkl`):** `scikit-learn` (`0.298674`) = Mann–Whitney rank-sum (`0.298674`); complemented $\mathrm{AUC}(1-s) = 0.701326$ (diagnostic only). Embedded `XGBoost` scores `0.2523`, while `RF+CatBoost` Stacking without `XGBoost` still scores `0.4762` (vs. `0.5173` soft voting).
+- **`G5` Source Jitter (`{42, 123, 2026}`):** Mean corrupted $H_{F_1}$ across `18` verified stress conditions rises from `79.09%` (`G1`) to **`90.00%`** (`+10.91` pp; `-69.54%` drop reduction), and Gaussian noise ($\sigma=0.05$) rises from `40.19%` to **`94.51%`** (confirmed under grouped-OOF twin check), while external recall remains unchanged (`0.18%`–`1.685%`).
 
 ---
 
-## 7. Main Improvement: Source Jitter Augmentation (`G5`)
-
-Across all 17 held-out stress conditions (`Gaussian`, `Type-Aware Physical`, `Independent/Group Missingness`, `Outliers`) over seeds `{42, 123, 2026}` at validation-selected thresholds, **`G5` improves mean corrupted harmonic F1 from `79.09%` (`G1`) to `90.00%` (`+10.91` pp)** and lifts Gaussian noise (`sigma = 0.05`) from `40.19%` to **`94.51%`** (`+54.32` pp), cutting mean degradation by **`69.54%` (`69.55%` unrounded)** at just `-0.14` pp clean cost. Yet `G5` external `CIC-DDoS2019` recall remains `1.685%` (`TP=15,299`, `MAD=0.0112` vs. Frozen `M3`), proving telemetry noise robustness does not cure cross-dataset shift.
-
-| Model (Val `tau*`) | Clean $H_{F_1}$ (%) | Gaussian `sigma=0.05` (%) | Mean Corrupted $H_{F_1}$ (%) | Mean Drop (pp) | Ext. Recall (%) |
-|---|---:|---:|---:|---:|---:|
-| `Frozen_M3_Stacking` (`0.80`) | `94.96` | `38.21` | `78.82` | `16.14` | `1.685` |
-| `G1_MixedM3_Stacking` (`0.80`) | `94.98` | `40.19` | `79.09` | `15.89` | `1.685` |
-| **`G5_JitterAug_Stacking` (`0.80`)** | `94.84` | **`94.51`** | **`90.00`** | **`4.84`** | `1.685` |
-| `G7_RobustnessBlend` (`0.80`) | `94.94` | `60.16` | `82.42` | `12.52` | `1.685` |
-| `M3_RF` (`0.50`) | `95.00` | `41.79` | `79.86` | `15.15` | `1.692` |
-
-<p align="center">
-  <img src="figures/robustness/fig12_sec15_robustness_comparison.png" alt="Held-Out Multi-Seed Robustness" width="48%"/>
-  <img src="figures/statistics/fig13_statistical_uncertainty_intervals.png" alt="Statistical Uncertainty Intervals" width="48%"/>
-</p>
-
----
-
-## 8. Reproducibility & Verification
+## 6. Reproducibility & Automated Verification
 
 ```bash
 git clone https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness.git
 cd ddos_detection_cross_dataset_robustness
 pip install -r requirements.txt
 
-# Level 1: Lightweight public CI & integrity checks (zero raw datasets required)
+# Level A: Lightweight public CI & integrity checks (zero raw datasets required)
 python scripts/prepare_datasets.py --print-config
-python -m pytest -v tests/test_release_reproducibility.py tests/test_jnca_revision.py -k "not frozen_artifacts_integrity"
+python -m pytest -v tests/test_release_reproducibility.py tests/test_jnca_revision.py tests/test_comnet_revision.py -k "not frozen_artifacts_integrity and not hydrated_historical_stacking_checkpoint_present and not pre_blind_manifest_and_protocol_hashes and not comnet_deliverables_when_generated"
 ```
 
-For Level 2 (stored-prediction & SHA-256 verification) and Level 3 (full dataset pipeline reproduction), see [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md) and [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md).
+For full Level A/B/C reproduction commands and the independent evaluator report template, see [`docs/INDEPENDENT_REPRODUCTION.md`](docs/INDEPENDENT_REPRODUCTION.md) and [`REPRODUCIBILITY.md`](REPRODUCIBILITY.md).
 
 ---
 
-## 9. Repository Structure
+## 7. Repository Structure
 
 ```text
 ddos_detection_cross_dataset_robustness/
 ├── README.md, REPRODUCIBILITY.md, CITATION.cff, CHANGELOG.md, CONTRIBUTING.md, pyproject.toml
 ├── requirements.txt, requirements-dev.txt, .env.example, .gitignore
 ├── .github/workflows/tests.yml
-├── configs/
-│   ├── jnca_validation_config.json
-│   ├── datasets/datasets.yaml
-│   ├── models/ensembles.yaml
-│   ├── experiments/protocols.yaml
-│   └── robustness/corruption_grid.yaml
-├── data/
-│   ├── README.md, dataset_manifest.json, .env.example
+├── configs/                        # Dataset, model, protocol & corruption YAML/JSON configs
+├── data/                           # README.md & dataset_manifest.json (raw CSVs excluded)
 ├── src/
 │   ├── {data_preprocessing,models,ensemble,robustness}.py
 │   ├── cross_dataset/              # Historical 40-feature common pipeline
@@ -152,69 +115,37 @@ ddos_detection_cross_dataset_robustness/
 │   ├── jnca_validation/            # H2 extractor, Experiments 0-7, verifier
 │   ├── jnca_revision/              # Phases 0-16 comprehensive revision suite
 │   ├── jnca_closure/               # Forensic diagnostics & clean timing/Sec 15 suite
-│   └── jnca_submission_final/      # Frozen-threshold & group-stacking audits
-├── scripts/
-│   ├── prepare_datasets.py
-│   └── reproduce_jnca_results.py
-├── results/                        # 53 curated machine-readable CSV/JSON tables + RESULT_INDEX.csv
-├── figures/                        # 13 publication figures (PNG + PDF) + README gallery
-├── docs/                           # 8 detailed technical & traceability manuals
-├── paper/README.md                 # Manuscript preparation & release statement
-└── tests/                          # Automated unit, release, revision, & closure suites
+│   ├── comnet_revision/            # PC1-PC5 verification (18-file DDoS19, IDS2018, PCAPs, AUC)
+│   └── comnet_final/               # Final forensic checks, artifact builder & targeted revision
+├── scripts/                        # prepare_datasets.py & reproduction entry points
+├── results/                        # Curated machine-readable CSV/JSON tables
+├── figures/                        # Publication figures (PNG + PDF) + gallery
+├── docs/                           # Technical manuals, PAPER_ARTIFACT_MAPPING.md & INDEPENDENT_REPRODUCTION.md
+└── tests/                          # Automated test suites (48/48 passing locally)
 ```
 
 ---
 
-## 10. Results, Figures & Technical Manuals
+## 8. Limitations & Honest Qualifications
 
-- [`results/RESULT_INDEX.csv`](results/RESULT_INDEX.csv) — Index of all verified CSV/JSON tables across all 9 empirical categories.
-- [`figures/README.md`](figures/README.md) — Gallery linking all 13 main figures (`fig01`–`fig13`).
-- [`docs/PAPER_ARTIFACT_MAPPING.md`](docs/PAPER_ARTIFACT_MAPPING.md) — Exact traceability between manuscript Sections 3–13, figures, tables, scripts, and configs.
-- [`docs/RESULTS.md`](docs/RESULTS.md) | [`docs/EXPERIMENTAL_PROTOCOLS.md`](docs/EXPERIMENTAL_PROTOCOLS.md) | [`docs/MODEL_CONFIGURATIONS.md`](docs/MODEL_CONFIGURATIONS.md) | [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md)
-
----
-
-## 11. Limitations & Honest Qualifications
-
-1. **Unseen-Domain Failure:** Cross-dataset attack recall remains `1.685%` on `CIC-DDoS2019` across nine baselines and calibration; supervised zero-shot deployment is unsafe without target adaptation.
-2. **Subset Scope & Prior Inspection:** External evaluation covers `Portmap.csv` and `UDPLag.csv` (`99.04%` positive), with summary metrics previously inspected during research development.
-3. **Resampling Qualification:** `13,430`-pair (`23.64` pp) and `390`-window (`14.05` pp) bootstrap bounds are descriptive sensitivity intervals rather than formal i.i.d. confidence intervals.
-4. **Historical Checkpoints & Checksums:** Earliest 3-class pickles remain unhydrated stubs; large checkpoints (`*.pkl`) and raw data are excluded from GitHub (`.gitignore`).
-5. **Independent Reproduction (`E10`):** Local clean checks pass; independent third-party reproduction from the public repository remains **pending** external verification.
-
-See [`docs/LIMITATIONS.md`](docs/LIMITATIONS.md) for the complete enumeration.
+1. **Unseen-Domain Failure:** Zero-shot supervised recall collapses on `CIC-DDoS2019` (`1.685%` 2-file; `0.18%` 18-file) and `CSE-CIC-IDS2018` (`10.42%`); deployment without target adaptation is unsafe.
+2. **Pre-Frozen Confirmation vs. Independent Blind Test:** The 2-file `CIC-DDoS2019` subset was development-exposed; expanded 18-file `CIC-DDoS2019` and `CSE-CIC-IDS2018` were evaluated under a SHA-256 pre-frozen manifest (`FROZEN_MODEL_MANIFEST.json`) rather than an externally audited blind evaluation.
+3. **Extractor-Version Scope:** Findings apply specifically to tested `NTLFlowLyzer` (`d99cd53`) and `CICFlowMeter-4.0` (`98a5eba`) commits/configurations.
+4. **Large Artifacts Excluded:** Raw datasets, PCAPs, and large checkpoints (`*.pkl`, `*.joblib`) are excluded from GitHub via `.gitignore`; SHA-256 checksums and reconstruction commands are provided.
+5. **Independent Third-Party Reproduction (`PC5`):** Local automated tests (`48/48`) and numerical checks (`18/18`) pass, while **independent third-party human reproduction remains PENDING**.
 
 ---
 
-## 12. Manuscript & Supplementary Material
+## 9. Citation, Authors & License
 
-Details of manuscript preparation, verified highlights, and the boundary between public code/artifacts and private pre-submission review files are summarised in [`paper/README.md`](paper/README.md).
-
----
-
-## 13. Citation
-
-Please cite the software repository (`CITATION.cff`):
 ```bibtex
-@software{vadeo2026ddos_robustness,
+@software{vadeo2026ddos_comnet,
   author       = {Vadeo, Muyo T. and Bhavana, Amuluru and Umanjali, Bolla and Karthik, N. and Vaani, V.},
-  title        = {Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection},
+  title        = {Beyond Random Splitting: An Empirical Analysis on Robustness and Cross-Dataset Generalisation for Machine Learning-Based DDoS Detection},
   year         = {2026},
-  version      = {2.0.0-jnca},
+  version      = {3.0.0-comnet},
   url          = {https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness}
 }
 ```
-Base reference paper: L. Tawalbeh, R. Almomani, and A. Daraghmeh, *"Enhanced Detection of Distributed Denial of Service Attacks in Cloud Platforms Using Machine Learning,"* Cluster Computing, vol. 29, article 200, 2026. DOI: [`10.1007/s10586-025-05897-7`](https://doi.org/10.1007/s10586-025-05897-7).
-
----
-
-## 14. Authors & Acknowledgements
-
-Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., and Vaani V. — Department of Computer Science and Engineering, National Institute of Technology Puducherry, Karaikal, India.
-
----
-
-## 15. License
-
-- **Source Code & Documentation:** License selection is **pending repository owner approval** (`No OSI LICENSE file currently committed`; contact repository maintainers before commercial or redistribution use).
-- **Datasets:** Governed strictly by their original third-party UNB CIC dataset licenses (`BCCC-cPacket-Cloud-DDoS-2024`, `CICIDS2017`, `CIC-DDoS2019`).
+- **Base reference paper:** L. Tawalbeh, R. Almomani, and A. Daraghmeh, *"Enhanced Detection of Distributed Denial of Service Attacks in Cloud Platforms Using Machine Learning,"* Cluster Computing, vol. 29, article 200, 2026. DOI: [`10.1007/s10586-025-05897-7`](https://doi.org/10.1007/s10586-025-05897-7).
+- **License:** Source code license selection is **pending repository owner approval** (`No OSI LICENSE file currently committed`). Datasets are governed by their original UNB CIC licenses.

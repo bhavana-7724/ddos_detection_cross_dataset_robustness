@@ -1,0 +1,35 @@
+Overleaf Standalone Extraction & Compilation Test
+Timestamp UTC: 2026-12-13T16:29:50.462649+00:00
+ZIP: Computer_Networks_Final_Overleaf.zip (325,578 bytes)
+Compiled PDF Pages: 37
+Undefined/Rerun Warning Lines: 7
+
+--- Compiler Output Tail ---
+al_Manuscript.tex:224: Underfull \hbox (badness 2050) in paragraph at lines 223--224
+warning: Computer_Networks_Final_Manuscript.tex:224: Underfull \hbox (badness 2460) in paragraph at lines 223--224
+warning: Computer_Networks_Final_Manuscript.tex:224: Underfull \hbox (badness 3417) in paragraph at lines 223--224
+warning: Computer_Networks_Final_Manuscript.tex:226: Underfull \hbox (badness 10000) in paragraph at lines 225--226
+warning: Computer_Networks_Final_Manuscript.tex:226: Overfull \hbox (36.52783pt too wide) in paragraph at lines 225--226
+warning: Computer_Networks_Final_Manuscript.tex:226: Underfull \hbox (badness 1337) in paragraph at lines 225--226
+warning: Computer_Networks_Final_Manuscript.tex:233: Underfull \hbox (badness 10000) in paragraph at lines 233--233
+warning: Computer_Networks_Final_Manuscript.tex:233: Underfull \hbox (badness 2245) in paragraph at lines 233--233
+warning: Computer_Networks_Final_Manuscript.tex:318: Underfull \hbox (badness 2790) in paragraph at lines 317--318
+warning: Computer_Networks_Final_Manuscript.tex:318: Underfull \hbox (badness 1515) in paragraph at lines 317--318
+warning: Computer_Networks_Final_Manuscript.tex:321: Underfull \hbox (badness 2635) in paragraph at lines 320--321
+warning: Computer_Networks_Final_Manuscript.tex:321: Underfull \hbox (badness 3635) in paragraph at lines 320--321
+warning: Computer_Networks_Final_Manuscript.tex:362: Underfull \hbox (badness 1242) in paragraph at lines 361--362
+warning: Computer_Networks_Final_Manuscript.tex:369: Overfull \hbox (43.48251pt too wide) in paragraph at lines 368--369
+warning: Computer_Networks_Final_Manuscript.tex:448: Underfull \hbox (badness 1087) in paragraph at lines 447--448
+warning: Computer_Networks_Final_Manuscript.tex:453: Overfull \hbox (72.43057pt too wide) in paragraph at lines 452--453
+warning: Computer_Networks_Final_Manuscript.tex:455: Underfull \hbox (badness 3058) in paragraph at lines 454--455
+warning: Computer_Networks_Final_Manuscript.tex:511: Underfull \hbox (badness 5203) in paragraph at lines 510--511
+warning: Computer_Networks_Final_Manuscript.tex:511: Underfull \hbox (badness 1152) in paragraph at lines 510--511
+warning: Computer_Networks_Final_Manuscript.tex:513: Underfull \hbox (badness 2903) in paragraph at lines 512--513
+warning: Computer_Networks_Final_Manuscript.tex:608: Underfull \hbox (badness 1648) in paragraph at lines 607--608
+warning: Computer_Networks_Final_Manuscript.tex:608: Underfull \hbox (badness 1097) in paragraph at lines 607--608
+warning: Computer_Networks_Final_Manuscript.tex:694: Underfull \hbox (badness 2173) in paragraph at lines 693--694
+warning: Computer_Networks_Final_Manuscript.bbl:28: Underfull \hbox (badness 2285) in paragraph at lines 23--28
+warning: internal consistency problem when checking if Computer_Networks_Final_Manuscript.bbl changed
+warning: TeX rerun seems needed, but stopping at 6 passes
+warning: warnings were issued by the TeX engine; use --print and/or --keep-logs for details.
+

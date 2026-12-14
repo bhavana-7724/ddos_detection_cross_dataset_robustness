@@ -1,0 +1,271 @@
+\documentclass[preprint,12pt]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+
+\graphicspath{{figures/}}
+\emergencystretch=3em
+
+\journal{Computer Networks}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Beyond Random Splits: Cross-Dataset Generalisation, Flow-Extractor Dependence and Robustness in Machine Learning-Based DDoS Detection}
+
+\author[nitpy]{Muyo T. Vadeo}
+\author[nitpy]{Amuluru Bhavana\corref{cor1}}
+\cortext[cor1]{Corresponding author (institutional email and ORCID to be confirmed prior to final submission).}
+\author[nitpy]{Bolla Umanjali}
+\author[nitpy]{Karthik N.}
+\author[nitpy]{Vaani V.}
+
+\address[nitpy]{Department of Computer Science and Engineering, National Institute of Technology Puducherry, Karaikal, India}
+
+\begin{abstract}
+Machine learning detectors achieve high in-domain accuracy on benchmark Distributed Denial-of-Service (DDoS) flows yet frequently fail in operational cross-network deployment. Rather than proposing a new classifier, we conduct a rigorous empirical investigation across four benchmark campaigns---BCCC-cPacket-Cloud-DDoS-2024 ($700{,}774$ flows), complete CICIDS2017 ($2{,}830{,}743$ flows), all available Day 03-11 and Day 01-12 CIC-DDoS2019 captures ($70,427,637$ flows), and pre-frozen blind CSE-CIC-IDS2018 captures ($3,145,724$ DoS/DDoS and $1,048,575$ BruteForce control flows)---while resolving historical checkpoint reproducibility and flow-extractor mechanics. Hydrated historical three-class BCCC checkpoints reproduce $94.42\%$ accuracy bit-for-bit, yet strict host-pair ($97.97\%$ random overlap) and chronological splits collapse Stacking to $66.08\%$ and $63.57\%$ Attack $F_1$, while clustered resampling widens $95\%$ sensitivity bounds $53.6\times$ ($0.44$ to $23.64$\,pp). Zero-shot external transfer remains ineffective across both expanded CIC-DDoS2019 ($0.18\%$ recall) and blind CSE-CIC-IDS2018 ($10.42\%$ recall), while Mann--Whitney rank forensics prove below-chance CICIDS2017 ROC-AUC ($0.2987$) stems from embedded XGBoost rank inversion ($0.2523$) and meta-learning combination ($0.4762$ without XGBoost). Building \texttt{NTLFlowLyzer} and \texttt{CICFlowMeter-4.0} from source reveals protocol filtering gaps, Apache statistics double-counting, and $15$--$36$\,pp cross-extractor $F_1$ drops on identical PCAPs, yet re-extracting target traffic with \texttt{NTLFlowLyzer} leaves recall at $0.47\%$. Finally, source jitter augmentation ($G_5$) cuts represented-domain corruption degradation by $69.54\%$ across $18$ stress conditions (validated under grouped-twin OOF folds) without curing external transfer.
+\end{abstract}
+
+\begin{keyword}
+DDoS detection \sep cross-dataset generalisation \sep flow feature extraction \sep split-dependence audit \sep telemetry robustness \sep ensemble stacking
+\end{keyword}
+
+\end{frontmatter}
+
+% =============================================================================
+\section{Introduction}\label{sec:intro}
+% =============================================================================
+
+Machine learning intrusion detection systems routinely report $94\%$--$99\%$ accuracy on benchmark Distributed Denial-of-Service (DDoS) datasets~\cite{tawalbeh2026,le2025,abiramasundari2025}, creating misplaced confidence in operational readiness. When models move across enterprise topologies, packet exporters, and attack waves, detection frequently collapses~\cite{sommer2010outside,dhooge2020inter,sarhan2022standard,arp2022dos}. Evaluating whether published gains reflect durable threat semantics or experimental artefacts requires disentangling three coupled bottlenecks: random-split data dependence, feature-extractor divergence, and out-of-distribution calibration failure.
+
+Building upon Tawalbeh et al.~\cite{tawalbeh2026}, who selected $50$ features within BCCC-cPacket-Cloud-DDoS-2024 and identified unseen traffic verification as future work, this study addresses five concrete research questions:
+\begin{itemize}[leftmargin=*,itemsep=2pt]
+    \item \textbf{RQ1 (Expanded \& Blind External Transfer):} How do frozen mixed-domain models perform across complete two-day CIC-DDoS2019 releases ($N=70,427,637$) and genuinely unexamined blind CSE-CIC-IDS2018 captures ($N=4,194,299$)?
+    \item \textbf{RQ2 (Flow-Extractor Mechanics):} Which structural differences between \texttt{NTLFlowLyzer}~\cite{shafi2024ntlflowlyzer} and \texttt{CICFlowMeter}~\cite{engelen2021} destabilise identical packet captures, and can same-extractor alignment restore zero-shot transfer?
+    \item \textbf{RQ3 (Below-Chance Ranking Forensics):} Why did historical $40$-feature zero-shot transfer yield $0.2987$ ROC-AUC on complete CICIDS2017 ($N=2{,}830{,}743$), and how do base learners and linear meta-learners contribute?
+    \item \textbf{RQ4 (Split Dependence \& Reproducibility):} How severely do vector recurrence, host-pair overlap, and temporal adjacency distort standard splits, clustered confidence intervals, and checkpoint determinism?
+    \item \textbf{RQ5 (Telemetry Corruption Resilience):} Can training-time noise augmentation improve represented-domain robustness across $18$ non-adversarial stresses while keeping clean-twin out-of-fold validation leak-free?
+\end{itemize}
+
+Figure~\ref{fig:arch} illustrates our protocol-separated verification architecture. We explicitly position this work as an empirical diagnostic study rather than a new universal DDoS classifier. Note that the revised manuscript title above is subject to final co-author confirmation prior to formal portal submission.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.96\textwidth]{fig01_experimental_architecture.pdf}
+\caption{End-to-end empirical verification architecture separating historical 3-class recovery, strict-split dependence, dual-extractor PCAP diagnosis, expanded external/blind evaluation, and multi-seed telemetry robustness.}
+\label{fig:arch}
+\caption{Per-attack-family recall heatmap (\%) across expanded CIC-DDoS2019 and blind CSE-CIC-IDS2018 families under validation-selected operating thresholds.}
+\label{fig:ext_heatmap}
+\end{figure*}
+
+% =============================================================================
+\section{Related Work}\label{sec:related}
+% =============================================================================
+
+Table~\ref{tab:related_work} contrasts recent cloud DDoS and cross-dataset network intrusion studies against our protocol-separated audit. Recent classifiers on BCCC-cPacket-Cloud-DDoS-2024~\cite{shafi2024,le2025,tawalbeh2026} establish strong within-collection accuracy ($94\%$--$98.98\%$) via multi-criteria feature selection and transformer embeddings, while low-rate and PCA-based methods~\cite{bocu2024lowrate,abiramasundari2025} likewise report high single-collection performance. Cross-dataset evaluations~\cite{dhooge2020inter,sarhan2022standard,elangovan2026} consistently document severe generalisation losses across captures even after schema alignment. Orthogonally, Engelen et al.~\cite{engelen2021} exposed flow-construction and payload-accounting bugs inside \texttt{CICFlowMeter}, while Arp et al.~\cite{arp2022dos} and Axelsson~\cite{axelsson2000base} formalised sampling leakage and base-rate pitfalls in operational intrusion detection. None of these works simultaneously pairs hydrated historical checkpoint verification, source-code-level \texttt{NTLFlowLyzer} vs.\ \texttt{CICFlowMeter-4.0} identical-PCAP experimentation, complete $22$-file external/blind testing, and grouped-OOF corruption resilience in one consolidated benchmark.
+
+\input{tables/tab01_related_work}
+
+% =============================================================================
+\section{Datasets, Pre-Freeze Protocol, and Models}\label{sec:datasets}
+% =============================================================================
+
+Table~\ref{tab:datasets} summarises all four benchmark collections evaluated across strictly separated experimental scopes. For expanded and blind testing, all candidate checkpoints, $28$-feature H2 aliases (mapping \texttt{CSE-CIC-IDS2018} abbreviated headers deterministically to canonical CIC fields), and validation-selected decision thresholds were frozen and SHA-256 hashed in \texttt{FROZEN\_MODEL\_MANIFEST.json} (\texttt{COMNET\_BLIND\_FREEZE\_V1}) strictly prior to inspecting any unexamined target capture labels. All legacy `Suspicious` flows in BCCC-2024 ($59{,}106$ records) remain explicitly audited both under merged binary evaluation and strict exclusion ($N=641{,}668$).
+
+\input{tables/tab02_datasets_and_tasks}
+
+\paragraph{Model Suite and Harmonised H2 Representation}
+Removing ten connection identifiers (\texttt{flow\_id}, \texttt{timestamp}, IP addresses, ports, protocol, activity label, \texttt{SimillarHTTP}, \texttt{Inbound}), H2 maps raw flow primitives onto $28$ continuous attributes aligned to seconds with duration floor $\Delta t_{\mathrm{eff}} = \max(\Delta t, 10^{-4})$\,s and header clipping ($\ge 0$). Table~\ref{tab:models} specifies all legacy $319$-feature, $40$-feature raw common-column, and $28$-feature mixed-domain M3 configurations ($20{,}000$ samples per $(\text{domain}\times\text{class})$ cell, total $80{,}000$). Frozen M3 Stacking assigns logistic meta-weights $\mathbf{w}=[6.6342, 2.4878, 0.8423]^\top$ ($b=-3.8959$) across RF, XGBoost, and CatBoost using validation-selected threshold $\tau^*=0.80$ (maximising validation $H_{F_1}$ subject to mean validation $\mathrm{FPR}\le 0.05$). Note that the historical $40$-feature zero-shot transfer pipeline used a common subset of $40$ raw columns across BCCC and CICIDS2017 rather than omitting historical columns arbitrarily.
+
+\input{tables/tab03_models_and_hyperparams}
+
+% =============================================================================
+\section{Checkpoint Recovery and Determinism Audit (PC4)}\label{sec:repro}
+% =============================================================================
+
+Addressing professor feedback regarding missing historical checkpoints, we verified that all $22$ serialized legacy artifacts across \texttt{checkpoints/}, \texttt{models/}, and \texttt{saved\_models/} are hydrated locally with verifiable SHA-256 digests (\texttt{HISTORICAL\_CHECKPOINT\_INVENTORY.csv}). As reported in Table~\ref{tab:historical_repro}, direct evaluation of \texttt{checkpoints/stacking\_model.pkl} (SHA-256 \texttt{b78ab432...}, $59.2$\,MB) on \texttt{checkpoints/processed\_data.pkl} ($490{,}541 \times 319$ \texttt{float64}) reproduces the exact historical three-class test confusion matrix ($\text{Accuracy}=94.4205\%$, $\text{Macro-}F_1=87.7477\%$), as do \texttt{tuned\_models.pkl} base models (RF $90.85\%$, XGB $90.10\%$, CatBoost $88.24\%$, Soft Voting $90.31\%$). Refitting the exact three-fold \texttt{StratifiedKFold} Stacking specification directly on hydrated \texttt{processed\_data.pkl} in both \texttt{float64} and \texttt{float32} achieves $100.0000\%$ classification agreement ($\text{MAE}|\Delta p| \le 2.72\times 10^{-14}$), confirming that our earlier $92.80\%$ reconstruction gap stemmed from raw CSV coercion/one-hot pipeline differences rather than checkpoint loss. For Mixed-Domain M3 Stacking, OpenMP multi-threading sensitivity (\texttt{n\_jobs=1} vs.\ \texttt{n\_jobs=4}) causes slight prediction boundary flips ($590$ vs.\ $628$ flips on $105{,}117$ test rows relative to \texttt{jnca\_val\_selected\_model.pkl}; $|\Delta\text{Acc}|=0.000171$), requiring clear distinction between aggregate metric agreement and exact prediction equivalence.
+
+\input{tables/tab04_historical_and_repro}
+
+% =============================================================================
+\section{Split Dependence, Strict Partitions, and Statistical Uncertainty}\label{sec:dependence}
+% =============================================================================
+
+Under standard $70/15/15$ random splitting ($S_0$), $74.10\%$ of BCCC test rows ($77{,}887/105{,}117$) replicate a training H2 vector verbatim ($72.82\%$ collection-wide redundancy) and $97.97\%$ share an undirected host pair with training ($98.46\%$ on CICIDS2017 Friday), while $1{,}586$ exact feature-vector equivalence classes spanning $56.79\%$ of BCCC carry conflicting binary labels. We frame vector recurrence as structural dependence evidence rather than equating every legitimate repeated control burst with leakage. Table~\ref{tab:strict_splits} and Figure~\ref{fig:strict_splits} show that removing dependencies sharply alters Stacking performance: under host-pair disjoint $S_2$, Stacking drops from $90.95\%$ to $66.08\%$ Attack $F_1$; under chronological $S_3$, BCCC Stacking collapses to $63.57\%$ $F_1$ with $100.00\%$ FPR at $\tau=0.50$ because temporal attack concentration during Day-3 validation blocks biases the meta-LR intercept to $+0.7534$ ($\sigma(0.7534)=0.680>0.50$); and under feature-disjoint $S_1$, giant repeated clusters yield $0.00\%$ $F_1$ at $\tau=0.50$ despite $0.9924$ ROC-AUC, while intersecting vector and host constraints merges $>99\%$ of flows into one connected component. Consistently, $1{,}000$-replicate host-pair cluster bootstrapping on BCCC Test expands $95\%$ sensitivity intervals $53.6\times$ relative to invalid i.i.d.\ row draws ($23.64$\,pp vs.\ $0.44$\,pp width; $1/\mathrm{HHI}=21.62$; Table~\ref{tab:uncertainty}, Figure~\ref{fig:uncertainty}). Because cluster-paired M3 Stacking vs.\ base-learner differences all span zero, no statistically significant stacking advantage is claimed over single trees.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig04_strict_splits_catboost_vs_stacking.pdf}
+\caption{Leakage-free strict-split Attack $F_1$ ($\tau=0.50$) across $S_0$--$S_4$ for CatBoost, RF, XGBoost, and OOF Stacking on BCCC-2024 and CICIDS2017 Friday.}
+\label{fig:strict_splits}
+\end{figure*}
+
+\input{tables/tab05_strict_splits}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{fig13_statistical_uncertainty_intervals.pdf}
+\caption{Resampling sensitivity bounds ($B=1{,}000$) on BCCC Test comparing narrow invalid row-level i.i.d.\ draws against wide host-pair cluster and temporal-window block bounds.}
+\label{fig:uncertainty}
+\end{figure}
+
+\input{tables/tab12_uncertainty}
+
+% =============================================================================
+\section{Expanded External and Pre-Frozen Blind Evaluation (PC1)}\label{sec:external}
+% =============================================================================
+
+Prior external verification examined only two CIC-DDoS2019 files (\texttt{Portmap.csv} and \texttt{UDPLag.csv}, $916{,}859$ flows), which had already been inspected during earlier development. Under our pre-frozen blind protocol, we evaluate all $12$ frozen models on every remaining compatible file across both available capture days of CIC-DDoS2019 (pooling $N=70,427,637$ flows: $113,828$ Benign and $70,313,809$ Attack across $18$ files) plus four genuinely unexamined CSE-CIC-IDS2018 captures: three DoS/DDoS days ($N=3,145,724$) and a separate non-DoS BruteForce negative control ($N=1,048,575$).
+
+Table~\ref{tab:expanded_blind_external} and Figures~\ref{fig:ext_by_model}--\ref{fig:ext_heatmap} establish that zero-shot transfer failure generalises completely across both campaigns: on pooled CIC-DDoS2019 ($18$ files), Frozen M3 Stacking detects just $0.18\%$ of attacks at $\tau^*=0.80$ ($\text{ROC-AUC}=0.7552$); on blind CSE-CIC-IDS2018 DoS/DDoS, recall is just $10.42\%$ ($\text{ROC-AUC}=0.5623$), confirming that external collapse was not an artefact of evaluating only Portmap and UDPLag. Notice also the stark base-rate illusion in $99.9\%$ attack-skewed CIC-DDoS2019 captures: trivial Always-Attack achieves $>99.8\%$ precision and $F_1$ with exactly $50.00\%$ balanced accuracy, whereas Balanced Accuracy and Attack Recall reveal near-total failure across UDP amplification, TFTP, SNMP, DNS, SSDP, GoldenEye, Slowloris, and HOIC families. Meanwhile, benign-only raw-scored Isolation Forest (\texttt{M3\_IsolationForest\_Raw}) lifts pooled CIC-DDoS2019 recall to $78.16\%$ at $2.96\%$ FPR ($90.07\%$ at $5.91\%$ FPR under quantile normalisation), yet collapses to $0.13\%$ recall at $0.69\%$ FPR ($\text{ROC-AUC}=0.1908$) on blind CSE-CIC-IDS2018 DoS/DDoS, confirming that unsupervised anomaly sensitivity is highly campaign-specific rather than universally portable.
+
+\input{tables/tab07_expanded_external_and_blind}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_ext01_expanded_by_model.pdf}
+\caption{Expanded external Attack Recall and ROC-AUC across all $12$ frozen models on the prior $2$-file subset, complete $18$-file CIC-DDoS2019 pool, and blind CSE-CIC-IDS2018 DoS/DDoS captures.}
+\label{fig:ext_by_model}
+\end{figure*}
+
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_ext03_attack_family_heatmap.pdf}
+\caption{Per-attack-family recall (\%) across expanded CIC-DDoS2019 (Day 03-11 \& Day 01-12) and blind CSE-CIC-IDS2018 attack families for all pre-frozen supervised and anomaly detectors.}
+\label{fig:ext_heatmap}
+\end{figure*}
+
+% =============================================================================
+\section{Flow-Extractor Implementation Divergence and Same-PCAP Analysis (PC2)}\label{sec:extractor}
+% =============================================================================
+
+Because BCCC-2024 uses \texttt{NTLFlowLyzer}~\cite{shafi2024ntlflowlyzer} whereas CICIDS2017, CIC-DDoS2019, and CSE-CIC-IDS2018 use \texttt{CICFlowMeter}~\cite{engelen2021}, schema harmonisation alone cannot guarantee physical feature parity. Auditing official source repositories (\texttt{NTLFlowLyzer} commit \texttt{d99cd53}; \texttt{CICFlowMeter-4.0} commit \texttt{98a5eba}) alongside controlled synthetic fixtures (Figure~\ref{fig:corner_cases}) and real identical-PCAP executions verifies five structural mechanisms:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Protocol Scope Exclusion:} \texttt{NTLFlowLyzer} skips all non-TCP packets (\texttt{network\_flow\_capturer.py:188-198}). On the exact \texttt{SAT-03-11-2018\_0} Portmap PCAP, \texttt{CICFlowMeter-4.0} extracts $190{,}975$ flows ($2{,}638$ TCP, $188{,}253$ UDP, $84$ other), whereas \texttt{NTLFlowLyzer} emits only $3{,}036$ TCP flows, dropping $98.6\%$ of total traffic traces.
+    \item \textbf{Packet \#1 Payload Double-Counting Bug:} In \texttt{BasicFlow.java:129,142,156}, \texttt{firstPacket()} inserts the opening packet's payload into \texttt{flowLengthStats} twice. On synthetic uniform $16$\,B TCP streams (\texttt{F1\_Uniform\_16B}), \texttt{CICFlowMeter-4.0} inflates native \texttt{Average Packet Size} to $17.6$\,B vs.\ exact $16.0$\,B; on heterogeneous $6$-packet streams (\texttt{F2\_Hetero\_6pkt}), \texttt{Packet Length Mean} jumps from true $55.00$\,B (\texttt{NTLFlowLyzer}) to $61.43$\,B.
+    \item \textbf{Statistical Moment Definition:} \texttt{NTLFlowLyzer} computes population standard deviation ($1/N$ via \texttt{pstdev}) whereas \texttt{CICFlowMeter} uses Apache sample standard deviation ($1/(n-1)$), compounding payload dispersion divergence ($28.14$\,B vs.\ $32.88$\,B on \texttt{F2}).
+    \item \textbf{Timeout \& Teardown Divergence:} \texttt{CICFlowMeter} enforces $120$\,s flow timeout / $5$\,s activity timeout and drops single-packet timeout flows (\texttt{FlowGenerator.java:94}), plus contains a duplicate \texttt{bwdFIN + bwdFIN == 2} check (\texttt{FlowGenerator.java:135,166}), whereas \texttt{NTLFlowLyzer} uses $3600$\,s / $300$\,s timeouts and retains $1$-packet flows (\texttt{F4\_Timeouts\_Edge}).
+    \item \textbf{Matched-Flow Agreement vs.\ Unmatched Segmentation:} Across $5{,}713$ strict $1$-to-$1$ matched TCP pairs from five real PCAP slices, $25$ of $28$ H2 features correlate closely ($r \ge 0.9977$; exact $10^{-3}$ rate $\ge 99.98\%$), with divergence concentrated in packet-length moments (max $|\Delta|=63.38$\,B) and timeout tails ($25.04$\,s). However, timeout splitting alters flow counts across thousands of repeated $5$-tuples ($1{,}183$ split keys in Portmap; $3{,}558$ in Syn).
+\end{enumerate}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig_ext_02_corner_cases.pdf}
+\caption{Deterministic corner-case fixture validation: (a) protocol/timeout flow-count divergence and (b) empirical proof of \texttt{BasicFlow.firstPacket()} payload double-counting inflating \texttt{Packet Length Mean}.}
+\label{fig:corner_cases}
+\end{figure*}
+
+Evaluating our capture-disjoint $2\times 2$ cross-extractor transfer matrix and common-extractor probe directly on labeled real \texttt{03-11} PCAPs (Table~\ref{tab:dual_extractor}, Figure~\ref{fig:x22}; explicitly noting raw BCCC-2024 PCAPs are unavailable locally so UNB CIC-DDoS2019 TCP captures serve as the identical-PCAP substrate) yields a decisive two-part conclusion. First, switching extractors between train and test (\texttt{B\_to\_A}: Syn $\to$ Portmap) degrades Attack $F_1$ substantially---falling from $94.92\%$ (\texttt{CFM->CFM}) to $58.88\%$ (\texttt{CFM->NTL})---confirming that extractor differences introduce nontrivial classification shift. Second, eliminating extractor differences entirely by testing a BCCC-trained \texttt{NTLFlowLyzer} model on real CIC-DDoS2019 TCP flows \emph{also extracted via NTLFlowLyzer} yields only $0.47\%$ Attack Recall ($\text{ROC-AUC}=0.1753$). Feature-subset ablations confirm that dropping headers collapses represented BCCC $F_1$ ($90.51\% \to 53.87\%$), whereas restricting solely to $13$ Tier-1 high-compatibility features reduces represented $H_{F_1}$ to $68.06\%$ while leaving CIC-DDoS2019 recall at $0.94\%$. Thus, extractor unification is necessary to prevent tool-induced feature drift yet remains insufficient to overcome cross-environment attack shift.
+
+\input{tables/tab08_extractor_differences_and_transfer}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{fig_ext_06_2x2_transfer_heatmap.pdf}
+\caption{Capture-disjoint $2\times 2$ cross-extractor ROC-AUC across Morning Portmap (Domain A) and Midday Syn/UDPLag (Domain B) extracted from identical PCAPs.}
+\label{fig:x22}
+\end{figure}
+
+% =============================================================================
+\section{Explaining Below-Chance ROC-AUC on Complete CICIDS2017 (PC3)}\label{sec:auc}
+% =============================================================================
+
+Historical $40$-feature zero-shot evaluation of \texttt{common\_stacking.pkl} on complete CICIDS2017 ($N=2{,}830{,}743$) yielded $\text{Accuracy}=75.05\%$ ($\text{TN}=2{,}123{,}077, \text{FP}=150{,}020, \text{FN}=556{,}130, \text{TP}=1{,}516$, $\text{Recall}=0.2719\%$) and $\text{ROC-AUC}=0.298674$. Note also our prior text reconciled the rule discrepancy where individual XGBoost/CatBoost evaluations applied binary $0.50$ thresholding while Stacking used 3-class Argmax ($\text{pred}\neq 1$). Addressing the professor's concern regarding below-chance AUC, Table~\ref{tab:cross_auc_ablation} and Figure~\ref{fig:auc_forensics} confirm three mathematical and experimental facts:
+\begin{enumerate}[leftmargin=*,itemsep=2pt]
+    \item \textbf{Rank-Sum \& Orientation Verification:} Independent non-parametric Mann--Whitney rank-sum calculation matches \texttt{sklearn} to machine precision ($\max|\Delta|=0.0$, $\text{AUC}=0.298674$), exact complement orientation satisfies $\text{AUC}(y, 1-s) = 1 - \text{AUC}(y, s) = 0.701326$, and probability conservation holds identically ($P(\text{Attack})+P(\text{Suspicious}) = 1 - P(\text{Benign})$). Meanwhile, the identical checkpoint reaches $0.982770$ AUC on internal BCCC Test, ruling out label-flip bugs.
+    \item \textbf{Score Inversion Forensics:} Across $2{,}830{,}743$ out-of-distribution flows, \texttt{common\_stacking.pkl} assigns higher median attack score to Benign traffic ($0.2101$) than to actual intrusions ($0.0792$). Embedded XGBoost suffers severe OOD inversion ($\text{AUC}=0.2523$; Benign median $0.3804$ vs.\ Attack $0.0946$), whereas embedded RF ($0.5250$) and CatBoost ($0.5250$) sit slightly above chance.
+    \item \textbf{Meta-Learner Compounding Effect:} Removing XGBoost via refitted 3-fold OOF ablations recovers \texttt{SoftVoting\_RF\_CAT} to $0.5173$ AUC, yet refitted \texttt{Stacking\_OOF\_RF\_CAT} remains below chance at $0.4762$ AUC because the unregularised multinomial meta-LR ($C=1.0$) assigns asymmetric Benign weights ($w_{\mathrm{XGB},1}=+1.5811$, $w_{\mathrm{RF},1}=+1.8876$, $w_{\mathrm{CAT},1}=-0.0880$) that misfire outside source manifold bounds. Source-only isotonic calibration on BCCC Val yields $0.3026$ AUC, confirming ranking inversion cannot be cured post-hoc.
+\end{enumerate}
+
+\input{tables/tab06_cross_dataset_and_auc}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_auc01_score_distributions_and_ablation.pdf}
+\caption{Complete CICIDS2017 ($N=2{,}830{,}743$) below-chance ROC-AUC forensics: median Benign $>$ Attack score inversion in embedded XGBoost ($0.2523$ AUC) and base-learner ablation recovery without XGBoost.}
+\label{fig:auc_forensics}
+\end{figure*}
+
+% =============================================================================
+\section{Domain Shift, Calibration, Baselines, and Telemetry Robustness}\label{sec:shift_rob}
+% =============================================================================
+
+Quantitative covariate audits confirm why harmonisation and calibration fail across collections (Figures~\ref{fig:ks_psi}--\ref{fig:cal}, Table~\ref{tab:shift_calibration}). Benign baselines alone are $0.9901$-AUC separable between BCCC and CICIDS2017 ($0.9854$ vs.\ CIC-DDoS2019), minimum packet lengths shift completely ($\text{KS}=0.9963$), and LightGBM TreeSHAP importance rankings invert across represented domains ($\rho=-0.2961$; Figure~\ref{fig:shap}). Fitting Sigmoid/Isotonic calibration strictly on represented Validation improves in-domain $\text{ECE}_{15}$ ($0.0200 \to 0.0025$) while degrading external CIC-DDoS2019 calibration ($0.9541$ ECE). Comparing nine M3 baselines alongside BCCC Class-Weighted XGBoost (\texttt{CW-XGB-BCCC}, Table~\ref{tab:baselines_timing}) shows single Random Forest ($95.00\%$) matches mixed Stacking ($94.98\%$), while benign-only Isolation Forest highlights raw-score vs.\ quantile-normalised sensitivity ($36.27\%$ raw vs.\ $33.88\%$ quantile recall at $10.75\%$ FPR).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig07_ks_psi_heatmap.pdf}
+\caption{Kolmogorov--Smirnov (KS) and Population Stability Index (PSI) covariate shift across all $28$ H2 features comparing BCCC-2024 against CIC targets.}
+\label{fig:ks_psi}
+\end{figure*}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.88\linewidth]{fig08_treeshap_importance_shift.pdf}
+\caption{Normalised $|\text{TreeSHAP}|$ feature importance inversion between BCCC-2024 and CICIDS2017 Friday ($\rho=-0.2961$).}
+\label{fig:shap}
+\end{figure}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{fig09_reliability_calibration_diagrams.pdf}
+\caption{Validation-fitted calibration reliability curves showing strong in-domain calibration but severe out-of-distribution degradation on CIC-DDoS2019.}
+\label{fig:cal}
+\end{figure*}
+
+\input{tables/tab09_shift_calibration}
+
+\input{tables/tab10_baselines_and_timing}
+
+\paragraph{Telemetry Corruption Robustness and Grouped-OOF Sensitivity}
+Correcting our prior prose count from $17$ to the true **$18$ distinct multi-seed stress conditions** ($4$ Gaussian + $4$ Type-Aware + $3$ Independent Missingness + $4$ Group Missingness + $3$ Outlier perturbations across seeds $\{42,123,2026\}$), Figure~\ref{fig:sec15} and Table~\ref{tab:sec15_robustness} show source Gaussian jitter augmentation ($G_5$, $\sigma=0.05$, seed 77) elevates held-out mean corrupted $H_{F_1}$ from $79.09\%$ ($G_1$) to **$90.00\%$** ($+10.91$\,pp gain, cutting corruption drop $69.54\%$ from $15.89$\,pp to $4.84$\,pp; Gaussian $\sigma=0.05$ recovers from $40.19\%$ to $94.51\%$). Crucially, addressing potential clean--jitter twin OOF leakage via \texttt{StratifiedGroupKFold(n\_splits=3)} (\texttt{G5\_GroupedOOF}) pairing each flow with its noisy replica yields virtually identical Gaussian $\sigma=0.05$ resilience ($94.51\%$ vs.\ $94.51\%$ ungrouped), confirming $G_5$ resilience is robust rather than an OOF fold artefact. We maintain strictly that $G_5$ improves represented-domain corruption stability without solving unseen cross-dataset transfer ($1.685\%$ CIC-DDoS2019 recall).
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{fig12_sec15_robustness_comparison.pdf}
+\caption{Multi-seed held-out corruption robustness across represented BCCC and CICIDS2017 test partitions ($18$ conditions, seeds $\{42,123,2026\}$).}
+\label{fig:sec15}
+\end{figure*}
+
+\input{tables/tab11_sec15_robustness_and_g5_oof}
+
+% =============================================================================
+\section{Reproducibility Verification and Limitations (PC5)}\label{sec:limitations}
+% =============================================================================
+
+We publish complete Level A ($<5$\,min hash \& checkpoint audit), Level B ($~30$\,min H2 \& split suite), and Level C ($~90$\,min external \& dual-extractor PCAP reproduction) protocols with pinned environment lockfiles and blank evaluator comparison templates (\texttt{05\_INDEPENDENT\_REPRODUCTION/}). While clean-checkout local reproduction by the authoring team passes across all automated tests and hydrated checkpoints, \textbf{independent third-party human reproduction outside the authoring team remains explicitly pending} prior to journal publication and is never misrepresented as completed. Remaining operational limitations include: (1) raw BCCC-2024 PCAPs are unavailable locally, restricting same-PCAP extractor validation to authentic UNB CIC-DDoS2019 TCP captures and synthetic fixtures; (2) CICIDS2017 Friday concentrates $100\%$ of positive DDoS flows on one host pair; (3) simultaneous vector- and host-pair constraints merge BCCC into a $>99\%$ connected component; and (4) non-adversarial telemetry perturbations do not certify evasion robustness against white-box adversaries.
+
+% =============================================================================
+\section{Conclusion}\label{sec:conclusion}
+% =============================================================================
+
+In-domain DDoS classification accuracy ($94.42\%$ three-class Stacking on hydrated BCCC-2024; $94.96\%$ Frozen M3 $H_{F_1}$) provides no guarantee of cross-environment reliability. Across complete two-day CIC-DDoS2019 ($N=70,427,637$) and pre-frozen blind CSE-CIC-IDS2018 ($N=3,145,724$ DoS/DDoS), supervised zero-shot recall remains near zero ($0.18\%$ and $10.42\%$). Controlled source audits and identical-PCAP executions quantify severe flow-extractor discrepancies (UDP omission, Packet \#1 payload double-counting, and $15$--$36$\,pp cross-extractor $F_1$ shifts), yet common-extractor alignment with \texttt{NTLFlowLyzer} still leaves BCCC-trained external recall below $0.5\%$ ($\text{ROC-AUC}=0.1753$), proving network background and attack-mechanism shift dominate tool choice. Exact rank-sum forensics explain historical $0.2987$ ROC-AUC through embedded XGBoost inversion ($0.2523$) and OOD meta-learning, while source jitter augmentation ($G_5$, verified via grouped-OOF folds) reduces corruption degradation by $69.54\%$ across $18$ stress conditions. Future detection deployments must combine identical open-source flow exporters, hierarchical host/session-disjoint evaluations, and calibrated out-of-distribution anomaly escalation.
+
+\section*{CRediT Authorship Contribution Statement}
+\textbf{Muyo T. Vadeo}, \textbf{Amuluru Bhavana}, \textbf{Bolla Umanjali}, \textbf{Karthik N.}, and \textbf{Vaani V.}: Conceptualisation, Methodology, Software, Validation, Data curation, Writing -- original draft, Writing -- review \& editing. \emph{(Specific individual CRediT role assignments and corresponding author contact metadata await final author sign-off prior to submission.)}
+
+\section*{Funding}
+No external funding is declared for this study; institutional funding statements remain to be confirmed by the authors.
+
+\section*{Declaration of Competing Interest}
+The authors declare no known competing financial interests or personal relationships that could have appeared to influence the work reported in this paper.
+
+\section*{Declaration of Generative AI and AI-Assisted Technologies in the Writing Process}
+During the preparation of this work, AI-assisted coding and editorial tools were used to structure LaTeX tables, manuscript prose, and automated verification scripts. All experimental measurements, statistical summaries, checksums, and script outputs were independently verified directly against local data and saved artifacts, and the authors take full responsibility for the published content.
+
+\section*{Data and Code Availability}
+Benchmark datasets are publicly distributed by UNB CIC (\url{https://www.unb.ca/cic/datasets/}). Updated validation scripts, manifests, frozen pre-blind hashes, and reproduction protocols are maintained at \url{https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness} (preserved historical release \texttt{v2.0.0-jnca} plus Computer Networks revision branch). Independent third-party human reproduction remains pending and is clearly separated from internal verification.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}

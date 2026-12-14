@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.2pt}
+\caption{Contemporary baseline comparison, uninterrupted computational efficiency benchmark (8-core CPU), and class-imbalance / domain-balancing ablation.}
+\label{tab:baselines_timing}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l l r r r r r r r @{}}
+\toprule
+Model ID & Train Pop. & Val $\tau^*$ & Fit (s) & Inf.\ ($\mu$s) & Rep.\ $H_{F_1}$ (0.50 / $\tau^*$) & Ext19 Rec.\ @ $\tau^*$ (\%) & Ext19 Bal.\ Acc & Ext19 AUC \\
+\midrule
+01\_LogisticRegression & M3 (80k) & 0.75 & 1.56 & 0.80 & 91.14 / 86.22 & 1.670 & 47.59 & 0.4658 \\
+02\_RandomForest & M3 (80k) & 0.50 & 4.96 & 11.65 & 95.00 / 95.00 & 1.692 & 50.64 & 0.6566 \\
+03\_XGBoost & M3 (80k) & 0.55 & 1.30 & 1.71 & 94.84 / 94.84 & 1.697 & 50.68 & 0.5680 \\
+04\_CatBoost & M3 (80k) & 0.50 & 4.50 & 0.77 & 94.80 / 94.80 & 2.581 & 50.96 & 0.4883 \\
+05\_LightGBM & M3 (80k) & 0.50 & 1.93 & 14.29 & 95.00 / 95.00 & 1.692 & 50.62 & 0.5191 \\
+06\_IsolationForest\_BenignOnly & M3 Benign Only (40k) & 0.75 & 1.01 & 6.40 & 1.96 / 0.41 & 33.881$^{a}$ & 63.25 & 0.6823 \\
+07\_ClassWeighted\_XGBoost & M3 (80k) & 0.55 & 1.36 & 1.93 & 94.84 / 94.84 & 1.697 & 50.68 & 0.5680 \\
+08\_SoftVoting\_RF\_XGB\_CAT & M3 (80k) & 0.50 & 9.08 & 17.70 & 94.89 / 94.89 & 1.697 & 50.64 & 0.5986 \\
+09\_Stacking\_3FoldOOF & M3 (80k) & 0.80 & 32.00 & 19.52 & 94.85 / 94.98 & 1.685 & 50.66 & 0.6324 \\
+\midrule
+\multicolumn{9}{l}{\textit{Class-Imbalance \& Domain-Balancing Strategies (80k Training Pool, Diagnostic $\tau=0.50$, Stacking Architecture):}} \\
+IMB\_01\_NoCorrection\_BCCC & Train $N=80,000$ & 0.50 & --- & --- & BCCC $F_1=90.40$\% | Fri $F_1=0.00$\% & 0.0021 & --- & 0.2501 \\
+IMB\_02\_ClassWeighted\_BCCC & Train $N=80,000$ & 0.50 & --- & --- & BCCC $F_1=90.40$\% | Fri $F_1=0.00$\% & 0.0112 & --- & 0.1993 \\
+IMB\_03\_Undersampled\_BCCC & Train $N=65,658$ & 0.50 & --- & --- & BCCC $F_1=90.43$\% | Fri $F_1=0.01$\% & 0.0121 & --- & 0.2233 \\
+IMB\_04\_Oversampled\_BCCC & Train $N=94,342$ & 0.50 & --- & --- & BCCC $F_1=90.48$\% | Fri $F_1=0.00$\% & 0.3583 & --- & 0.2195 \\
+IMB\_05\_Mixed\_Uniform\_M2 & Train $N=80,000$ & 0.50 & --- & --- & BCCC $F_1=90.26$\% | Fri $F_1=99.90$\% & 1.6852 & --- & 0.5255 \\
+IMB\_06\_DomainClassBalanced\_M3 & Train $N=80,000$ & 0.50 & --- & --- & BCCC $F_1=90.22$\% | Fri $F_1=99.90$\% & 1.6855 & --- & 0.5027 \\
+\multicolumn{9}{@{}p{0.96\textwidth}@{}}{{\textit{Note:} Separately, BCCC-only Class-Weighted XGBoost achieves $90.66\%$ BCCC $F_1$ but $0.00\%$ CICIDS Friday $F_1$ ($4.10$\,s), whereas M3-CW-XGB matches M3-XGB ($94.84\%$ $H_{F_1}$) under balanced M3 sampling. $^{a}$Raw ($0.5-s_{\mathrm{raw}}$) IF scoring yields $36.27\%$ recall ($23.38\%$ $H_{F_1}$ at $0.50$); quantile $[p_1,p_{99}]$ scaling yields $33.881\%$ @ $\tau^*=0.75$ and $1.96\%$ $H_{F_1}$ @ $0.50$.}} \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

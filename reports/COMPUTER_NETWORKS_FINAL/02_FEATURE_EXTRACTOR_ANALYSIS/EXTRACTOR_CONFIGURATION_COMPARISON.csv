@@ -1,0 +1,10 @@
+Dimension,NTLFlowLyzer_d99cd53,CICFlowMeter_98a5eba,Operational_Impact
+Transport Protocol Scope,TCP only (non-TCP packets ignored),TCP (6) + UDP (17); occasional proto 0,Structural (drops all UDP DDoS in NTLFlowLyzer unless CSV pre-built)
+Max Flow Timeout,3600 s,"120 s (120,000,000 us)",Long flows split up to 30x more in CICFlowMeter
+Idle Activity Timeout,300 s,"5 s (5,000,000 us)",Burst-idle pauses >5s split flows in CICFlowMeter only
+Teardown Logic,Dual FIN OR RST (fwd/bwd),bwdFIN + bwdFIN == 2 (FlowGenerator bug); RST flag,Flow boundary counts diverge on half-closed TCP
+1-Packet Flow Handling,Retained (finished + ongoing),Dropped if timeout & packetCount <= 1,SYN/UDP single-packet floods altered on timeout
+First-Packet Length Stats,1x payload recorded per packet,firstPacket() payload added TWICE to flowLengthStats,Inflates Packet Length Mean/Max/Std/Var in CICFlowMeter
+Std Deviation Formula,"Population SD (1/N, pstdev)","Sample SD (1/(n-1), SummaryStatistics)",Packet_Length_Std & CV differ on small N
+Duration Unit & Zero Rate,Seconds; ZeroDivisionError -> 0.0,Microseconds; 0-duration yields large/inf unless H2 floored,Requires 1e-6 -> 1e-4 s floor alignment in H2
+Header Length Edge Case,TCP header >=20B,Header bytes; historical int32 negative values in DDoS2019,Requires H2 clip(lower=0) sanitization

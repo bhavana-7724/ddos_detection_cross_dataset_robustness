@@ -1,0 +1,24 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Hydrated historical three-class checkpoint verification (\texttt{checkpoints/stacking\_model.pkl} and \texttt{tuned\_models.pkl}), clean reconstructions on \texttt{processed\_data.pkl}, and Frozen-vs-Refitted Mixed M3 sensitivity.}
+\label{tab:historical_repro}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l l r r r r r @{}}
+\toprule
+Model & Stage / Environment & Acc.\ (\%) & Macro-$F_1$ (\%) & Agree.\ (\%) & MAE $|\Delta p|$ & Max $|\Delta p|$ \\
+\midrule
+Stacking\_Orig\_pkl & Hydrated\_Original\_Checkpoint & 94.4205 & 87.7477 & 100.0000 & 0.00e+00 & 0.00e+00 \\
+Tuned\_RF\_Orig\_pkl & Hydrated\_Original\_Checkpoint & 90.8473 & 83.9758 & 100.0000 & 0.00e+00 & 0.00e+00 \\
+Tuned\_XGB\_Orig\_pkl & Hydrated\_Original\_Checkpoint & 90.1006 & 83.1597 & 100.0000 & 0.00e+00 & 0.00e+00 \\
+Tuned\_CAT\_Orig\_pkl & Hydrated\_Original\_Checkpoint & 88.2417 & 80.6945 & 100.0000 & 0.00e+00 & 0.00e+00 \\
+SoftVoting\_Orig\_pkl & Hydrated\_Original\_Checkpoint & 90.3127 & 83.3277 & 100.0000 & 0.00e+00 & 0.00e+00 \\
+Stacking\_Refit\_float64 & Reconstructed\_float64\_on\_processed\_data & 94.4205 & 87.7477 & 100.0000 & 2.30e-14 & 8.48e-13 \\
+Stacking\_Refit\_float32 & Reconstructed\_float32\_on\_processed\_data & 94.4205 & 87.7477 & 100.0000 & 2.72e-14 & 9.76e-13 \\
+M3\_Refit\_nj1\_float32 & n\_jobs=1, dtype=float32 & 92.7519 & 90.5327 & 99.5091 & 8.53e-03 & 7.33e-01 \\
+M3\_Refit\_nj4\_float32 & n\_jobs=4, dtype=float32 & 92.7348 & 90.5115 & 99.5034 & 8.67e-03 & 7.24e-01 \\
+M3\_Refit\_nj1\_float64 & n\_jobs=1, dtype=float64 & 92.7519 & 90.5327 & 99.5091 & 8.53e-03 & 7.33e-01 \\
+\bottomrule
+\end{tabular}}
+\end{table}

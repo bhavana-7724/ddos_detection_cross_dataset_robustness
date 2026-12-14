@@ -1,12 +1,13 @@
 cff-version: 1.2.0
 message: "If you use this software or empirical benchmark suite, please cite the software repository as below."
-title: "Beyond Random Splits: An Empirical Study of Cross-Dataset Generalisation and Robustness in Machine Learning-Based DDoS Detection"
-version: "2.0.0-jnca"
-date-released: "2026-12-09"
+title: "Beyond Random Splitting: An Empirical Analysis on Robustness and Cross-Dataset Generalisation for Machine Learning-Based DDoS Detection"
+version: "3.0.0-comnet"
+date-released: "2026-12-14"
 repository-code: "https://github.com/bhavana-7724/ddos_detection_cross_dataset_robustness"
 keywords:
   - DDoS detection
   - cross-dataset generalisation
+  - flow-extractor dependence
   - data dependence
   - feature harmonisation
   - ensemble robustness

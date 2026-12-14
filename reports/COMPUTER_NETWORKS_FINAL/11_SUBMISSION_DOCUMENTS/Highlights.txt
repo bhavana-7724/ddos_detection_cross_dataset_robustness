@@ -1,0 +1,5 @@
+Audits 700k BCCC, 2.83M CICIDS17, 70.4M DDoS19, and 4.2M blind IDS2018 flows.
+Proves NTLFlowLyzer vs CICFlowMeter UDP drops, timeouts, and 1st-pkt bugs.
+Identical-extractor test proves cross-dataset failure persists without tool shift.
+Isolates 0.2987 OOD AUC via Mann-Whitney rank checks and XGBoost ablations.
+Source jitter (G5) cuts corruption drop 69.5% with grouped-OOF sensitivity check.

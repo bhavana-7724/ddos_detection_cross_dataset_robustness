@@ -1,0 +1,48 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath}
+\usepackage[margin=0.8in]{geometry}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\begin{document}
+\thispagestyle{empty}
+
+\begin{flushleft}
+\textbf{Department of Computer Science and Engineering}\\
+National Institute of Technology Puducherry, Karaikal, India\\
+\textit{[Date and Corresponding Author Email / ORCID to be confirmed by authors prior to upload]}
+\end{flushleft}
+
+\vspace{0.6em}
+\noindent To the Editor-in-Chief,\\
+\textit{Computer Networks} (Elsevier)
+
+\vspace{0.6em}
+\noindent \textbf{Subject:} Submission of Original Research Manuscript --- \textit{``Beyond Random Splits: Cross-Dataset Generalisation, Flow-Extractor Dependence and Robustness in Machine Learning-Based DDoS Detection''}
+
+\vspace{0.6em}
+\noindent Dear Editor-in-Chief,
+
+We respectfully submit our original research manuscript entitled \textit{``Beyond Random Splits: Cross-Dataset Generalisation, Flow-Extractor Dependence and Robustness in Machine Learning-Based DDoS Detection''} for consideration as a Research Article in \textit{Computer Networks}.
+
+Rather than claiming a new classification algorithm, this study presents a rigorous empirical investigation across multi-million-row benchmark captures: BCCC-cPacket-Cloud-DDoS-2024 ($N=700{,}774$), complete CICIDS2017 ($N=2{,}830{,}743$), the complete available two-day CIC-DDoS2019 CSV release ($N=70,427,637$ flows across Day 03-11 and Day 01-12), genuinely unexamined pre-frozen CSE-CIC-IDS2018 captures ($N=4,194,299$ DoS/DDoS and negative-control BruteForce flows), and controlled dual-extractor experiments running \texttt{NTLFlowLyzer} and \texttt{CICFlowMeter-4.0} on identical raw packet traces.
+
+Key verified findings include:
+\begin{enumerate}
+    \item \textbf{Hydrated Historical Checkpoint Verification:} Direct evaluation of locally hydrated three-class checkpoints reproduces historical $94.42\%$ accuracy ($\text{Macro-}F_1=87.75\%$) bit-for-bit, while mixed-domain refit divergence is isolated to XGBoost OpenMP summation sensitivity.
+    \item \textbf{Expanded \& Blind External Validation:} Expanding CIC-DDoS2019 across both days and evaluating pre-frozen models blindly on CSE-CIC-IDS2018 confirms catastrophic zero-shot supervised collapse alongside extreme prevalence distortion in accuracy and precision.
+    \item \textbf{Controlled Dual-Extractor \& Common-Extractor Proof:} Source-code inspection and identical-PCAP execution confirm protocol filtering differences, Apache summary-statistic packet \#1 payload double-counting, and $15$--$36$\,pp cross-extractor $F_1$ drops; even when evaluating BCCC-trained models on CIC-DDoS2019 TCP captures re-extracted with NTLFlowLyzer itself, recall remains $<0.5\%$ ($\text{ROC-AUC}=0.1753$), isolating environmental and attack-shift barriers beyond extractor choice.
+    \item \textbf{Below-Chance AUC Forensics \& Telemetry Robustness:} Exact Mann--Whitney rank checks and base-learner ablations confirm how out-of-distribution meta-learning and XGBoost rank inversion yield $0.2987$ complete-CICIDS2017 AUC, while source jitter augmentation ($G_5$) cuts represented-domain corruption degradation by $69.54\%$ across 18 stress conditions (verified under grouped-twin OOF folds) without falsely claiming external transfer.
+\end{enumerate}
+
+\noindent We confirm this manuscript is original, unpublished, and not under consideration elsewhere. Pending independent third-party human reproduction is explicitly disclosed alongside complete reproduction protocols.
+
+\vspace{0.8em}
+\noindent Sincerely,\\[0.4em]
+\textbf{Amuluru Bhavana} (Corresponding Author, pending email/ORCID confirmation)\\
+On behalf of Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., and Vaani V.\\
+National Institute of Technology Puducherry, Karaikal, India
+\end{document}

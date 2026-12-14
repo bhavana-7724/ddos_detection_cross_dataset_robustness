@@ -1,0 +1,7 @@
+Check_ID,Verification_Item,External_Evaluator_Status
+CHK01,Verify Git commit hash & Python/library versions,Pending_External_Evaluator
+CHK02,Verify hydrated 3-class BCCC stacking SHA-256 & 94.4205% Acc,Pending_External_Evaluator
+CHK03,Verify Frozen M3 Stacking SHA-256 & represented HF1 @ tau=0.80,Pending_External_Evaluator
+CHK04,Run Level B clean refit & confirm max/mean prob diff bounds,Pending_External_Evaluator
+CHK05,Run pytest regression test suite cleanly,Pending_External_Evaluator
+CHK06,Verify external CIC-DDoS2019 & blind CSE-CIC-IDS2018 metrics,Pending_External_Evaluator

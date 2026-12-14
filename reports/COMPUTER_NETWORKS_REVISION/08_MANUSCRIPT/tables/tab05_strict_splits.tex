@@ -1,0 +1,33 @@
+\begin{table}[htbp]
+\centering
+\scriptsize
+\setlength{\tabcolsep}{3.5pt}
+\caption{Controlled strict-split comparison of CatBoost and leakage-free OOF Stacking on BCCC-2024 and CICIDS2017 Friday (separating diagnostic $\tau=0.50$ from validation-calibrated $\tau_{\text{val}}$).}
+\label{tab:strict_splits}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{@{} l l r r r r r r @{}}
+\toprule
+Split Protocol & Model & $F_1$ @ 0.50 (\%) & FPR @ 0.50 (\%) & Val $\tau^*$ & $F_1$ @ $\tau^*$ (\%) & ROC-AUC & Primary Behaviour \\
+\midrule
+S0\_BCCC\_Full & CatBoost & 90.54 & 1.20 & 0.35 & 90.46 & 0.9630 & In-domain upper bound \\
+S0\_BCCC\_Full & Stacking & 90.95 & 1.98 & 0.55 & 90.99 & 0.9653 & In-domain upper bound \\
+S0\_BCCC\_Match80k & CatBoost & 90.40 & 1.24 & 0.40 & 90.44 & 0.9621 & Size-controlled ref. \\
+S0\_BCCC\_Match80k & Stacking & 90.69 & 2.13 & 0.65 & 90.70 & 0.9638 & Size-controlled ref. \\
+S1\_BCCC\_FeatDisjoint\_Full & CatBoost & 0.00 & 0.00 & 0.20 & 99.71 & 0.9924 & Cluster shift (0.20 cliff) \\
+S1\_BCCC\_FeatDisjoint\_Full & Stacking & 0.00 & 0.00 & 0.20 & 0.00 & 0.9924 & Giant cluster p=0.1040 \\
+S1\_BCCC\_FeatDisjoint\_Match80k & CatBoost & 0.00 & 0.00 & 0.20 & 99.71 & 0.9924 & Cluster shift (0.20 cliff) \\
+S1\_BCCC\_FeatDisjoint\_Match80k & Stacking & 0.00 & 0.00 & 0.20 & 99.71 & 0.9924 & Smaller giant cluster \\
+S2\_BCCC\_HostPair\_Full & CatBoost & 81.48 & 0.75 & 0.45 & 81.67 & 0.8528 & Moderate host drop \\
+S2\_BCCC\_HostPair\_Full & Stacking & 66.08 & 3.46 & 0.30 & 60.34 & 0.6918 & Group OOF shrinkage \\
+S2\_BCCC\_HostPair\_Match80k & CatBoost & 81.46 & 0.78 & 0.45 & 81.65 & 0.8548 & Host-pair disjoint \\
+S2\_BCCC\_HostPair\_Match80k & Stacking & 80.62 & 2.06 & 0.80 & 80.32 & 0.8321 & Balanced OOF prior \\
+S3\_BCCC\_Chrono\_Full & CatBoost & 67.63 & 2.88 & 0.20 & 68.32 & 0.7963 & Temporal drift drop \\
+S3\_BCCC\_Chrono\_Full & Stacking & 63.57 & 100.00 & 0.75 & 70.56 & 0.7869 & OOF intercept +0.7534 \\
+S4\_BCCC\_Day4\_Holdout & CatBoost & 69.84 & 5.75 & 0.45 & 69.74 & 0.8236 & 5 unseen activities \\
+S4\_BCCC\_Day4\_Holdout & Stacking & 69.99 & 13.89 & 0.85 & 70.63 & 0.8348 & 5 unseen activities \\
+S3\_CICIDS\_Fri\_Chrono & CatBoost & 99.25 & 0.35 & 0.40 & 99.23 & 0.9998 & 1 shared attack pair \\
+S3\_CICIDS\_Fri\_Chrono & Stacking & 99.25 & 0.36 & 0.50 & 99.25 & 0.9998 & 1 shared attack pair \\
+\bottomrule
+\end{tabular}}
+
+\end{table}

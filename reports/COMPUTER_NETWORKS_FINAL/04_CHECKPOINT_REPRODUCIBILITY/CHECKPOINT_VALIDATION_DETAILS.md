@@ -1,0 +1,22 @@
+# Correction 4: Historical Checkpoint Recovery & Reproducibility Report
+
+## 1. Recovery Outcome
+All **22** previously unhydrated serialized checkpoint/pickle artifacts across `checkpoints/`, `models/`, and `saved_models/` are now locally hydrated and verified with full SHA-256 checksums (`HISTORICAL_CHECKPOINT_INVENTORY.csv`).
+- Directly evaluating `checkpoints/stacking_model.pkl` (SHA-256 `b78ab432eee56a18b66a74be6763672f83c37f69d62105d4f4960787f70540cd`) on `checkpoints/processed_data.pkl` Test split (`N=105,117`) reproduces historical BCCC metrics **bit-for-bit**: `Accuracy = 0.944205`, `Macro-F1 = 0.877477`.
+
+## 2. Historical vs. Reconstructed & Frozen vs. Refitted Comparison
+| Experiment_Group       | Stage                                   | Model                  |   Accuracy |   Macro_F1 |   Prediction_Agreement_vs_Orig |   Mean_Abs_Prob_Diff |   Max_Abs_Prob_Diff | Notes                                                                         |
+|:-----------------------|:----------------------------------------|:-----------------------|-----------:|-----------:|-------------------------------:|---------------------:|--------------------:|:------------------------------------------------------------------------------|
+| Historical_3Class_BCCC | Hydrated_Original_Checkpoint            | Stacking_Orig_pkl      |   0.944205 |   0.877477 |                       1        |          0           |         0           | checkpoints/stacking_model.pkl                                                |
+| Historical_3Class_BCCC | Hydrated_Original_Checkpoint            | Tuned_RF_Orig_pkl      |   0.908473 |   0.839758 |                       1        |          0           |         0           | checkpoints/tuned_models.pkl[RF]                                              |
+| Historical_3Class_BCCC | Hydrated_Original_Checkpoint            | Tuned_XGB_Orig_pkl     |   0.901006 |   0.831597 |                       1        |          0           |         0           | checkpoints/tuned_models.pkl[XGB]                                             |
+| Historical_3Class_BCCC | Hydrated_Original_Checkpoint            | Tuned_CAT_Orig_pkl     |   0.882417 |   0.806945 |                       1        |          0           |         0           | checkpoints/tuned_models.pkl[CAT]                                             |
+| Historical_3Class_BCCC | Hydrated_Original_Checkpoint            | SoftVoting_Orig_pkl    |   0.903127 |   0.833277 |                       1        |          0           |         0           | Equal average of hydrated tuned_models                                        |
+| Historical_3Class_BCCC | Reconstructed_float64_on_processed_data | Stacking_Refit_float64 |   0.944205 |   0.877477 |                       1        |          2.29907e-14 |         8.47822e-13 | Exact float64 matrix reproduction vs hydrated stacking_model.pkl              |
+| Historical_3Class_BCCC | Reconstructed_float32_on_processed_data | Stacking_Refit_float32 |   0.944205 |   0.877477 |                       1        |          2.71767e-14 |         9.76275e-13 | Exact float32 matrix reproduction vs hydrated stacking_model.pkl              |
+| Frozen_vs_Refit_M3     | n_jobs=1, dtype=float32                 | M3_Refit_nj1_float32   |   0.927519 |   0.905327 |                       0.995091 |          0.00852702  |         0.73267     | Comparison against jnca_val_selected_model.pkl on BCCC Test & CICIDS Fri Test |
+| Frozen_vs_Refit_M3     | n_jobs=4, dtype=float32                 | M3_Refit_nj4_float32   |   0.927348 |   0.905115 |                       0.995034 |          0.00867499  |         0.723886    | Comparison against jnca_val_selected_model.pkl on BCCC Test & CICIDS Fri Test |
+| Frozen_vs_Refit_M3     | n_jobs=1, dtype=float64                 | M3_Refit_nj1_float64   |   0.927519 |   0.905327 |                       0.995091 |          0.00852702  |         0.73267     | Comparison against jnca_val_selected_model.pkl on BCCC Test & CICIDS Fri Test |
+
+## 3. Distribution Caveat
+- Reconstructed models carry distinct identifiers (`Stacking_Refit_*`) and are never labelled as the original historical pickles. Binary checkpoints remain excluded from regular Git tracking via `.gitignore` to respect repository storage limits.

@@ -1,0 +1,190 @@
+\documentclass[10pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage[margin=0.65in]{geometry}
+\usepackage{booktabs}
+\usepackage{longtable}
+\usepackage{array}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\emergencystretch=3em
+
+\title{Supplementary Material: Beyond Random Splits --- Cross-Dataset Generalisation, Flow-Extractor Dependence and Robustness in Machine Learning-Based DDoS Detection}
+\author{Muyo T. Vadeo, Amuluru Bhavana, Bolla Umanjali, Karthik N., and Vaani V.\\ \small Department of Computer Science and Engineering,\\ \small National Institute of Technology Puducherry, Karaikal, India}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Supplementary Note S1: Complete 28-Feature H2 Schema \& Same-PCAP Agreement}
+All $28$ H2 attributes aligned between \texttt{NTLFlowLyzer} (\texttt{d99cd53}) and \texttt{CICFlowMeter-4.0} (\texttt{98a5eba}) are listed with empirical Pearson correlation ($r$) and $10^{-3}$-tolerance match rate across $5{,}713$ $1$-to-$1$ matched TCP pairs extracted from identical real UNB PCAP traces. Complete $18$-column machine-readable semantic metadata is preserved in \texttt{02\_FEATURE\_EXTRACTOR\_ANALYSIS/H2\_SEMANTIC\_EQUIVALENCE\_COMPLETE.csv}.
+
+\begin{longtable}{@{} r >{\raggedright\arraybackslash}p{4.0cm} l r r l @{}}
+\toprule
+\# & H2 Feature & Category & Pearson $r$ & Match ($\le 10^{-3}$) & Semantic Equivalence Tier \\
+\midrule
+\endhead
+1 & \texttt{duration\_\allowbreak sec} & Size/Time & 0.9977 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Timeout\_\allowbreak Sensitive} \\
+2 & \texttt{tot\_\allowbreak packets} & Volume & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Timeout\_\allowbreak Sensitive} \\
+3 & \texttt{fwd\_\allowbreak packets} & Direction & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Direction\_\allowbreak Role\_\allowbreak Sensitive} \\
+4 & \texttt{bwd\_\allowbreak packets} & Direction & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Direction\_\allowbreak Role\_\allowbreak Sensitive} \\
+5 & \texttt{tot\_\allowbreak bytes} & Volume & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+6 & \texttt{fwd\_\allowbreak bytes} & Direction & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Direction\_\allowbreak Role\_\allowbreak Sensitive} \\
+7 & \texttt{bwd\_\allowbreak bytes} & Direction & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 2\_\allowbreak Direction\_\allowbreak Role\_\allowbreak Sensitive} \\
+8 & \texttt{packets\_\allowbreak per\_\allowbreak sec} & Rate & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak ZeroDur\_\allowbreak Clock\_\allowbreak Sensitive} \\
+9 & \texttt{bytes\_\allowbreak per\_\allowbreak sec} & Rate & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak ZeroDur\_\allowbreak Clock\_\allowbreak Sensitive} \\
+10 & \texttt{fwd\_\allowbreak packets\_\allowbreak per\_\allowbreak sec} & Rate & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak ZeroDur\_\allowbreak Clock\_\allowbreak Sensitive} \\
+11 & \texttt{bwd\_\allowbreak packets\_\allowbreak per\_\allowbreak sec} & Rate & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 2\_\allowbreak ZeroDur\_\allowbreak Clock\_\allowbreak Sensitive} \\
+12 & \texttt{fwd\_\allowbreak bwd\_\allowbreak packet\_\allowbreak ratio} & Ratio & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+13 & \texttt{fwd\_\allowbreak bwd\_\allowbreak byte\_\allowbreak ratio} & Ratio & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+14 & \texttt{avg\_\allowbreak packet\_\allowbreak size} & Size & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+15 & \texttt{fwd\_\allowbreak avg\_\allowbreak packet\_\allowbreak size} & Size & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+16 & \texttt{bwd\_\allowbreak avg\_\allowbreak packet\_\allowbreak size} & Size & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+17 & \texttt{fwd\_\allowbreak packet\_\allowbreak share} & Share & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+18 & \texttt{fwd\_\allowbreak byte\_\allowbreak share} & Share & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+19 & \texttt{fwd\_\allowbreak hdr\_\allowbreak per\_\allowbreak pkt} & Header & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+20 & \texttt{bwd\_\allowbreak hdr\_\allowbreak per\_\allowbreak pkt} & Header & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+21 & \texttt{packet\_\allowbreak length\_\allowbreak max} & LengthStat & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+22 & \texttt{packet\_\allowbreak length\_\allowbreak min} & LengthStat & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+23 & \texttt{packet\_\allowbreak length\_\allowbreak mean} & LengthStat & 0.9998 & 98.21\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+24 & \texttt{packet\_\allowbreak length\_\allowbreak std} & LengthStat & 1.0000 & 98.21\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+25 & \texttt{abs\_\allowbreak payload\_\allowbreak asym} & Ratio & 1.0000 & 100.00\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+26 & \texttt{fwd\_\allowbreak header\_\allowbreak ratio} & Header & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+27 & \texttt{bwd\_\allowbreak packet\_\allowbreak share} & Share & 1.0000 & 99.98\% & \texttt{Tier\_\allowbreak 1\_\allowbreak High\_\allowbreak Compatibility} \\
+28 & \texttt{packet\_\allowbreak length\_\allowbreak cv} & LengthStat & 0.9997 & 98.27\% & \texttt{Tier\_\allowbreak 3\_\allowbreak Extractor\_\allowbreak Bug\_\allowbreak Vulnerable} \\
+\bottomrule
+\end{longtable}
+
+\section*{Supplementary Note S2: Complete 22-File External Dataset Manifest \& Negative Header Audit}
+Summary of all $18$ CIC-DDoS2019 Day 03-11 / Day 01-12 CSV captures and $4$ CSE-CIC-IDS2018 AWS captures ($74{,}621{,}936$ total valid flows), including corrected negative \texttt{Fwd Header Length} row counts ($8{,}779{,}248$ total in CIC-DDoS2019 vs.\ $0$ in CSE-CIC-IDS2018). Full SHA-256 checksums and per-family breakdowns reside in \texttt{01\_EXTERNAL\_VALIDATION/\allowbreak COMPLETE\_EXTERNAL\_DATASET\_MANIFEST.csv}.
+
+{\scriptsize
+\begin{longtable}{@{} l l p{4.2cm} r r r r @{}}
+\toprule
+Campaign & Day & File Name & Valid Flows & Attack \% & Neg.\ FwdHdr & H2 Dup \% \\
+\midrule
+\endhead
+CIC-DDoS2019 & Day\_03\_11 & \texttt{Portmap.csv} & 191,694 & 97.53\% & 1,785 & 97.71\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{UDPLag.csv} & 725,165 & 99.44\% & 6,393 & 86.49\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{LDAP.csv} & 2,113,234 & 99.76\% & 199,950 & 99.38\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{MSSQL.csv} & 5,775,786 & 99.95\% & 745,103 & 97.94\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{NetBIOS.csv} & 3,455,899 & 99.96\% & 197,764 & 99.80\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{Syn.csv} & 4,320,541 & 99.17\% & 0 & 90.22\% \\
+CIC-DDoS2019 & Day\_03\_11 & \texttt{UDP.csv} & 3,782,206 & 99.92\% & 285,153 & 94.21\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak DNS.csv} & 5,074,413 & 99.93\% & 1,852,956 & 98.82\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak LDAP.csv} & 2,181,542 & 99.93\% & 305,426 & 99.42\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak MSSQL.csv} & 4,524,498 & 99.96\% & 931,808 & 97.75\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak NTP.csv} & 1,217,007 & 98.82\% & 320,663 & 38.73\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak NetBIOS.csv} & 4,094,986 & 99.96\% & 236,092 & 99.73\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak SNMP.csv} & 5,161,377 & 99.97\% & 863,196 & 98.78\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak SSDP.csv} & 2,611,374 & 99.97\% & 240,306 & 91.59\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{DrDoS\_\allowbreak UDP.csv} & 3,136,802 & 99.93\% & 224,718 & 92.24\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{Syn.csv} & 1,582,681 & 99.98\% & 0 & 90.85\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{TFTP.csv} & 20,107,827 & 99.87\% & 2,352,262 & 97.82\% \\
+CIC-DDoS2019 & Day\_01\_12 & \texttt{UDPLag.csv} & 370,605 & 99.00\% & 15,673 & 79.59\% \\
+CSE-CIC-IDS2018 & Day\_15\_02\_2018 & \texttt{Thursday-15-02-2018\_\allowbreak TrafficFor} & 1,048,575 & 5.01\% & 0 & 40.79\% \\
+CSE-CIC-IDS2018 & Day\_16\_02\_2018 & \texttt{Friday-16-02-2018\_\allowbreak TrafficForML} & 1,048,574 & 57.39\% & 0 & 55.83\% \\
+CSE-CIC-IDS2018 & Day\_21\_02\_2018 & \texttt{Wednesday-21-02-2018\_\allowbreak TrafficFo} & 1,048,575 & 65.59\% & 0 & 68.25\% \\
+CSE-CIC-IDS2018 & Day\_14\_02\_2018 & \texttt{Wednesday-14-02-2018\_\allowbreak TrafficFo} & 1,048,575 & 36.33\% & 0 & 54.21\% \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{Supplementary Note S3: Exact Full-Population vs.\ Strided External ROC-AUC Verification}
+Full $100\%$-population exact ROC-AUC and Average Precision across all $12$ pre-frozen candidate models on \texttt{PrevExamined\_2File} ($916{,}859$), \texttt{Blind\_DoS\_DDoS\_Pooled} ($3{,}145{,}724$), and \texttt{BruteForce\_NegControl} ($1{,}048{,}575$), reconciling earlier $<120\text{k}$ strided reservoir values.
+
+{\scriptsize
+\begin{longtable}{@{} l l r r r r @{}}
+\toprule
+External Pool & Model ID & Flows & Exact AUC & Prior Strided & Exact AP \\
+\midrule
+\endhead
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{Frozen\_\allowbreak M3\_\allowbreak Stacking} & 916,859 & 0.700111 & 0.712588 & 0.995055 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{G1\_\allowbreak MixedM3\_\allowbreak Stacking} & 916,859 & 0.632391 & 0.623384 & 0.993237 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{G5\_\allowbreak JitterAug\_\allowbreak Stacking} & 916,859 & 0.700085 & 0.709084 & 0.993928 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{G7\_\allowbreak RobustnessBlend} & 916,859 & 0.658146 & 0.667066 & 0.993516 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak RandomForest} & 916,859 & 0.656575 & 0.660610 & 0.994065 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak XGBoost} & 916,859 & 0.567986 & 0.545834 & 0.992191 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak CatBoost} & 916,859 & 0.488347 & 0.477605 & 0.990325 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak LightGBM} & 916,859 & 0.649650 & 0.649900 & 0.993678 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak SoftVoting} & 916,859 & 0.598631 & 0.582863 & 0.992281 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak LogisticRegression} & 916,859 & 0.465755 & 0.382750 & 0.989136 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Raw} & 916,859 & 0.682314 & 0.733703 & 0.994544 \\
+\texttt{CICDDoS2019\_\allowbreak PrevExamined\_\allowbreak 2File} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Quantile} & 916,859 & 0.682326 & 0.733714 & 0.994710 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{Frozen\_\allowbreak M3\_\allowbreak Stacking} & 3,145,724 & 0.559548 & 0.562317 & 0.569913 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{G1\_\allowbreak MixedM3\_\allowbreak Stacking} & 3,145,724 & 0.496727 & 0.495292 & 0.512704 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{G5\_\allowbreak JitterAug\_\allowbreak Stacking} & 3,145,724 & 0.352127 & 0.349437 & 0.424114 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{G7\_\allowbreak RobustnessBlend} & 3,145,724 & 0.428770 & 0.425990 & 0.460422 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak RandomForest} & 3,145,724 & 0.492404 & 0.493323 & 0.518333 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak XGBoost} & 3,145,724 & 0.600179 & 0.592024 & 0.539939 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak CatBoost} & 3,145,724 & 0.669572 & 0.674539 & 0.584956 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak LightGBM} & 3,145,724 & 0.522192 & 0.518175 & 0.500218 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak SoftVoting} & 3,145,724 & 0.523449 & 0.521947 & 0.517498 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak LogisticRegression} & 3,145,724 & 0.580333 & 0.575044 & 0.438217 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Raw} & 3,145,724 & 0.203001 & 0.190811 & 0.291123 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak Blind\_\allowbreak DoS\_\allowbreak DDoS\_\allowbreak Pooled} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Quantile} & 3,145,724 & 0.203001 & 0.190811 & 0.290974 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{Frozen\_\allowbreak M3\_\allowbreak Stacking} & 1,048,575 & 0.693132 & 0.693396 & 0.733132 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{G1\_\allowbreak MixedM3\_\allowbreak Stacking} & 1,048,575 & 0.660682 & 0.661389 & 0.707510 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{G5\_\allowbreak JitterAug\_\allowbreak Stacking} & 1,048,575 & 0.813299 & 0.813671 & 0.780036 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{G7\_\allowbreak RobustnessBlend} & 1,048,575 & 0.745749 & 0.746059 & 0.745358 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak RandomForest} & 1,048,575 & 0.655147 & 0.655055 & 0.708912 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak XGBoost} & 1,048,575 & 0.732835 & 0.734990 & 0.735380 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak CatBoost} & 1,048,575 & 0.707517 & 0.709121 & 0.721207 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak LightGBM} & 1,048,575 & 0.698858 & 0.700874 & 0.723558 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak SoftVoting} & 1,048,575 & 0.668330 & 0.669531 & 0.707613 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak LogisticRegression} & 1,048,575 & 0.711215 & 0.714591 & 0.598695 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Raw} & 1,048,575 & 0.297512 & 0.299608 & 0.346499 \\
+\texttt{CSE\_\allowbreak CIC\_\allowbreak IDS2018\_\allowbreak BruteForce\_\allowbreak NegControl} & \texttt{M3\_\allowbreak IsolationForest\_\allowbreak Quantile} & 1,048,575 & 0.297512 & 0.299608 & 0.346499 \\
+\bottomrule
+\end{longtable}
+}
+
+\section*{Supplementary Note S4: 14-Item Checkpoint Classification \& M3 Refit Reconciliation}
+Formal classification separating bit-for-bit hydrated checkpoints from reconstructed and RNG-variant M3 refits (\texttt{04\_CHECKPOINT\_REPRODUCIBILITY/\allowbreak ARTIFACTS\_14ITEM\_AUDIT.csv} and \texttt{M3\_REFIT\_\allowbreak RECONCILIATION.csv}).
+
+{\scriptsize
+\begin{longtable}{@{} l l l p{4.8cm} @{}}
+\toprule
+ID & Component & Classification & Verification Summary \\
+\midrule
+\endhead
+PC4\_01 & Historical 3-class Stacking checkpoint & \texttt{Hydrated\_\allowbreak BitForBit\_\allowbreak Exact} & Direct evaluation gives Acc=0.944205, MacroF1=0.877477 \\
+PC4\_02 & Historical 3-class Stacking duplicate & \texttt{Hydrated\_\allowbreak BitForBit\_\allowbreak Exact} & Identical SHA-256 b78ab432... to checkpoints/\allowbreak stacking\_\allowbreak model.pkl \\
+PC4\_03 & Historical 3-class tuned estimators dict & \texttt{Hydrated\_\allowbreak BitForBit\_\allowbreak Exact} & RF=0.908473, XGB=0.901006, CAT=0.882417, SoftVoting=0.903127 \\
+PC4\_04 & Historical Optuna 3-trial best params & \texttt{Hydrated\_\allowbreak Exact} & RF n=84 d=17 split=3; XGB n=98 d=6 lr=0.1522; CAT i=94 d=6 lr=0.0970 \\
+PC4\_05 & Historical 3-class label encoder & \texttt{Hydrated\_\allowbreak Exact} & Classes: Attack=0, Benign=1, Suspicious=2 \\
+PC4\_06 & Historical untuned baseline models dict & \texttt{Hydrated\_\allowbreak Local} & 393.66 MB untuned RF/\allowbreak XGB/\allowbreak CAT verified locally \\
+PC4\_07 & Historical standalone RF/XGB/CAT pickles & \texttt{Hydrated\_\allowbreak BitForBit\_\allowbreak Exact} & Matches tuned\_\allowbreak models.pkl predictions exactly \\
+PC4\_08 & Early exploratory baseline pickles & \texttt{Hydrated\_\allowbreak Local} & Early 55-tree baseline checkpoints verified readable \\
+PC4\_09 & Historical 319-feature processed matrices & \texttt{Hydrated\_\allowbreak Exact} & 490,541 train /\allowbreak  105,116 val /\allowbreak  105,117 test float64 verified \\
+PC4\_10 & 3-class clean float64/float32 refit on processed\_data & \texttt{Reconstructed\_\allowbreak Exact\_\allowbreak Matrix} & 100.0000\% agree, MAE |dp|<=2.72e-14 vs stacking\_\allowbreak model.pkl \\
+PC4\_11 & 40-feature historical common Stacking \& imputer & \texttt{Hydrated\_\allowbreak BitForBit\_\allowbreak Exact} & common\_\allowbreak stacking/\allowbreak rf/\allowbreak xgb/\allowbreak cat/\allowbreak imputer/\allowbreak features\_\allowbreak list all readable \\
+PC4\_12 & Frozen M3 Mixed-Domain Stacking checkpoint & \texttt{Hydrated\_\allowbreak Frozen\_\allowbreak Exact} & SHA-256 5f50c177...; tau*=0.80, Rep HF1=94.96\% \\
+PC4\_13 & M3 Refit under per-stratum RandomState(42) sampling & \texttt{Approximate\_\allowbreak Refit\_\allowbreak Close} & Library/\allowbreak OpenMP drift gives 68 flips@0.50, 87 flips@0.80, MAE=0.001244 \\
+PC4\_14 & M3 Refit under sequential shared RandomState(42) + n\_jobs & \texttt{Approximate\_\allowbreak Refit\_\allowbreak SamplingDiff} & Sequential RNG gives 590/\allowbreak 516 flips (n\_\allowbreak jobs=1) or 628/\allowbreak 522 flips (n\_\allowbreak jobs=4) \\
+\bottomrule
+\end{longtable}
+}
+
+\begin{table}[h!]
+\centering
+\scriptsize
+\begin{tabular}{@{} l r r r r r @{}}
+\toprule
+M3 Sampling Mode & $n\_\text{jobs}$ & BCCC MAE $|\Delta p|$ & Max $|\Delta p|$ & Flips ($\tau=0.50 / 0.80$) & BCCC $F_1$ ($\tau^*=0.80$) \\
+\midrule
+\texttt{per\_stratum\_seed42} & 1 & 0.001307 & 0.2009 & 55 / 96 & 90.47\% \\
+\texttt{per\_stratum\_seed42} & 4 & 0.001244 & 0.1907 & 68 / 87 & 90.47\% \\
+\texttt{shared\_rng\_seed42} & 1 & 0.008527 & 0.7327 & 590 / 516 & 90.53\% \\
+\texttt{shared\_rng\_seed42} & 4 & 0.008675 & 0.7239 & 628 / 522 & 90.51\% \\
+\bottomrule
+\end{tabular}
+\caption{Controlled M3 Refit comparison vs.\ Frozen M3 (\texttt{jnca\_val\_selected\_model.pkl}) on BCCC Test ($N=105{,}117$).}
+\end{table}
+
+\section*{Supplementary Note S5: Reproducibility Governance \& Pending External Confirmation}
+Complete Level A ($<5$\,min), Level B ($\sim 30$\,min), and Level C ($\sim 90$\,min) instructions with pinned lockfiles (\texttt{05\_INDEPENDENT\_REPRODUCTION/ENVIRONMENT\_LOCK\_FILE.txt}) and blank comparison sheets are distributed cleanly in the repository. Independent third-party human reproduction outside the authoring team has NOT yet been completed and is explicitly flagged as \textbf{PENDING}.
+
+\end{document}

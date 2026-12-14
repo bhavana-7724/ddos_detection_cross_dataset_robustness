@@ -100,7 +100,7 @@ def test_docs_citation_and_hygiene():
         assert p.exists() and p.stat().st_size > 100
 
     cff = yaml.safe_load((ROOT / "CITATION.cff").read_text(encoding="utf-8"))
-    assert "Beyond Random Splits" in cff["title"]
+    assert "Beyond Random Split" in cff["title"]
     assert len(cff["authors"]) == 5
 
     # Verify zero hardcoded private machine paths in public code, configs, or docs

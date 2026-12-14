@@ -1,0 +1,4 @@
+Check,Sample_Count,Max_Abs_Diff,Verified_Bool,Detail
+BCCC_Test_Prob_Identity_PAtt_Plus_PSusp_Eq_1MinusPBen,105117,3.3306690738754696e-16,True,"classes_=[0:Attack, 1:Benign, 2:Suspicious]"
+CICIDS2017_All_Prob_Identity_PAtt_Plus_PSusp_Eq_1MinusPBen,2830743,2.636779683484747e-16,True,"Positive attack rows=557,646, Benign rows=2,273,097"
+CICIDS2017_Match_Vs_Saved_40Feat_NPZ,2830743,1.1920928955078125e-07,True,Fresh stream predictions vs archived cicids2017_40feat_scores.npz

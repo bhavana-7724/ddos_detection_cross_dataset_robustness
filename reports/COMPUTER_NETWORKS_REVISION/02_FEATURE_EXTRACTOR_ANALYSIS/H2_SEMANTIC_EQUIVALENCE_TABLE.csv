@@ -1,0 +1,29 @@
+H2_Feature,BCCC_Source_Col,CIC_Source_Col,H2_Definition,Semantic_Tier,Divergence_Mechanism
+duration_sec,duration,Flow Duration / 1e6,Direct sec (timeout 3600s vs 120s/5s),Tier_2_Timeout_Sensitive,Timeout flow splitting changes tail distribution
+tot_packets,fwd_packets_count + bwd_packets_count (clip >=1),Total Fwd + Bwd Packets (clip >=1),Total bidirectional packets,Tier_2_Timeout_Sensitive,Depends on flow-split boundary
+fwd_packets,fwd_packets_count,Total Fwd Packets,Forward direction packet count,Tier_2_Direction_Role_Sensitive,First-seen initiator rule during timeout splits
+bwd_packets,bwd_packets_count,Total Backward Packets,Backward direction packet count,Tier_2_Direction_Role_Sensitive,Reverse-flow role swaps possible after idle split
+tot_bytes,fwd_total_payload_bytes + bwd_total_payload_bytes,Total Length of Fwd + Bwd Packets,Total payload byte count,Tier_1_High_Compatibility,Matches well when flow boundaries agree
+fwd_bytes,fwd_total_payload_bytes,Total Length of Fwd Packets,Forward payload bytes,Tier_2_Direction_Role_Sensitive,Role swap or split sensitivity
+bwd_bytes,bwd_total_payload_bytes,Total Length of Bwd Packets,Backward payload bytes,Tier_2_Direction_Role_Sensitive,Role swap or split sensitivity
+packets_per_sec,"log1p(clip(tot_p / clip(dur, 1e-4), 0, 1e7))",same on converted CIC,Log packet rate (duration floored at 10^-4s),Tier_2_ZeroDur_Clock_Sensitive,Duration floor & subflow truncation
+bytes_per_sec,"log1p(clip(tot_b / clip(dur, 1e-4), 0, 1e9))",same,Log byte rate,Tier_2_ZeroDur_Clock_Sensitive,Duration floor & timeout sensitivity
+fwd_packets_per_sec,"log1p(clip(fwd_p / clip(dur, 1e-4), 0, 1e7))",same,Log forward packet rate,Tier_2_ZeroDur_Clock_Sensitive,Rate spikes under short timeouts
+bwd_packets_per_sec,"log1p(clip(bwd_p / clip(dur, 1e-4), 0, 1e7))",same,Log backward packet rate,Tier_2_ZeroDur_Clock_Sensitive,Rate spikes under short timeouts
+fwd_bwd_packet_ratio,"log1p(clip((fwd_p+1)/(bwd_p+1), 0, 1e4))",same,Log stabilized packet asymmetry,Tier_1_High_Compatibility,Direction assignment sensitivity
+fwd_bwd_byte_ratio,"log1p(clip((fwd_b+1)/(bwd_b+1), 0, 1e6))",same,Log stabilized payload byte asymmetry,Tier_1_High_Compatibility,Direction assignment sensitivity
+avg_packet_size,"clip(tot_b / tot_p, 0, 65535)",same,Recomputed payload bytes per packet,Tier_1_High_Compatibility,Avoids CFM native Average Packet Size bug via recomputation
+fwd_avg_packet_size,"clip(fwd_b / clip(fwd_p, 1), 0, 65535)",same,Forward payload bytes per fwd packet,Tier_1_High_Compatibility,Consistent if fwd packets align
+bwd_avg_packet_size,"clip(bwd_b / clip(bwd_p, 1), 0, 65535)",same,Backward payload bytes per bwd packet,Tier_1_High_Compatibility,Zero if unidirectional
+fwd_packet_share,"clip(fwd_p / tot_p, 0, 1)",same,Forward fraction of packets,Tier_1_High_Compatibility,"Bounded invariant [0,1]"
+fwd_byte_share,"clip(fwd_b / (tot_b + 1e-6), 0, 1)",same,Forward fraction of payload bytes,Tier_1_High_Compatibility,"Bounded invariant [0,1]"
+fwd_hdr_per_pkt,"clip(fwd_h / clip(fwd_p, 1), 0, 1000)",same (after clip lower=0),Forward header bytes per fwd pkt,Tier_3_Extractor_Bug_Vulnerable,Vulnerable to negative FwdHdr overflow & options parsing
+bwd_hdr_per_pkt,"clip(bwd_h / clip(bwd_p, 1), 0, 1000)",same (after clip lower=0),Backward header bytes per bwd pkt,Tier_3_Extractor_Bug_Vulnerable,Header accumulation & zero-bwd edge cases
+packet_length_max,payload_bytes_max,Max Packet Length,Max payload size across flow packets,Tier_1_High_Compatibility,Exact match on payload-only extractors
+packet_length_min,payload_bytes_min,Min Packet Length,Min payload size across flow packets,Tier_1_High_Compatibility,Exact match on payload-only extractors
+packet_length_mean,payload_bytes_mean,Packet Length Mean,Mean packet payload length,Tier_3_Extractor_Bug_Vulnerable,CFM BasicFlow.firstPacket() double-counts packet #1!
+packet_length_std,payload_bytes_std (pstdev 1/N),Packet Length Std (sample 1/(n-1)),Packet payload length dispersion,Tier_3_Extractor_Bug_Vulnerable,Double-count of pkt #1 + sample vs population SD!
+abs_payload_asym,abs(bwd_avg-fwd_avg)/(bwd_avg+fwd_avg+1e-6),same,Normalized directional size asymmetry,Tier_1_High_Compatibility,Derived invariant from recomputed payload means
+fwd_header_ratio,fwd_h / (fwd_h + fwd_b + 1e-6),same,Forward header overhead ratio,Tier_3_Extractor_Bug_Vulnerable,Depends on header accounting & negative overflows
+bwd_packet_share,"clip(bwd_p / tot_p, 0, 1)",same,Backward fraction of packets,Tier_1_High_Compatibility,Complement of fwd_packet_share
+packet_length_cv,"clip(p_std / (p_mean + 1e-6), 0, 100)",same,Coefficient of variation of payload length,Tier_3_Extractor_Bug_Vulnerable,Propagates both pkt #1 double-count & SD denominator difference

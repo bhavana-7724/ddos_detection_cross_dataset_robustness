@@ -1,0 +1,15 @@
+Item_ID,Artifact_Component,Location_Or_Script,Classification,Verification_Summary
+PC4_01,Historical 3-class Stacking checkpoint,checkpoints/stacking_model.pkl,Hydrated_BitForBit_Exact,"Direct evaluation gives Acc=0.944205, MacroF1=0.877477"
+PC4_02,Historical 3-class Stacking duplicate,models/stacking_model.pkl,Hydrated_BitForBit_Exact,Identical SHA-256 b78ab432... to checkpoints/stacking_model.pkl
+PC4_03,Historical 3-class tuned estimators dict,checkpoints/tuned_models.pkl,Hydrated_BitForBit_Exact,"RF=0.908473, XGB=0.901006, CAT=0.882417, SoftVoting=0.903127"
+PC4_04,Historical Optuna 3-trial best params,checkpoints/best_params.pkl,Hydrated_Exact,RF n=84 d=17 split=3; XGB n=98 d=6 lr=0.1522; CAT i=94 d=6 lr=0.0970
+PC4_05,Historical 3-class label encoder,checkpoints/label_encoder.pkl,Hydrated_Exact,"Classes: Attack=0, Benign=1, Suspicious=2"
+PC4_06,Historical untuned baseline models dict,checkpoints/baseline_models.pkl,Hydrated_Local,393.66 MB untuned RF/XGB/CAT verified locally
+PC4_07,Historical standalone RF/XGB/CAT pickles,"models/tuned_{rf,xgb,cat}.pkl",Hydrated_BitForBit_Exact,Matches tuned_models.pkl predictions exactly
+PC4_08,Early exploratory baseline pickles,"saved_models/{RandomForest,XGBoost,CatBoost}.pkl",Hydrated_Local,Early 55-tree baseline checkpoints verified readable
+PC4_09,Historical 319-feature processed matrices,checkpoints/processed_data.pkl,Hydrated_Exact,"490,541 train / 105,116 val / 105,117 test float64 verified"
+PC4_10,3-class clean float64/float32 refit on processed_data,src/comnet_revision/exp4_checkpoint_repro.py,Reconstructed_Exact_Matrix,"100.0000% agree, MAE |dp|<=2.72e-14 vs stacking_model.pkl"
+PC4_11,40-feature historical common Stacking & imputer,checkpoints/cross_dataset/common_*.pkl,Hydrated_BitForBit_Exact,common_stacking/rf/xgb/cat/imputer/features_list all readable
+PC4_12,Frozen M3 Mixed-Domain Stacking checkpoint,reports/JNCA_FINAL_VALIDATION/models/jnca_val_selected_model.pkl,Hydrated_Frozen_Exact,"SHA-256 5f50c177...; tau*=0.80, Rep HF1=94.96%"
+PC4_13,M3 Refit under per-stratum RandomState(42) sampling,src/jnca_closure/diag_issue1_repro_forensics.py,Approximate_Refit_Close,"Library/OpenMP drift gives 68 flips@0.50, 87 flips@0.80, MAE=0.001244"
+PC4_14,M3 Refit under sequential shared RandomState(42) + n_jobs,src/comnet_revision/exp4_checkpoint_repro.py,Approximate_Refit_SamplingDiff,Sequential RNG gives 590/516 flips (n_jobs=1) or 628/522 flips (n_jobs=4)
