@@ -1,0 +1,172 @@
+{
+  "protocol_version": "COMNET_BLIND_FREEZE_V1",
+  "freeze_timestamp_utc": "2026-12-12T16:18:10Z",
+  "feature_schema_mode": "H2",
+  "n_features": 28,
+  "features_py_sha256": "1bd57181d698f4ad979cfdc8ab5971971ca730b4c718c15cece503b3166c4662",
+  "clean_split_indices_sha256": "03e87bc0afbdca88adedf7ba36bb7e4dc78b619b6d7fff7f4f0158d9aa46df7b",
+  "label_mapping_rule": "y=0 if stripped lowercase Label == 'benign' else 1; drop header/NaN rows; exclude non-DoS/non-Benign families if any protocol defines DoS/DDoS-only sensitivity",
+  "cic_duration_unit_conversion": "seconds = clip(Flow Duration, 0) / 1e6; eff_duration = clip(seconds, 1e-4)",
+  "cicids2018_column_aliases": {
+    "Flow Duration": "Flow Duration",
+    "Total Fwd Packets": "Tot Fwd Pkts",
+    "Total Backward Packets": "Tot Bwd Pkts",
+    "Total Length of Fwd Packets": "TotLen Fwd Pkts",
+    "Total Length of Bwd Packets": "TotLen Bwd Pkts",
+    "Fwd Header Length": "Fwd Header Len",
+    "Bwd Header Length": "Bwd Header Len",
+    "Max Packet Length": "Pkt Len Max",
+    "Min Packet Length": "Pkt Len Min",
+    "Packet Length Mean": "Pkt Len Mean",
+    "Packet Length Std": "Pkt Len Std",
+    "Label": "Label"
+  },
+  "models": [
+    {
+      "model_id": "Frozen_M3_Stacking",
+      "description": "Original frozen M3 StackingWrapper checkpoint",
+      "checkpoint_path": "C:\\Users\\cool\\OneDrive\\Desktop\\CS_ML mini project\\reports\\JNCA_FINAL_VALIDATION\\models\\jnca_val_selected_model.pkl",
+      "size_bytes": 6256122,
+      "sha256": "5f50c17728c71a2ef5b5c8803c6f9040618591848d43d25d9b00d0db71ad0c4a",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.8,
+      "val_harmonic_f1_at_selected_tau": 0.9495714592019806,
+      "val_mean_fpr_at_selected_tau": 0.00851633771447539
+    },
+    {
+      "model_id": "G1_MixedM3_Stacking",
+      "description": "Clean M3 refit OOF Stacking",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\G1_MixedM3_Stacking.joblib",
+      "size_bytes": 6151978,
+      "sha256": "4df1be0a6d4f6cfde3d21faaa96f925cbb7546198a62048b11ba6e7ff4d8c1da",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.8,
+      "val_harmonic_f1_at_selected_tau": 0.9499453072488977,
+      "val_mean_fpr_at_selected_tau": 0.00733853842438181
+    },
+    {
+      "model_id": "G5_JitterAug_Stacking",
+      "description": "Gaussian jitter augmented (sigma=0.05) M3 Stacking",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\G5_JitterAug_Stacking.joblib",
+      "size_bytes": 10738842,
+      "sha256": "bfc9c6b275c5c61497275c1d7ba902c3b3735f26e8ab7306c5fb8074f0751170",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.8,
+      "val_harmonic_f1_at_selected_tau": 0.9485249999542605,
+      "val_mean_fpr_at_selected_tau": 0.008127273438132564
+    },
+    {
+      "model_id": "G7_RobustnessBlend",
+      "description": "Equal blend 0.5*G1 + 0.5*G5",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\G7_RobustnessBlend.joblib",
+      "size_bytes": 16888668,
+      "sha256": "854e975566100ef34154cc66acb1debf39edaa4036eaa6bb8c7c82b73f16eca1",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.8,
+      "val_harmonic_f1_at_selected_tau": 0.9496967583495001,
+      "val_mean_fpr_at_selected_tau": 0.006931497319259893
+    },
+    {
+      "model_id": "M3_RandomForest",
+      "description": "Supervised Random Forest (M3 80k)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_RandomForest.joblib",
+      "size_bytes": 5786345,
+      "sha256": "d4ec68549476f0ae5d46ada05232fd28f6ad2c48b145e7fbc014b3121ca7b0d0",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.5,
+      "val_harmonic_f1_at_selected_tau": 0.9502153252023805,
+      "val_mean_fpr_at_selected_tau": 0.009082878596174779
+    },
+    {
+      "model_id": "M3_XGBoost",
+      "description": "Supervised XGBoost (M3 80k)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_XGBoost.joblib",
+      "size_bytes": 243331,
+      "sha256": "0634103ef492eefc73516eaae61a788302f8200b21a823c7e1953a16626afcf9",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.55,
+      "val_harmonic_f1_at_selected_tau": 0.9487890463900359,
+      "val_mean_fpr_at_selected_tau": 0.007041897634574263
+    },
+    {
+      "model_id": "M3_CatBoost",
+      "description": "Supervised CatBoost (M3 80k)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_CatBoost.joblib",
+      "size_bytes": 121772,
+      "sha256": "f4ffa6973c5c07a30942833ad245ec4952413297d7c1fb359bb1ae0fa2d121a2",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.5,
+      "val_harmonic_f1_at_selected_tau": 0.9480555110734847,
+      "val_mean_fpr_at_selected_tau": 0.009271410753102324
+    },
+    {
+      "model_id": "M3_LightGBM",
+      "description": "Supervised LightGBM (M3 80k)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_LightGBM.joblib",
+      "size_bytes": 346596,
+      "sha256": "3e31f273356a8ea9025c25c687b096196a1dcf7762e4c1dcdb0a89692bb7192b",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.5,
+      "val_harmonic_f1_at_selected_tau": 0.9487656485583462,
+      "val_mean_fpr_at_selected_tau": 0.008594469556088564
+    },
+    {
+      "model_id": "M3_SoftVoting",
+      "description": "Equal Soft Voting (RF+XGB+CAT)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_SoftVoting.joblib",
+      "size_bytes": 6151387,
+      "sha256": "ba615ec8d4f4cdec7a4d3840f3e3788c2085ac47d2d601e77e7507ed4a62f005",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.5,
+      "val_harmonic_f1_at_selected_tau": 0.949180819497946,
+      "val_mean_fpr_at_selected_tau": 0.008826573398493725
+    },
+    {
+      "model_id": "M3_LogisticRegression",
+      "description": "Standard-scaled Logistic Regression (M3 80k)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_LogisticRegression.joblib",
+      "size_bytes": 2954,
+      "sha256": "19aec1070982d4511a5a3abd5ab02da7f84e6843e50cbbfd01abf35983a5c2f3",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.75,
+      "val_harmonic_f1_at_selected_tau": 0.8635605451275506,
+      "val_mean_fpr_at_selected_tau": 0.04468753339285104
+    },
+    {
+      "model_id": "M3_IsolationForest_Raw",
+      "description": "Benign-only IsolationForest (score=clip(0.5-s,0,1))",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_IsolationForest_Raw.joblib",
+      "size_bytes": 1028277,
+      "sha256": "8d86a647667772938938fa501276a4ff43d49b0eae30811f51799eac1e49a6aa",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.55,
+      "val_harmonic_f1_at_selected_tau": 0.00429226814535661,
+      "val_mean_fpr_at_selected_tau": 0.017767172857709505
+    },
+    {
+      "model_id": "M3_IsolationForest_Quantile",
+      "description": "Benign-only IsolationForest (P1-P99 min-max scaled)",
+      "checkpoint_path": "D:\\jnca_tmp\\frozen_comnet_models\\M3_IsolationForest_Quantile.joblib",
+      "size_bytes": 1028282,
+      "sha256": "a40a5a1864601c59508d1756977976d426a1e5365a8cb72fbc5ccba74a9f7618",
+      "diagnostic_threshold": 0.5,
+      "val_selected_threshold": 0.75,
+      "val_harmonic_f1_at_selected_tau": 0.005184502576537603,
+      "val_mean_fpr_at_selected_tau": 0.04036926070588838
+    }
+  ],
+  "target_exposure_partitions": {
+    "Previously_Examined_External_Baseline": [
+      "CIC-DDoS2019 Portmap.csv",
+      "CIC-DDoS2019 UDPLag.csv"
+    ],
+    "Expanded_CIC_DDoS2019_Day03_11": "Remaining CSV-03-11.zip captures (LDAP, MSSQL, NetBIOS, Syn, UDP, UDPLag)",
+    "Expanded_CIC_DDoS2019_Day01_12": "CSV-01-12.zip captures (DrDoS_DNS, DrDoS_LDAP, DrDoS_MSSQL, DrDoS_NetBIOS, DrDoS_NTP, DrDoS_SNMP, DrDoS_SSDP, DrDoS_UDP, Syn, TFTP, UDPLag)",
+    "Unexamined_Blind_Campaign_CSE_CIC_IDS2018": [
+      "Thursday-15-02-2018_TrafficForML_CICFlowMeter.csv (Benign + DoS GoldenEye, Slowloris)",
+      "Friday-16-02-2018_TrafficForML_CICFlowMeter.csv (Benign + DoS Hulk, SlowHTTPTest)",
+      "Wednesday-21-02-2018_TrafficForML_CICFlowMeter.csv (Benign + DDoS HOIC, LOIC-UDP)",
+      "Thuesday-20-02-2018_TrafficForML_CICFlowMeter.csv (Benign + DDoS LOIC-HTTP)"
+    ]
+  }
+}
