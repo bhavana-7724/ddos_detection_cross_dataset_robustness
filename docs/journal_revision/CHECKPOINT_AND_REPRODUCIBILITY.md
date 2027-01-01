@@ -1,0 +1,5 @@
+# Historical Checkpoint Audit & Reproducibility
+
+- **22-Artifact Inventory & 14-Item Audit:** All 22 inventoried historical and frozen checkpoints are locally readable and SHA-256 verified ([`tables/HISTORICAL_CHECKPOINT_INVENTORY.csv`](tables/HISTORICAL_CHECKPOINT_INVENTORY.csv), [`tables/ARTIFACTS_14ITEM_AUDIT.csv`](tables/ARTIFACTS_14ITEM_AUDIT.csv)).
+- **Exact vs. Approximate Reproduction:** Direct evaluation of `checkpoints/stacking_model.pkl` on `checkpoints/processed_data.pkl` reproduces historical 3-class BCCC accuracy (`94.4205%`) and Macro-$F_1$ (`87.7477%`) bit-for-bit; `float64`/`float32` matrix refits match within `2.72e-14` mean $|\Delta p|$. Mixed M3 raw-CSV refits agree on `99.51%` of predictions (`mean |dp| = 0.0085`). Early pre-Optuna exploratory stubs remain unverified.
+- **Independent Reproduction Status:** Local automated tests (`48/48` passing) and numerical audits do **not** constitute independent third-party human reproduction, which remains **PENDING** (see [`../INDEPENDENT_REPRODUCTION.md`](../INDEPENDENT_REPRODUCTION.md)).

@@ -56,8 +56,18 @@ reports/COMPUTER_NETWORKS_TARGETED_REVISION/*.pdf
 reports/COMPUTER_NETWORKS_TARGETED_REVISION/*.tex
 reports/COMPUTER_NETWORKS_TARGETED_REVISION/*.zip
 reports/COMPUTER_NETWORKS_TARGETED_REVISION/*.patch
-reports/COMPUTER_NETWORKS_TARGETED_REVISION/PROFESSOR_CORRECTION_*
-reports/COMPUTER_NETWORKS_TARGETED_REVISION/MANUSCRIPT_CHANGE_LOG.md
+reports/COMPUTER_NETWORKS_TARGETED_REVISION/
+Computer_Networks_Major_Revision_V2/
+Computer_Networks_Submission_Final/
+Computer_Networks_Major_Revision_Final/*.pdf
+Computer_Networks_Major_Revision_Final/*.tex
+Computer_Networks_Major_Revision_Final/*.xlsx
+Computer_Networks_Major_Revision_Final/references.bib
+reports/JNCA_FINAL_VALIDATION/
+reports/JNCA_REVISION/
+reports/JNCA_FINAL_REVIEWER_CLOSURE/
+reports/JNCA_JOURNAL_SUBMISSION/
+reports/JNCA_SUBMISSION_FINAL/
 
 # LaTeX Build Artifacts
 *.aux
