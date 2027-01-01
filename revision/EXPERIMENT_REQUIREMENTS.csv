@@ -1,0 +1,18 @@
+Concern_ID,Category,Requirement_Summary,New_Computation_Needed,Target_Output
+M1,Major,Sharpen around 3 research directions (3 RQs and 3 contributions),No (restructure),Main Manuscript Sec 1-9
+M2,Major,Audit external exposure/freezing chronology + feasibility of additional unseen dataset,Yes (chronology & table),DATASET_EXPOSURE_FREEZING_TABLE.csv
+M3,Major,5-factor cross-dataset failure isolation (A-E) + causal evidence table,Yes (consolidation table),CAUSAL_EVIDENCE_FACTORS.csv
+M4,Major,Correct chronological threshold collapse (46.59% prevalence + full CM + threshold curve),Yes (CM + plot),CHRONOLOGICAL_COLLAPSE_VERIFICATION.csv
+M5,Major,Per-condition/per-seed robustness + taxonomy + 5 robustness figures,Yes (reuse G1/G5 checkpoints),paired_robustness_results.csv + 5 figures
+M6,Major,Dependence-aware uncertainty + paired G5-G1 stats + external recall uncertainty,Yes (stats script),seed_level_statistics.csv + external_recall_uncertainty.csv
+M7,Major,Compact 7-group H2 table in main paper; full 28-feature details in Supplementary,No (restructure),Main Sec 3 + Supplementary Note S1
+M8,Major,8-column literature comparison table including base paper Tawalbeh et al. 2026,No (verified from PDFs),Main Sec 2 Table
+M9,Major,Consolidate into 9-10 sections and reduce main-text word count,No (restructure),Main Manuscript + Supplementary
+E1,Editorial,Concise focused abstract without excessive numbers,No,Abstract
+E2,Editorial,Concise title (Beyond Random Splits: Generalisation and Robustness...),No,Title
+E3,Editorial,Standardise terminology across protocols,No,Main Manuscript Sec 3-8
+E4,Editorial,Define Harmonic F1 mathematically at first mention,No,Main Manuscript Sec 4
+E5,Editorial,Limit contributions to 3 concise statements,No,Main Manuscript Sec 1
+E6,Editorial,Vector PDFs + readable tables/figures/captions,Yes (new figs),figures/
+E7,Editorial,Moderate conclusion without universal deployment claims,No,Main Manuscript Sec 9
+E8,Editorial,Full numerical and repository consistency audit,Yes (audit script),MANUSCRIPT_NUMERICAL_AUDIT.csv

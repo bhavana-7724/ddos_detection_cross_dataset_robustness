@@ -1,0 +1,4 @@
+Grouping_Scope,N_Groups,Mean_Recall_Pct,Median_Recall_Pct,Min_Recall_Pct,Max_Recall_Pct,IQR_pp,Note
+CIC-DDoS2019_18_Captures_FrozenM3,18,0.26667112577919155,0.0,0.0,2.67761183788742,0.0,Descriptive group variability only; small N_Groups precludes parametric CI.
+CSE-CIC-IDS2018_3_DoS_Captures_FrozenM3,3,7.7480633165060935,0.0,0.0,23.24418994951828,11.62209497475914,Descriptive group variability only; small N_Groups precludes parametric CI.
+CIC-DDoS2019_Attack_Families_FrozenM3,18,0.11162481726490762,0.0,0.0,2.00854553647021,0.0,Descriptive group variability only; small N_Groups precludes parametric CI.

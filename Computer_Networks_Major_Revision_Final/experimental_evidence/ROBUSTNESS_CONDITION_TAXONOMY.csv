@@ -1,0 +1,19 @@
+Perturbation_Type,Severity,Classification,Rationale
+Gaussian,sigma=0.01,Synthetic_Controlled_Perturbation,Uncoupled post-feature additive telemetry noise (does not preserve algebraic ratios).
+Gaussian,sigma=0.05,Synthetic_Controlled_Perturbation,Uncoupled post-feature additive telemetry noise (does not preserve algebraic ratios).
+Gaussian,sigma=0.1,Synthetic_Controlled_Perturbation,Uncoupled post-feature additive telemetry noise (does not preserve algebraic ratios).
+Gaussian,sigma=0.2,Synthetic_Controlled_Perturbation,Uncoupled post-feature additive telemetry noise (does not preserve algebraic ratios).
+Type_Aware,sigma=0.01,Plausible_Telemetry_Failure_Motivated,Perturbs raw duration/packet/payload/header counters before recomputing all 28 H2 features.
+Type_Aware,sigma=0.05,Plausible_Telemetry_Failure_Motivated,Perturbs raw duration/packet/payload/header counters before recomputing all 28 H2 features.
+Type_Aware,sigma=0.1,Plausible_Telemetry_Failure_Motivated,Perturbs raw duration/packet/payload/header counters before recomputing all 28 H2 features.
+Type_Aware,sigma=0.2,Plausible_Telemetry_Failure_Motivated,Perturbs raw duration/packet/payload/header counters before recomputing all 28 H2 features.
+Indep_Missing,rate=0.05,Plausible_Telemetry_Failure_Motivated,Random feature dropout imputed with source training medians (simulates sensor/exporter field loss).
+Indep_Missing,rate=0.1,Plausible_Telemetry_Failure_Motivated,Random feature dropout imputed with source training medians (simulates sensor/exporter field loss).
+Indep_Missing,rate=0.2,Plausible_Telemetry_Failure_Motivated,Random feature dropout imputed with source training medians (simulates sensor/exporter field loss).
+Group_Missing,rate_frac=0.1,Plausible_Telemetry_Failure_Motivated,"Simultaneous dropout of rate, header, or length-moment feature groups."
+Group_Missing,hdr_frac=0.1,Plausible_Telemetry_Failure_Motivated,"Simultaneous dropout of rate, header, or length-moment feature groups."
+Group_Missing,len_frac=0.1,Plausible_Telemetry_Failure_Motivated,"Simultaneous dropout of rate, header, or length-moment feature groups."
+Group_Missing,rate_frac=0.2,Plausible_Telemetry_Failure_Motivated,"Simultaneous dropout of rate, header, or length-moment feature groups."
+Outliers,frac=0.01,Synthetic_Controlled_Perturbation,"Extreme counter/rate spike injection max(5*q99, 10*sigma_tr) on fraction of rows."
+Outliers,frac=0.05,Synthetic_Controlled_Perturbation,"Extreme counter/rate spike injection max(5*q99, 10*sigma_tr) on fraction of rows."
+Outliers,frac=0.1,Synthetic_Controlled_Perturbation,"Extreme counter/rate spike injection max(5*q99, 10*sigma_tr) on fraction of rows."

@@ -1,0 +1,6 @@
+# 28-Feature H2 Harmonisation & Flow-Extractor Analysis
+
+- **Implementation:** `src/jnca_validation/features.py` (SHA-256 `1bd57181d698f4ad979cfdc8ab5971971ca730b4c718c15cece503b3166c4662`).
+- **Missing-Value & Boundary Handling:** `pd.to_numeric(..., errors="coerce").fillna(0.0)` and `.clip(lower=0.0)` on all raw primitives; CICFlowMeter microsecond durations converted via `max(Flow Duration, 0) / 1e6` with rate denominator floor `dt_eff = max(dt, 1e-4)` s; negative `Fwd Header Length` counts (`8,779,248` rows in 18-file `CIC-DDoS2019`, `0` in examined `CSE-CIC-IDS2018`) clipped at `0.0`; Laplace `+1` smoothing on packet/byte ratios; `1e-6` denominator floor on shares/CV; `log1p` compression on rates and ratios.
+- **Same-PCAP Agreement & Extractor Differences:** Source-compiled `NTLFlowLyzer` (`d99cd53`) vs. `CICFlowMeter-4.0` (`98a5eba`) across `5,713` matched TCP pairs shows `>= 0.9997` Pearson $r$ on H2 formulas, yet exposes UDP omission in `NTLFlowLyzer` (`3,036` vs. `190,975` flows on `SliceA_0311_Portmap`), `BasicFlow.firstPacket()` payload double-counting in `CICFlowMeter`, `15.32–36.04 pp` cross-extractor transfer drops, and `0.47%` recall (`0.1753` AUC) even under common `NTLFlowLyzer` extraction.
+- Complete per-feature specification table: [`tables/H2_SEMANTIC_EQUIVALENCE_COMPLETE.csv`](tables/H2_SEMANTIC_EQUIVALENCE_COMPLETE.csv).
